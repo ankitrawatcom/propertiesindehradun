@@ -6,6 +6,14 @@ tags: []
 
 status: "draft"
 keep_indexed: false
+search_intents:
+  - "Land for sale in Dehradun"
+  - "1.5 Bigha land for sale in Dehradun"
+  - "Resort land in Dehradun"
+  - "Hotel project land in Dehradun"
+  - "Land near Sahastradhara Dehradun"
+  - "Land near Maldevta Dehradun"
+  - "Hospitality investment land Dehradun hills"
 
 source_type: "owner_listed"
 attribution:
@@ -19,7 +27,9 @@ pricing:
   negotiable: false
 
 location:
-  unverified_locality_note: "Geographic coordinates fall in the outer Sahastradhara-Maldevta hill foothills corridor (near candidate village Bhaiswargaon, Raipur block, Dehradun tehsil). Official Mauza/revenue village and mapped locality_slug remain unverified pending Khatauni lookup."
+  nearby_localities:
+    - "sahastradhara-road"
+  unverified_locality_note: "Coordinates lie in the outer Sahastradhara-Maldevta hill foothills corridor (near candidate revenue village Bhaiswargaon, Raipur block, Dehradun tehsil). Official revenue Mauza and mapped locality_slug remain unverified pending Khatauni lookup."
   city: "Dehradun"
   district: "Dehradun"
   state: "Uttarakhand"
@@ -35,7 +45,7 @@ measurements:
     value: 1.5
     unit: "bigha"
     is_approximate: true
-    conversion_note: "Seller-confirmed as 1.5 Bigha. Exact square-foot/square-yard conversion omitted until local settlement/revenue bigha basis is confirmed from documents."
+    conversion_note: "Seller-confirmed area is 1.5 Bigha. Exact square-foot, square-yard, or acre conversion is intentionally omitted until local settlement/revenue bigha convention is confirmed against Khatauni."
 
 specs:
   furnishing: "not_applicable"
@@ -51,46 +61,45 @@ road_access:
   surface: "kaccha"
   access_type: "unverified"
   verification_status: "seller_provided"
-  notes: "Visual media shows an unpaved hillside earth track alongside a stone retaining edge; exact legal road width and public vs private right-of-way remain unverified."
+  notes: "Triaged media shows an unpaved earth hillside track beside a stone retaining section; exact legal road width, vehicle turning capacity, and public vs private right-of-way remain unverified."
 
 characteristics:
-  topography: "Sloped hillside parcel with terraced pockets overlooking Dehradun valley ridges (observed visually in triaged photos; gradient unmeasured)."
+  topography: "Elevated sloped hillside land with stepped earth terraces, visible stone retaining wall segment, natural greenery, and broad scenic valley vistas overlooking Dehradun ridges."
   boundary_status: "unverified"
-  surrounding_context: "Green hill slopes, outer Dehradun valley backdrop, sparse hillside structures/tents."
-  notes: "Observed features from triaged photographs await on-site physical boundary demarcation and survey."
+  surrounding_context: "Forested foothill slopes and outer valley panorama along the Sahastradhara-Maldevta belt; temporary camp-style tents and a small upper hillside structure appear in existing site photos."
+  notes: "Terrain and existing leveled pocket observed in Phase 3B visual review; formal slope stability, boundary survey, and area demarcation await site verification."
 
 utilities:
   electricity: "unverified"
   water: "unverified"
   verification_status: "not_yet_verified"
-  notes: "Water storage tank observed in hillside clearing photo; permanent municipal/borewell supply and electricity meter availability remain unverified."
+  notes: "A temporary water storage tank is visible on the leveled terrace in site photographs; permanent electricity connection, transformer load, and municipal or natural water supply rights remain unverified."
 
 ownership_docs:
   ownership_type: "unverified"
   available_documents: []
   title_verification_status: "not_yet_verified"
-  notes: "No ownership documents or land-use records have been verified yet."
+  notes: "Khatauni, sale deed chain, non-encumbrance status, and domicile/Section 143 status have not yet been submitted or verified."
 
 permitted_uses:
   - use: "Hotel, resort and hospitality project"
     status: "seller_provided"
-    basis_note: "Seller-provided potential use only; land-use classification, MDDA/TCP zoning, approach road norms, and hospitality permissions remain unverified."
+    basis_note: "Provided as seller-suggested potential use only — NOT verified commercial approval, MDDA sanction, or Section 143 land-use conversion."
 
 fact_provenance:
   seller_provided:
-    - "Land area confirmed by seller/intake brief as 1.5 Bigha"
-    - "Total asking price confirmed as Rs 2,00,00,000 (Rs 2 Crore)"
-    - "Coordinates submitted as 30.396244, 78.143028 (DMS: 30°23'46.5\"N 78°08'34.9\"E)"
-    - "Potential project use suggested as hotel, resort and hospitality project"
+    - "Land area reported as 1.5 Bigha"
+    - "Total asking price quoted at Rs 2,00,00,000 (Rs 2 Crore)"
+    - "Location pin supplied at 30.396244, 78.143028 (30°23'46.5\"N 78°08'34.9\"E)"
+    - "Suggested suitability for hotel, resort, and hospitality project development"
   owner_verified:
-    - "Phase 3B media triage completed on 2 owner-supplied ZIP archives (10 photographs, 6 videos); 7 EXIF-free photos and 3 video posters cleared for staging while excluding 1 hazy photo, 2 photos with bystanders, 2 micro-clips, and 1 video requiring trim/review"
+    - "Phase 3B media triage completed across 2 ZIP archives (10 photographs, 6 videos); 7 EXIF-free photographs and 3 clean video poster frames cleared for draft staging"
   independently_documented: []
   pending_verification:
-    - "Verify exact revenue village (Mauza) and Khatauni via bhulekh.uk.gov.in before assigning locality_slug"
-    - "Verify MDDA planning boundary/Master Plan zone via mddaonline.in and check Section 143 / hospitality permissibility"
-    - "Confirm local revenue settlement conversion basis before adding any converted area"
-    - "Verify approach road width, public road status, electricity, and water supply on site"
-    - "Author verified Hindi and Hinglish translations prior to promotion from draft"
+    - "Confirm exact revenue village (Mauza) and Khatauni record via bhulekh.uk.gov.in before assigning locality_slug"
+    - "Verify local bigha-to-sqft conversion standard from Dehradun revenue settlement records"
+    - "Verify approach road width, all-weather access, and public vs private road easement"
+    - "Verify electricity availability, water rights, MDDA planning limits, Section 143 / Bhoo Kanoon rules, and hospitality project permissibility"
 
 regulatory:
   ukrera_status: "unverified"
@@ -100,7 +109,7 @@ regulatory:
 verification:
   is_verified: false
   verified_scopes: []
-  public_note: "Draft intake record (Phase 3B media triaged). Kept unpublished until revenue locality, title documents, measurements, utilities, and approvals are verified."
+  public_note: "Draft preparation record (Phase 3C). Price, 1.5 Bigha area, coordinates, and hospitality concept come from seller-supplied intake notes; revenue village, measurements conversion, utilities, road access, title, and zoning permissions remain unverified."
 
 media:
   images: []
@@ -110,67 +119,127 @@ media:
       is_primary: true
       sort_order: 1
       original_filename: "archive-01/WhatsApp Image 2026-12-14 at 15.31.15.jpeg"
+      caption:
+        en: "Elevated valley panorama looking across forested foothill ridges toward Dehradun."
+        hi: "हरे-भरे पहाड़ी ढलानों से देहरादून घाटी का विस्तृत दृश्य।"
+        hinglish: "Hare-bhare hill slopes se Dehradun valley ka wide panorama view."
       alt:
-        en: "Wide valley panorama looking over green mountain ridges toward Dehradun valley under overcast sky"
+        en: "Wide valley panorama looking over green mountain ridges toward Dehradun under an overcast sky"
+        hi: "बादलों से ढके आसमान के नीचे हरी पहाड़ियों से दिखता देहरादून घाटी का दृश्य"
+        hinglish: "Green mountain ridges ke upar se dikhta Dehradun valley ka panoramic view"
     - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-02-daylight-valley-horizon-view.jpg"
       is_primary: false
       sort_order: 2
       original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (7).jpeg"
+      caption:
+        en: "Clear daylight outlook spanning surrounding valley slopes and distant skyline."
+        hi: "दिन के उजाले में आसपास की पहाड़ियों और दूर की घाटी का स्पष्ट दृश्य।"
+        hinglish: "Daylight mein aaspaas ke slopes aur Dehradun valley horizon ka saaf view."
       alt:
         en: "Daylight view across forested mountain slopes toward the outer Dehradun valley horizon"
+        hi: "जंगली पहाड़ी ढलानों के पार देहरादून घाटी क्षितिज का दिन का दृश्य"
+        hinglish: "Forested mountain slopes ke paar outer Dehradun valley horizon ka view"
     - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-03-terraced-clearing-site-platform.jpg"
       is_primary: false
       sort_order: 3
       original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (2).jpeg"
+      caption:
+        en: "Existing terraced hillside clearing with leveled pocket, temporary tents, and water tank."
+        hi: "समतल किए गए पहाड़ी हिस्से पर अस्थायी टेंट और पानी की टंकी की मौजूद स्थिति।"
+        hinglish: "Site ke leveled terrace pocket par temporary tents aur white water tank."
       alt:
         en: "Terraced hillside clearing showing leveled earth ledges, temporary camp tents, and a white water tank"
+        hi: "सीढ़ीदार पहाड़ी भूमि पर समतल की गई जगह, अस्थायी टेंट और सफेद पानी की टंकी"
+        hinglish: "Terraced hillside clearing jahan leveled ground, camp tents aur water tank dikh rahe hain"
     - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-04-hillside-approach-track-retaining-wall.jpg"
       is_primary: false
       sort_order: 4
       original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (4).jpeg"
+      caption:
+        en: "Unpaved approach track alongside a stone retaining edge overlooking green ridges."
+        hi: "पत्थर की पुश्ता दीवार के साथ कच्चा पहुंच मार्ग और आसपास की पहाड़ियां।"
+        hinglish: "Stone retaining wall ke saath unpaved access track aur valley ridge view."
       alt:
         en: "Unpaved dirt track alongside a stone retaining wall overlooking adjacent forested valley slopes"
+        hi: "पत्थर की दीवार के किनारे बना कच्चा मार्ग और सामने हरी पहाड़ी ढलान"
+        hinglish: "Stone retaining wall ke paas kachha dirt track aur green valley slopes"
     - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-05-upper-terrace-cut-slope-foliage.jpg"
       is_primary: false
       sort_order: 5
       original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15.jpeg"
+      caption:
+        en: "Stepped earth embankment with natural foliage and an upper hillside structure."
+        hi: "ऊपरी ढलान पर प्राकृतिक वनस्पति, केले के पौधे और एक छोटा पहाड़ी ढांचा।"
+        hinglish: "Upper terrace earth slope par natural plants aur upar ek chhota structure."
       alt:
         en: "Stepped earthen hillside bank with lush banana plants, trees, and a small hillside shelter above"
+        hi: "सीढ़ीदार मिट्टी की ढलान पर हरे पेड़-पौधे और ऊपरी हिस्से में छोटा शेड"
+        hinglish: "Stepped hillside bank jahan banana plants aur upar ek hillside shelter dikh raha hai"
     - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-06-natural-ridge-terrain-soil-profile.jpg"
       is_primary: false
       sort_order: 6
       original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (8).jpeg"
+      caption:
+        en: "Sloped natural hill cut illustrating ground strata and surrounding tree cover."
+        hi: "भूमि की प्राकृतिक चट्टानी-मिट्टी संरचना और पहाड़ी हरियाली।"
+        hinglish: "Natural hill slope cutting aur upar ridge vegetation ka terrain profile."
       alt:
         en: "Natural rocky and earthen hillside slope covered with dense ridge vegetation"
+        hi: "चट्टानी और मिट्टी वाली प्राकृतिक पहाड़ी ढलान जिस पर घनी वनस्पति है"
+        hinglish: "Rocky aur earthen hillside slope dense green ridge vegetation ke saath"
     - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-07-dense-green-hillside-tree-canopy.jpg"
       is_primary: false
       sort_order: 7
       original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (1).jpeg"
+      caption:
+        en: "Green tree canopy and elevated slope orientation along the valley edge."
+        hi: "पहाड़ी ढलान पर घने पेड़ और खुले पर्वतीय वातावरण की झलक।"
+        hinglish: "Hillside tree canopy aur background mein mountain ridges ka peaceful view."
       alt:
         en: "Green tree canopy along a steep hillside slope with mountain ridges in the background"
+        hi: "तीव्र पहाड़ी ढलान पर हरे पेड़ों की छांव और पृष्ठभूमि में पर्वत श्रृंखला"
+        hinglish: "Steep hillside par green tree canopy aur background mein mountain ridges"
   staged_videos:
     - title:
-        en: "Hillside Site & Approach Track Walkthrough (52s)"
+        en: "Hillside Parcel & Access Track Walkthrough (52s)"
+        hi: "पहाड़ी भूमि और पहुंच मार्ग का 52-सेकंड का वीडियो वॉकथ्रू"
+        hinglish: "Hillside Parcel aur Access Track Walkthrough (52s)"
       sort_order: 1
       original_filename: "WhatsApp Video 2026-12-14 at 15.31.15 (1).mp4"
       archive_ref: "WhatsApp Unknown 2026-12-14 at 15.35.37.zip"
       poster_image: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-video-01-site-walkthrough-poster.jpg"
+      description:
+        en: "52-second walkthrough showing the elevated ridge track, leveled earth clearing, and Dehradun valley outlook."
+        hi: "52 सेकंड का स्थल वीडियो जिसमें ऊंचाई वाला ट्रैक, समतल भूमि और देहरादून घाटी का दृश्य दिखता है।"
+        hinglish: "52-second walkthrough jismein hillside track, leveled clearing aur valley outlook dikhta hai."
       duration_sec: 52
       verification_status: "owner_verified"
     - title:
         en: "Dehradun Valley Horizon Panorama Clip (14s)"
+        hi: "देहरादून घाटी क्षितिज का 14-सेकंड का पैनोरमा वीडियो"
+        hinglish: "Dehradun Valley Horizon Panorama Clip (14s)"
       sort_order: 2
       original_filename: "WhatsApp Video 2026-12-14 at 15.31.15.mp4"
       archive_ref: "WhatsApp Unknown 2026-12-14 at 15.35.37.zip"
       poster_image: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-video-02-valley-horizon-pan-poster.jpg"
+      description:
+        en: "14-second horizon pan capturing the valley cityscape from the elevated foothill slope."
+        hi: "पहाड़ी ढलान से देहरादून शहर और घाटी के विस्तार को दिखाता 14 सेकंड का वीडियो।"
+        hinglish: "Elevated foothill slope se Dehradun cityscape aur valley ka 14s panoramic clip."
       duration_sec: 14
       verification_status: "owner_verified"
     - title:
         en: "Mountain Valley Slope Panoramic Clip (18s)"
+        hi: "पर्वतीय घाटी और ढलान का 18-सेकंड का दृश्य"
+        hinglish: "Mountain Valley Slope Panoramic Clip (18s)"
       sort_order: 3
       original_filename: "WhatsApp Video 2026-12-14 at 15.31.15 (1).mp4"
       archive_ref: "WhatsApp Unknown 2026-12-14 at 15.35.42.zip"
       poster_image: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-video-03-hillside-slope-pan-poster.jpg"
+      description:
+        en: "18-second panoramic sweep across green hillside ridges facing the Dehradun valley."
+        hi: "देहरादून घाटी की ओर खुलती हरी पहाड़ियों का 18 सेकंड का पैनोरमिक दृश्य।"
+        hinglish: "Dehradun valley ke saamne green hillside ridges ka 18-second panoramic video."
       duration_sec: 18
       verification_status: "owner_verified"
   raw_archives:
@@ -178,12 +247,12 @@ media:
       archive_type: "owner_zip"
       media_contents: "photos_and_videos"
       intake_status: "curated"
-      vault_note: "11,004,045 bytes | SHA-256: 08DD94876A93D449BA5480022993B6AC569D54B9DC687EF465938911D43A9B96 | 1 photo + 4 videos retained offline."
+      vault_note: "11,004,045 bytes | SHA-256: 08DD94876A93D449BA5480022993B6AC569D54B9DC687EF465938911D43A9B96 | 1 photo + 4 videos preserved offline."
     - archive_label: "WhatsApp Unknown 2026-12-14 at 15.35.42.zip"
       archive_type: "owner_zip"
       media_contents: "photos_and_videos"
       intake_status: "curated"
-      vault_note: "12,215,784 bytes | SHA-256: E86C7259C3ABE8E38C6CC3290E1BF9AE979E907C5762F775B6A65CC8A3BFF3C8 | 9 photos + 2 videos retained offline."
+      vault_note: "12,215,784 bytes | SHA-256: E86C7259C3ABE8E38C6CC3290E1BF9AE979E907C5762F775B6A65CC8A3BFF3C8 | 9 photos + 2 videos preserved offline."
 
 enquiry:
   contact_channel_key: "primary_sales_desk"
@@ -191,14 +260,129 @@ enquiry:
 translations:
   en:
     status: "draft"
-    slug: "draft-1-5-bigha-land-parcel-pid-ddn-000001"
-    title: "Draft: 1.5 Bigha Land Parcel with Hospitality Potential (Pending Verification)"
-    summary: "Draft intake entry for a 1.5 Bigha hillside land parcel offered at a total asking price of Rs 2 Crore near coordinates 30.396244, 78.143028."
+    slug: "1-5-bigha-land-for-sale-sahastradhara-maldevta-belt-dehradun-pid-ddn-000001"
+    title: "1.5 Bigha Valley-View Hillside Land for Sale in Dehradun (Sahastradhara–Maldevta Foothills)"
+    summary: "1.5 Bigha hillside land parcel offered at Rs 2 Crore total price near 30.396244, 78.143028 in Dehradun's Sahastradhara–Maldevta valley corridor, noted by the seller for potential resort or boutique hotel development."
+    pricing_context: "Total asking price of Rs 2,00,00,000 for the reported 1.5 Bigha parcel (sold as a single parcel; rate per sq.ft is not published until exact revenue measurement conversion is verified)."
     description: |
-      Draft intake record created from seller-confirmed summary facts: approximately 1.5 Bigha land parcel with a total asking price of Rs 2 Crore, pinned at 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E), and noted by the seller for potential hotel, resort, and hospitality development.
-      Revenue locality classification, exact square-foot conversion, road width/ownership, utilities, title verification, and regulatory approvals remain unverified and are intentionally withheld from publication.
+      Overview & Offer
+      Available for sale in Dehradun district is an elevated 1.5 Bigha hillside land parcel offered at a total asking price of Rs 2 Crore. Pinned at coordinates 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E) in the scenic northeastern foothills transitioning between Sahastradhara and Maldevta, the parcel offers sweeping valley panoramas back toward Dehradun city ridges.
+
+      Terrain & Observed Physical Features
+      Triaged site photographs and walkthrough videos confirm a sloped mountain setting with greenery, stepped earth terraces, a stone retaining wall edge beside an unpaved access track, and an existing leveled clearing currently holding temporary camp-style tents and a white water tank. Boundary lines, road width, and permanent electricity or municipal water infrastructure have not yet been verified on record.
+
+      Seller-Suggested Hospitality Potential & Buyer Suitability
+      The seller highlights the parcel for potential hotel, boutique resort, eco-stay, or hospitality development given its elevated valley vistas and quieter foothill environment away from crowded city traffic. Suitability is open to hospitality developers, retreat operators, and long-term land investors who are prepared to conduct formal due diligence on zoning, approach road norms, slope engineering, and Uttarakhand land-use clearances.
+
+      Transparency & Pending Verification Disclosure
+      All measurements (1.5 Bigha) and the Rs 2 Crore asking price reflect seller-confirmed inputs. Revenue village (Mauza) identity, exact square-foot conversion, Khatauni title chain, Section 143 status, MDDA planning boundary applicability, and hospitality permissions remain unverified and must be checked independently before any purchase commitment.
     highlights:
-      - "Seller-confirmed area: 1.5 Bigha (approximate unit)"
+      - "1.5 Bigha elevated hillside land parcel (regional measurement unit; verify legal conversion on Khatauni)"
       - "Total asking price: Rs 2,00,00,000 (Rs 2 Crore)"
-      - "Coordinates: 30.396244, 78.143028 (30°23'46.5\"N 78°08'34.9\"E)"
-      - "7 EXIF-scrubbed gallery photos and 3 video posters curated for owner review"
+      - "Exact submitted coordinates: 30.396244, 78.143028 (Sahastradhara–Maldevta foothills belt)"
+      - "Panoramic Dehradun valley and green mountain ridge views visible across triaged site photos"
+      - "Leveled terraced pocket and unpaved approach track beside stone retaining edge observed in site media"
+      - "Seller-suggested hospitality / resort potential (formal zoning & clearances unverified)"
+    investment_considerations:
+      - "Elevated valley views and foothill setting attract boutique stay and retreat concepts, provided legal approach width and slope engineering support construction."
+      - "Regional Uttarakhand 'Bigha' measurements vary by revenue settlement rules; independent revenue-record verification is essential to establish exact square-foot area before valuing per-unit cost."
+      - "Hospitality projects in Dehradun's outer foothills require checking MDDA Master Plan zoning, Section 143 non-agricultural status, and Uttarakhand Bhoo Kanoon eligibility."
+    buyer_faqs:
+      - question: "What is the asking price and land area for property PID-DDN-000001?"
+        answer: "The parcel is offered at a total asking price of Rs 2,00,00,000 (Rs 2 Crore) for a seller-confirmed area of 1.5 Bigha. Exact square-foot conversions are withheld until verified against official revenue records."
+      - question: "Where is this 1.5 Bigha land located in Dehradun?"
+        answer: "The submitted pin is at 30.396244, 78.143028 (30°23'46.5\"N 78°08'34.9\"E) in the outer Sahastradhara–Maldevta hillside corridor of Dehradun district. The exact revenue village (Mauza) will be confirmed after reviewing the Khatauni record."
+      - question: "Is the land approved for building a hotel or resort?"
+        answer: "Hospitality, hotel, or resort development is noted strictly as a seller-suggested potential use. Commercial land-use conversion (Section 143), MDDA/TCP zoning status, and building permissions have not been verified yet."
+      - question: "Are road width, electricity, and water supply confirmed for this plot?"
+        answer: "Site photographs show an unpaved earth track along a retaining wall edge and a temporary water tank on a cleared terrace, but legal road width, public right-of-way, permanent electricity, and municipal water access remain unverified."
+      - question: "How can prospective buyers arrange a site inspection and document check?"
+        answer: "Interested buyers can enquire directly using the listing reference PID-DDN-000001 to coordinate an on-site visit and inspect original Khatauni and title papers with the owner."
+    seo_title: "1.5 Bigha Resort & Land for Sale Dehradun Foothills | PID-DDN-000001"
+    seo_description: "1.5 Bigha valley-view hillside land for sale in Dehradun near Sahastradhara–Maldevta corridor at Rs 2 Crore total. Coordinates, site photos & due-diligence checklist."
+
+  hi:
+    status: "draft"
+    slug: "dehradun-1-5-bigha-pahadi-zameen-bickri-pid-ddn-000001"
+    title: "देहरादून की सहस्रधारा–मालदेवता पहाड़ी बेल्ट में 1.5 बीघा वैली-व्यू ज़मीन बिक्री के लिए"
+    summary: "देहरादून के सहस्रधारा–मालदेवता पर्वतीय कॉरिडोर में 30.396244, 78.143028 के पास 1.5 बीघा पहाड़ी भूमि ₹2 करोड़ कुल मांग मूल्य पर उपलब्ध — विक्रेता द्वारा होटल या रिसॉर्ट प्रोजेक्ट के लिए संभावित बताई गई।"
+    pricing_context: "संपूर्ण 1.5 बीघा भूमि के लिए कुल मांग मूल्य ₹2,00,00,000 (₹2 करोड़)। सटीक वर्ग फुट रूपांतरण खतौनी से पुष्टि होने के बाद ही मान्य होगा।"
+    description: |
+      प्रॉपर्टी का मुख्य परिचय और प्रस्ताव
+      देहरादून जिले के उत्तर-पूर्वी पहाड़ी क्षेत्र में सहस्रधारा और मालदेवता के बीच स्थित यह 1.5 बीघा (लगभग) पहाड़ी भूमि बिक्री के लिए उपलब्ध है। इसका कुल मांग मूल्य ₹2 करोड़ रखा गया है और दिया गया भौगोलिक पिन 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E) देहरादून घाटी की ओर खुलने वाले ऊंचे पर्वतीय क्षेत्र को दर्शाता है।
+
+      स्थल की वास्तविक स्थिति और दृश्य विशेषताएं
+      उपलब्ध साइट तस्वीरों और वीडियो वॉकथ्रू में चारों ओर हरी-भरी पहाड़ी ढलानें, देहरादून घाटी का विस्तृत नज़ारा, पत्थर की पुश्ता दीवार के साथ कच्चा पहुंच मार्ग और एक समतल सीढ़ीदार हिस्सा दिखाई देता है, जहां अस्थायी टेंट व पानी की टंकी रखी है। कानूनी सड़क चौड़ाई, सीमांकन तथा स्थायी बिजली-पानी कनेक्शन की आधिकारिक पुष्टि अभी बाकी है।
+
+      संभावित उपयोग और उपयुक्त खरीदार
+      विक्रेता ने शांत पर्वतीय वातावरण और घाटी के मनोरम दृश्य को देखते हुए इस भूमि को होटल, रिसॉर्ट, ईको-स्टे या हॉस्पिटैलिटी प्रोजेक्ट के लिए संभावित बताया है। यह विकल्प उन हॉस्पिटैलिटी डेवलपर्स या दीर्घकालिक निवेशकों के लिए विचारणीय हो सकता है जो निवेश से पहले ज़ोनिंग, पहुंच मार्ग और कानूनी अनुमति की स्वतंत्र जांच करें।
+
+      पारदर्शिता और आवश्यक कानूनी जांच
+      1.5 बीघा क्षेत्रफल और ₹2 करोड़ मूल्य विक्रेता-प्रदत्त विवरण पर आधारित हैं। सटीक राजस्व ग्राम (मौजा), खतौनी स्वामित्व, धारा 143 भू-उपयोग, MDDA सीमा और व्यावसायिक निर्माण स्वीकृति अभी सत्यापित नहीं हैं — किसी भी सौदे से पूर्व स्वतंत्र दस्तावेज़ जांच अनिवार्य है।
+    highlights:
+      - "क्षेत्रफल: 1.5 बीघा पहाड़ी भूमि (स्थानीय इकाई; खतौनी के अनुसार सटीक माप की पुष्टि आवश्यक)"
+      - "कुल मांग मूल्य: ₹2,00,00,000 (₹2 करोड़)"
+      - "भौगोलिक निर्देशांक: 30.396244, 78.143028 (सहस्रधारा–मालदेवता तलहटी कॉरिडोर)"
+      - "देहरादून घाटी और हरियाली से भरी पर्वत श्रृंखला का खुला दृश्य"
+      - "तस्वीरों में सीढ़ीदार समतल भाग और पत्थर के पुश्ते के साथ कच्चा मार्ग दर्ज"
+      - "विक्रेता द्वारा होटल/रिसॉर्ट प्रोजेक्ट हेतु उपयुक्त बताया गया (नियमावली स्वीकृति असत्यापित)"
+    investment_considerations:
+      - "पहाड़ी ढलानों और वैली-व्यू लोकेशन के कारण बुटीक रिसॉर्ट या रिट्रीट प्रोजेक्ट के लिए रुचिकर, बशर्ते सड़क की कानूनी चौड़ाई और भू-तकनीकी स्थिति अनुकूल हो।"
+      - "उत्तराखंड में 'बीघा' की स्थानीय माप राजस्व रिकॉर्ड के अनुसार बदल सकती है, इसलिए सौदे से पहले सटीक वर्ग फुट रकबे की पुष्टि जरूरी है।"
+      - "देहरादून के बाहरी पहाड़ी इलाकों में होटल या व्यावसायिक निर्माण से पहले MDDA मास्टर प्लान, धारा 143 गैर-कृषि परिवर्तन और उत्तराखंड भू-कानून नियमों की जांच आवश्यक है।"
+    buyer_faqs:
+      - question: "प्रॉपर्टी PID-DDN-000001 का क्षेत्रफल और कुल कीमत कितनी है?"
+        answer: "विक्रेता के अनुसार इस भूमि का क्षेत्रफल 1.5 बीघा है और कुल मांग मूल्य ₹2 करोड़ (₹2,00,00,000) निर्धारित किया गया है। वर्ग फुट में सटीक क्षेत्रफल की गणना राजस्व अभिलेख देखकर ही की जाएगी।"
+      - question: "यह 1.5 बीघा ज़मीन देहरादून में किस क्षेत्र के पास स्थित है?"
+        answer: "दिए गए निर्देशांक 30.396244, 78.143028 सहस्रधारा और मालदेवता के उत्तर-पूर्वी पहाड़ी क्षेत्र के निकट पड़ते हैं। सटीक राजस्व ग्राम (मौजा) की पुष्टि खतौनी दस्तावेज़ जांचने के बाद होगी।"
+      - question: "क्या इस ज़मीन पर होटल या रिसॉर्ट बनाने की सरकारी अनुमति मिल चुकी है?"
+        answer: "नहीं, होटल या रिसॉर्ट प्रोजेक्ट केवल विक्रेता द्वारा सुझाया गया संभावित उपयोग है। धारा 143, MDDA स्वीकृति या कमर्शियल ज़ोनिंग का अभी कोई प्रमाण सत्यापित नहीं हुआ है।"
+      - question: "क्या साइट पर पक्की सड़क, बिजली और पानी की पुष्टि हो चुकी है?"
+        answer: "साइट तस्वीरों में कच्चा मार्ग, पत्थर की दीवार और अस्थायी पानी की टंकी दिखाई देती है, लेकिन स्थायी बिजली मीटर, पानी का वैध स्रोत और सार्वजनिक सड़क अधिकार अभी असत्यापित हैं।"
+      - question: "साइट विज़िट और कागज़ात की जांच कैसे की जा सकती है?"
+        answer: "इच्छुक खरीदार प्रॉपर्टी आईडी PID-DDN-000001 के माध्यम से सीधे संपर्क करके मौके का निरीक्षण और खतौनी/स्वामित्व दस्तावेज़ों की जांच के लिए समय तय कर सकते हैं।"
+    seo_title: "देहरादून में 1.5 बीघा पहाड़ी ज़मीन बिक्री (₹2 करोड़) | PID-DDN-000001"
+    seo_description: "देहरादून के सहस्रधारा–मालदेवता कॉरिडोर में 1.5 बीघा वैली-व्यू ज़मीन ₹2 करोड़ कुल कीमत पर। लोकेशन निर्देशांक, साइट तस्वीरें और खरीदार जांच विवरण देखें।"
+
+  hinglish:
+    status: "draft"
+    slug: "dehradun-mein-1-5-bigha-resort-land-sale-pid-ddn-000001"
+    title: "Dehradun Mein Sahastradhara–Maldevta Belt Ke Paas 1.5 Bigha Valley-View Land Sale Ke Liye"
+    summary: "Dehradun ke Sahastradhara–Maldevta foothill corridor mein coordinates 30.396244, 78.143028 ke paas 1.5 Bigha hillside zameen Rs 2 Crore total price par — seller dwara hotel aur resort project ke liye suggested."
+    pricing_context: "Poore 1.5 Bigha land parcel ka total asking price Rs 2,00,00,000 (Rs 2 Crore) hai. Exact sq.ft ya per-unit rate revenue record verify hone ke baad hi confirm kiya ja sakta hai."
+    description: |
+      Property Overview aur Offer
+      Dehradun district ke northeast hill belt mein Sahastradhara aur Maldevta ke beech 1.5 Bigha (approximate unit) hillside land parcel sale ke liye listed hai. Iska total asking price Rs 2 Crore hai aur seller ke diye hue coordinates 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E) Dehradun valley ki taraf khulne wali elevated hill location dikhate hain.
+
+      Photos & Site Characteristics
+      Triage ki gayi photos aur walkthrough videos mein green mountain slopes, Dehradun valley ka wide view, stone retaining wall ke paas ek unpaved dirt track aur ek leveled terraced pocket dikhta hai jahan temporary tents aur white water tank rakha hua hai. Legal road width, public access right aur permanent bijli-pani connection abhi verify nahi hue hain.
+
+      Hotel / Resort Potential & Buyer Suitability
+      Seller ne is jagah ko quiet foothill ambience aur open valley vistas ke kaaran hotel, boutique resort ya hospitality project ke liye suitable bataya hai. Yeh parcel un resort planners aur long-term land investors ke liye relevant ho sakta hai jo zoning, Section 143 aur slope clearances khud verify karne ke liye ready hon.
+
+      Transparency & Due-Diligence Disclosure
+      1.5 Bigha land area aur Rs 2 Crore price seller-confirmed inputs hain. Exact revenue village (Mauza), Khatauni title, MDDA planning limit aur commercial construction permission abhi unverified hain aur kisi bhi deal se pehle independent verification zaroori hai.
+    highlights:
+      - "1.5 Bigha hillside zameen (local unit — exact sq.ft conversion Khatauni se verify karein)"
+      - "Total asking price: Rs 2,00,00,000 (Rs 2 Crore)"
+      - "Coordinates: 30.396244, 78.143028 (Sahastradhara–Maldevta valley corridor)"
+      - "Elevated mountain ridges aur Dehradun valley ka open panoramic view"
+      - "Site photos mein leveled terraced pocket aur retaining wall ke saath approach track visible"
+      - "Seller-suggested hospitality / resort potential (legal permissions abhi pending)"
+    investment_considerations:
+      - "Scenic Dehradun valley panorama eco-resort ya boutique retreat concepts ke liye strong natural appeal deta hai, lekin approach road width aur structural stability verify karna zaroori hai."
+      - "Uttarakhand mein Bigha measurement region ke hisab se vary karta hai, isliye revenue records se exact legal area check kiye bina per-sq.ft comparison na karein."
+      - "Hospitality project start karne se pehle MDDA Master Plan zoning, Section 143 non-agricultural conversion aur Uttarakhand Bhoo Kanoon rules verify karna anivarya hai."
+    buyer_faqs:
+      - question: "PID-DDN-000001 plot ka area aur total price kya hai?"
+        answer: "Seller ke mutabik is land parcel ka area 1.5 Bigha hai aur total asking price Rs 2 Crore (Rs 2,00,00,000) hai. Exact square-foot conversion Khatauni check hone ke baad hi bataya jayega."
+      - question: "Dehradun mein yeh 1.5 Bigha land kis side padti hai?"
+        answer: "Submitted coordinates 30.396244, 78.143028 Dehradun ke Sahastradhara–Maldevta foothill belt ki taraf aate hain. Exact revenue village ka naam Khatauni verification ke baad confirm hoga."
+      - question: "Kya is zameen par resort ya hotel banane ki approval mil chuki hai?"
+        answer: "Nahi, hotel ya resort project sirf seller ka bataya gaya potential use hai. Commercial CLU, Section 143 aur MDDA/TCP approvals abhi verify nahi hue hain."
+      - question: "Kya approach road width, bijli aur paani confirmed hain?"
+        answer: "Photos mein retaining wall ke paas kachha track aur site par ek water tank dikhta hai, lekin legal road width, public road status, electricity aur permanent water supply abhi unverified hain."
+      - question: "Site visit aur documents check kaise arrange kar sakte hain?"
+        answer: "Interested buyers Property ID PID-DDN-000001 quote karke direct enquiry ke zariye site inspection aur owner ke saath document review schedule kar sakte hain."
+    seo_title: "Dehradun 1.5 Bigha Resort Land Sale (Rs 2 Cr) | PID-DDN-000001"
+    seo_description: "Dehradun ke Sahastradhara–Maldevta belt mein 1.5 Bigha valley-view zameen Rs 2 Crore total price par. Location pin, photos, FAQs aur verification details dekhein."

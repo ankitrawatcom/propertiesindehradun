@@ -147,7 +147,9 @@ const crumbs = [
   { name: data.id, url: canonicalPath },
 ];
 
-const seoTitle = tr.seo_title ?? `${tr.title} | ${localityName}, ${siteConfig.cityLabel[locale]} | ${data.id}`;
+const seoTitle =
+  tr.seo_title ??
+  `${tr.title} | ${localityName ? `${localityName}, ` : ''}${siteConfig.cityLabel[locale]} | ${data.id}`;
 const seoDesc = tr.seo_description ?? tr.summary;
 const robots =
   data.is_synthetic_demo
@@ -187,6 +189,16 @@ const schemaList = [
   ...(faqSchema ? [faqSchema] : []),
 ];
 
+const sortedVideos = [...data.media.videos].sort(
+  (a, b) => (a.sort_order ?? 999) - (b.sort_order ?? 999)
+);
+const dmsCoord = data.location.coordinates?.dms;
+const mapsUrl =
+  data.location.coordinates?.google_maps_url ??
+  (coords ? `https://www.google.com/maps?q=${coords.lat},${coords.lng}` : undefined);
+const nearbyLocalityEntries = data.location.nearby_localities
+  .map((slug) => localityMap[slug])
+  .filter((entry): entry is (typeof allLocalities)[number] => Boolean(entry));
 const amenitiesTyped = amenitiesDict as Record<string, Record<Locale, string>>;
 const isClosed = data.status === 'sold' || data.status === 'rented';
 ---
@@ -283,6 +295,41 @@ const isClosed = data.status === 'sold' || data.status === 'rented';
                   )}
                 </figure>
               ))}
+            </div>
+          )}
+          {sortedVideos.length > 0 && (
+            <div class="pt-3">
+              <h2 class="mb-2.5 text-base font-bold text-pine">
+                {locale === 'hi' ? 'प्रॉपर्टी वीडियो झलक' : locale === 'hinglish' ? 'Property Video Gallery' : 'Property Video Gallery'}
+              </h2>
+              <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {sortedVideos.map((vid) => (
+                  <figure class="overflow-hidden rounded-xl border border-border bg-surface">
+                    {vid.playback_url && vid.poster_image ? (
+                      <video controls preload="none" poster={vid.poster_image.src} class="aspect-video w-full bg-ink object-cover">
+                        <source src={vid.playback_url} type="video/mp4" />
+                      </video>
+                    ) : vid.poster_image ? (
+                      <Picture
+                        src={vid.poster_image}
+                        alt={vid.title[locale] ?? vid.title.en}
+                        widths={[480, 960]}
+                        sizes="(max-width: 639px) 100vw, 320px"
+                        formats={['webp']}
+                        fallbackFormat="jpeg"
+                        loading="lazy"
+                        class="aspect-video w-full object-cover"
+                      />
+                    ) : null}
+                    <figcaption class="p-3 text-xs">
+                      <p class="font-semibold text-ink">{vid.title[locale] ?? vid.title.en}</p>
+                      {vid.duration_sec && (
+                        <p class="mt-0.5 text-ink-secondary tabular-nums">{vid.duration_sec}s</p>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           )}
         </section>
@@ -483,6 +530,9 @@ const isClosed = data.status === 'sold' || data.status === 'rented';
           <p class="mt-2 text-sm font-semibold text-ink">
             {localityName ? `${localityName}, ` : ''}{siteConfig.cityLabel[locale]}, {siteConfig.stateLabel[locale]}
           </p>
+          {data.location.unverified_locality_note && !localitySlug && (
+            <p class="mt-1 text-sm text-ink-secondary">{data.location.unverified_locality_note}</p>
+          )}
           {data.location.nearest_landmark && (
             <p class="mt-1 text-sm text-ink-secondary">
               <strong>{t.pdp.landmarkLabel}:</strong> {data.location.nearest_landmark}
@@ -491,6 +541,19 @@ const isClosed = data.status === 'sold' || data.status === 'rented';
           {coords && (
             <p class="mt-1 text-xs text-ink-secondary tabular-nums">
               {t.pdp.coordinatesLabel}: {coords.lat}, {coords.lng}
+              {dmsCoord ? ` (${dmsCoord})` : ''}
+            </p>
+          )}
+          {mapsUrl && (
+            <p class="mt-2">
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center rounded-lg border border-border bg-canvas px-3 text-sm font-semibold text-pine hover:bg-subtle"
+              >
+                {locale === 'hi' ? 'Google Maps पर लोकेशन देखें' : locale === 'hinglish' ? 'Google Maps Par Pin Dekhein' : 'Open Coordinates on Google Maps'} &rarr;
+              </a>
             </p>
           )}
           {localityEntry && (
@@ -505,6 +568,14 @@ const isClosed = data.status === 'sold' || data.status === 'rented';
                 {t.pdp.exploreLocalityLink} &rarr;
               </a>
             )}
+            {nearbyLocalityEntries.map((near) => (
+              <a
+                href={getLocalityRoute(near.data.slug_key, locale)}
+                class="inline-flex min-h-[44px] items-center text-sm font-semibold text-terracotta hover:underline"
+              >
+                {near.data.name} &rarr;
+              </a>
+            ))}
             <a
               href={getRoute(categoryHubKey, locale)}
               class="inline-flex min-h-[44px] items-center text-sm font-semibold text-pine hover:underline"

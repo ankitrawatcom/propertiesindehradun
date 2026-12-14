@@ -4,7 +4,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 import { z } from 'astro/zod';
 import { renderHtaccess, validateRedirectsManifest } from '../src/utils/htaccess';
-import { buildPropertySchema, buildVideoObjectSchemas } from '../src/utils/seo';
+import { buildFaqSchema, buildPropertySchema, buildPropertyWebPageSchema, buildVideoObjectSchemas } from '../src/utils/seo';
 
 // Negative & positive schema invariants matching src/content/config.ts
 const areaSchema = z.object({
@@ -260,11 +260,42 @@ const leakedDraftAssets = fs
 assert.equal(leakedDraftAssets.length, 0, 'Draft property images/posters must NOT be emitted into dist/_astro/');
 
 // Confirm draft PID-DDN-000001 does NOT generate public pages or appear in demo/public outputs
-assert.equal(
-  fs.existsSync(path.join(distDir, 'en/property/draft-1-5-bigha-land-parcel-pid-ddn-000001/index.html')),
-  false,
-  'Draft property must NOT generate a public HTML route'
-);
+for (const loc of ['en', 'hi', 'hinglish'] as const) {
+  const tr = draftYaml.translations[loc];
+  assert.ok(tr, `PID-DDN-000001 must have ${loc} translation block`);
+  assert.equal(tr.status, 'draft', `PID-DDN-000001 ${loc} translation must stay draft`);
+  assert.ok(tr.seo_title && tr.seo_title.length >= 25, `${loc} seo_title required`);
+  assert.ok(tr.seo_description && tr.seo_description.length >= 60, `${loc} seo_description required`);
+  assert.ok(Array.isArray(tr.buyer_faqs) && tr.buyer_faqs.length === 5, `${loc} must include 5 buyer FAQs`);
+  assert.ok(Array.isArray(tr.investment_considerations) && tr.investment_considerations.length >= 2, `${loc} investment notes required`);
+  assert.equal(
+    fs.existsSync(path.join(distDir, `${loc}/property/${tr.slug}/index.html`)),
+    false,
+    `Draft ${loc} property must NOT generate public HTML route`
+  );
+  const faqLd = buildFaqSchema(tr.buyer_faqs) as Record<string, any>;
+  assert.equal(faqLd['@type'], 'FAQPage');
+  assert.equal(faqLd.mainEntity.length, 5);
+}
+
+for (const img of draftYaml.media.staged_images) {
+  assert.ok(img.alt.en && img.alt.hi && img.alt.hinglish, 'All 7 staged images must have EN/HI/Hinglish alt text');
+  assert.ok(img.caption?.en && img.caption?.hi && img.caption?.hinglish, 'All 7 staged images must have EN/HI/Hinglish captions');
+}
+for (const vid of draftYaml.media.staged_videos) {
+  assert.ok(vid.title.en && vid.title.hi && vid.title.hinglish, 'All 3 staged videos must have EN/HI/Hinglish titles');
+  assert.ok(vid.description?.en && vid.description?.hi && vid.description?.hinglish, 'All 3 staged videos must have EN/HI/Hinglish descriptions');
+}
+
+const p3cWebPage = buildPropertyWebPageSchema({
+  name: draftYaml.translations.en.seo_title,
+  description: draftYaml.translations.en.seo_description,
+  url: `/en/property/${draftYaml.translations.en.slug}/`,
+  inLanguage: 'en-IN',
+}) as Record<string, any>;
+assert.equal(p3cWebPage['@type'], 'WebPage');
+assert.equal(p3cWebPage.url, `https://propertiesindehradun.in/en/property/${draftYaml.translations.en.slug}/`);
+
 assert.equal(enHomeHtml.includes('PID-DDN-000001'), false);
 assert.equal(demoSandboxHtml.includes('PID-DDN-000001'), false);
 
