@@ -22,7 +22,10 @@ if (!tr) {
   throw new Error(`Missing ${locale} translation for ${data.id}`);
 }
 
-const primaryImg = data.media.images.find((img) => img.is_primary) ?? data.media.images[0]!;
+const primaryImg = data.media.images.find((img) => img.is_primary) ?? data.media.images[0];
+if (!primaryImg) {
+  throw new Error(`Missing primary image for public listing ${data.id}`);
+}
 const imgAlt = primaryImg.alt[locale] ?? primaryImg.alt.en;
 const priceInr = getPrimaryPriceInr(property);
 const priceFormatted =

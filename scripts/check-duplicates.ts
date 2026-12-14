@@ -6,7 +6,11 @@ interface PropRecord {
   id: string;
   transaction_type: string;
   category: string;
-  location: { locality_slug: string };
+  location: {
+    locality_slug?: string;
+    coordinates?: { lat: number; lng: number };
+    approx_coordinates?: { lat: number; lng: number };
+  };
   pricing: { asking_price_inr?: number; rent_monthly_inr?: number };
   measurements: { comparable_sqft_estimate?: number };
 }
@@ -23,8 +27,18 @@ for (let i = 0; i < records.length; i += 1) {
   for (let j = i + 1; j < records.length; j += 1) {
     const a = records[i]!;
     const b = records[j]!;
+    const sameLocality =
+      Boolean(a.location.locality_slug) &&
+      a.location.locality_slug === b.location.locality_slug;
+    const coordA = a.location.coordinates ?? a.location.approx_coordinates;
+    const coordB = b.location.coordinates ?? b.location.approx_coordinates;
+    const nearCoords =
+      Boolean(coordA && coordB) &&
+      Math.abs((coordA?.lat ?? 0) - (coordB?.lat ?? 0)) < 0.001 &&
+      Math.abs((coordA?.lng ?? 0) - (coordB?.lng ?? 0)) < 0.001;
+
     if (
-      a.location.locality_slug === b.location.locality_slug &&
+      (sameLocality || nearCoords) &&
       a.category === b.category &&
       a.transaction_type === b.transaction_type
     ) {
@@ -34,8 +48,8 @@ for (let i = 0; i < records.length; i += 1) {
       const aA = a.measurements.comparable_sqft_estimate ?? 0;
       const aB = b.measurements.comparable_sqft_estimate ?? 0;
       const areaDiff = aA > 0 ? Math.abs(aA - aB) / aA : 1;
-      if (priceDiff <= 0.1 && areaDiff <= 0.05) {
-        candidates.push(`${a.id} <-> ${b.id} (${a.location.locality_slug}/${a.category})`);
+      if (priceDiff <= 0.1 && (areaDiff <= 0.05 || nearCoords)) {
+        candidates.push(`${a.id} <-> ${b.id} (${a.location.locality_slug ?? 'coord-match'}/${a.category})`);
       }
     }
   }

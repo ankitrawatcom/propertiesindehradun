@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import yaml from 'js-yaml';
 import { z } from 'astro/zod';
 import { renderHtaccess, validateRedirectsManifest } from '../src/utils/htaccess';
 
@@ -136,10 +137,128 @@ assert.ok(demoSandboxHtml.includes('PID-DDN-900001') && demoSandboxHtml.includes
 const hinglishHomeHtml = fs.readFileSync(path.join(distDir, 'hinglish/index.html'), 'utf8');
 assert.ok(hinglishHomeHtml.includes('<meta property="og:locale" content="hi_Latn_IN">'), 'Hinglish og:locale must use underscore formatting');
 
-// 6. Verify .htaccess generation & Sold/Rented/Withdrawn redirect guardrails
+// 6. Verify .htaccess generation, Phase 2C canonical apex domain lock & Sold/Rented/Withdrawn guardrails
 const htaccessText = fs.readFileSync(path.join(distDir, '.htaccess'), 'utf8');
 assert.ok(htaccessText.includes('ErrorDocument 404 /404.html'), 'dist/.htaccess must include custom 404 handler');
-assert.ok(!htaccessText.includes('RewriteCond %{HTTP_HOST}'), 'Canonical www/apex host redirect must remain omitted pending OD-03');
+
+const wwwIdx = htaccessText.indexOf('RewriteCond %{HTTP_HOST} ^www\\.propertiesindehradun\\.in$ [NC]');
+const wwwTargetIdx = htaccessText.indexOf('RewriteRule ^ https://propertiesindehradun.in%{REQUEST_URI} [L,R=301]');
+const httpsIdx = htaccessText.indexOf('RewriteCond %{HTTPS} !=on');
+assert.ok(wwwIdx !== -1 && wwwTargetIdx > wwwIdx, 'dist/.htaccess must permanently 301 redirect www to apex');
+assert.ok(httpsIdx > wwwTargetIdx, 'www-to-apex redirect must precede HTTPS fallback for single-hop http://www -> https://apex');
+
+const robotsText = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+assert.ok(robotsText.includes('Sitemap: https://propertiesindehradun.in/sitemap-index.xml'), 'robots.txt must reference apex sitemap-index');
+assert.ok(!robotsText.includes('www.'), 'robots.txt must not reference www host');
+
+const sitemapIndexXml = fs.readFileSync(path.join(distDir, 'sitemap-index.xml'), 'utf8');
+assert.ok(sitemapIndexXml.includes('https://propertiesindehradun.in/sitemap-en.xml'), 'sitemap-index must emit apex URLs');
+assert.ok(!sitemapIndexXml.includes('www.propertiesindehradun.in'), 'sitemap-index must not emit www URLs');
+
+assert.ok(enHomeHtml.includes('<link rel="canonical" href="https://propertiesindehradun.in/en/">'), 'EN homepage canonical must use apex');
+assert.ok(enHomeHtml.includes('<meta property="og:url" content="https://propertiesindehradun.in/en/">'), 'EN homepage og:url must use apex');
+assert.ok(!enHomeHtml.includes('www.propertiesindehradun.in'), 'EN homepage must have zero www canonical references');
+
+// 7. Phase 3A intake validation invariants & sample draft property PID-DDN-000001
+const phase3IntakeSchema = z
+  .object({
+    id: z.string().regex(/^PID-DDN-[0-9]{6}$/),
+    status: z.enum(['draft', 'published', 'under_offer', 'sold', 'rented', 'withdrawn']),
+    location: z.object({
+      locality_slug: z.string().min(2).optional(),
+      coordinates: z
+        .object({
+          lat: z.number(),
+          lng: z.number(),
+          dms: z.string().optional(),
+        })
+        .optional(),
+    }),
+    measurements: z.object({
+      plot_area: areaSchema.optional(),
+      converted_area: z
+        .object({
+          value: z.number().positive(),
+          unit: z.enum(['sqft', 'sqyd', 'sqm', 'acre']),
+          conversion_basis: z.string().min(5),
+        })
+        .optional(),
+    }),
+    media: z.object({
+      images: z.array(z.unknown()).default([]),
+      raw_archives: z.array(z.unknown()).default([]),
+    }),
+  })
+  .superRefine((data, ctx) => {
+    if (
+      data.measurements.plot_area &&
+      ['bigha', 'biswa', 'nali'].includes(data.measurements.plot_area.unit) &&
+      !data.measurements.plot_area.is_approximate
+    ) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Regional unit must set is_approximate: true' });
+    }
+    if (['published', 'under_offer', 'sold', 'rented'].includes(data.status)) {
+      if (!data.location.locality_slug) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Public listing requires locality_slug' });
+      }
+      if (data.media.images.length === 0) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Public listing requires >= 1 curated image' });
+      }
+    }
+  });
+
+// Negative Phase 3A tests: publishing without locality or images must fail; converted_area without basis must fail
+assert.equal(
+  phase3IntakeSchema.safeParse({
+    id: 'PID-DDN-000099',
+    status: 'published',
+    location: {},
+    measurements: { plot_area: { value: 1.5, unit: 'bigha', is_approximate: true } },
+    media: { images: [] },
+  }).success,
+  false
+);
+assert.equal(
+  phase3IntakeSchema.safeParse({
+    id: 'PID-DDN-000099',
+    status: 'draft',
+    location: {},
+    measurements: { converted_area: { value: 10000, unit: 'sqft', conversion_basis: '' } },
+    media: { images: [] },
+  }).success,
+  false
+);
+
+// Positive Phase 3A test: sample draft record PID-DDN-000001
+const draftYaml = yaml.load(
+  fs.readFileSync(path.resolve('src/content/properties/pid-ddn-000001.yaml'), 'utf8')
+) as Record<string, any>;
+assert.equal(phase3IntakeSchema.safeParse(draftYaml).success, true, 'Sample draft PID-DDN-000001 must satisfy intake schema');
+assert.equal(draftYaml.status, 'draft');
+assert.equal(draftYaml.is_synthetic_demo, false);
+assert.equal(draftYaml.location.locality_slug, undefined, 'Sample draft must NOT invent a locality_slug');
+assert.equal(draftYaml.location.coordinates.lat, 30.396244);
+assert.equal(draftYaml.location.coordinates.lng, 78.143028);
+assert.equal(draftYaml.location.coordinates.dms, '30°23\'46.5"N 78°08\'34.9"E');
+assert.equal(draftYaml.pricing.asking_price_inr, 20000000);
+assert.equal(draftYaml.pricing.price_type, 'total_price');
+assert.equal(draftYaml.measurements.plot_area.value, 1.5);
+assert.equal(draftYaml.measurements.plot_area.unit, 'bigha');
+assert.equal(draftYaml.measurements.plot_area.is_approximate, true);
+assert.equal(draftYaml.measurements.converted_area, undefined, 'Sample draft must NOT invent sq.ft conversion');
+assert.equal(draftYaml.verification.is_verified, false);
+assert.equal(draftYaml.permitted_uses[0].status, 'seller_provided');
+assert.equal(draftYaml.media.images.length, 0);
+assert.equal(draftYaml.media.raw_archives.length, 2);
+
+// Confirm draft PID-DDN-000001 does NOT generate public pages or appear in demo/public outputs
+assert.equal(
+  fs.existsSync(path.join(distDir, 'en/property/draft-1-5-bigha-land-parcel-pid-ddn-000001/index.html')),
+  false,
+  'Draft property must NOT generate a public HTML route'
+);
+assert.equal(enHomeHtml.includes('PID-DDN-000001'), false);
+assert.equal(demoSandboxHtml.includes('PID-DDN-000001'), false);
 
 const sampleHtaccess = renderHtaccess({
   redirects: [
@@ -188,4 +307,4 @@ assert.throws(() =>
   })
 );
 
-console.log('All Phase 2/2B schema, redirect guardrail, demo isolation, noindex gating, and multilingual assertions PASSED.');
+console.log('All Phase 2/2B/2C/3A schema, canonical apex domain, redirect, intake draft, media, and multilingual assertions PASSED.');

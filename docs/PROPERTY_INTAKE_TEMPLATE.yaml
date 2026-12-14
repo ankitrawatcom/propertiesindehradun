@@ -1,0 +1,164 @@
+# ==============================================================================
+# PropertiesInDehradun.in — Canonical Property Intake Template (Phase 3A)
+# Copy to: src/content/properties/pid-ddn-xxxxxx.yaml
+# Rules:
+#   - Assign sequential ID: PID-DDN-000001+ (PID-DDN-900xxx reserved for synthetic demos)
+#   - Keep status: "draft" until locality, media, measurements & approvals are verified
+#   - NEVER invent locality, exact sq.ft from bigha, road width, title, or RERA/MDDA status
+#   - NEVER put PII (owner phone, Aadhaar, PAN, Khatauni scans) or raw ZIPs in this file
+# ==============================================================================
+
+id: "PID-DDN-000000"
+is_synthetic_demo: false
+transaction_type: "sale" # sale | rent
+category: "residential-land" # plot | residential-land | flat | apartment | independent-house | duplex | villa | luxury-home | vacation-home | holiday-home
+tags: [] # optional: luxury | vacation-home | gated-society | mountain-view | corner-plot
+
+status: "draft" # draft | pending_review | verification_pending | approved | published | under_offer | sold | rented | withdrawn | archived
+keep_indexed: false # true only for maintained published/sold/rented pages
+
+source_type: "owner_listed" # business_owned | directly_represented | owner_listed | builder_project | agent_listed
+attribution:
+  entity_name: "Pending verification"
+  authorization_confirmed: false
+  authorization_type: "owner_consent" # direct_ownership | exclusive_mandate | non_exclusive_mandate | owner_consent | builder_mandate
+
+pricing:
+  asking_price_inr: 1 # required for sale (positive integer INR)
+  # rent_monthly_inr: 25000 # required for rent
+  price_type: "total_price" # total_price | per_sqyd | per_sqft | per_bigha | per_acre | monthly_rent | on_request
+  # security_deposit_inr: 50000
+  negotiable: false
+
+location:
+  # locality_slug: "rajpur-road" # REQUIRED before publishing; omit in draft if unconfirmed
+  sub_locality: ""
+  nearest_landmark: ""
+  unverified_locality_note: ""
+  city: "Dehradun"
+  district: "Dehradun"
+  state: "Uttarakhand"
+  # postal_code: "248001"
+  coordinates:
+    lat: 30.3165
+    lng: 78.0322
+    dms: ""
+    # google_maps_url: "https://maps.google.com/?q=..."
+    precision: "seller_submitted_pin" # seller_submitted_pin | owner_verified_pin | locality_centroid | corridor_approx | street_approx
+
+measurements:
+  plot_area:
+    value: 1
+    unit: "bigha" # sqft | sqyd | sqm | acre | bigha | biswa | nali
+    is_approximate: true # MUST be true for bigha, biswa, nali
+    conversion_note: "Original unit recorded verbatim; no unverified sq.ft conversion claimed."
+  # carpet_area:
+  #   value: 1200
+  #   unit: "sqft"
+  # builtup_area:
+  #   value: 1450
+  #   unit: "sqft"
+  # converted_area: # Populate ONLY when conversion_basis is explicitly documented
+  #   value: 0
+  #   unit: "sqft"
+  #   conversion_basis: ""
+  #   is_approximate: true
+
+specs:
+  bedrooms: 0
+  bathrooms: 0
+  balconies: 0
+  furnishing: "not_applicable" # unfurnished | semi_furnished | fully_furnished | not_applicable
+  parking:
+    spaces: 0
+    type: "none" # none | open | covered | stilt | garage
+  facing: "unknown" # north | south | east | west | north_east | north_west | south_east | south_west | unknown
+  # road_width_ft: 30 # Populate ONLY when verified
+  construction_status: "open_plot" # ready_to_move | under_construction | new_launch | resale | open_plot
+  possession_status: "custom" # immediate | within_3_months | within_6_months | within_1_year | over_1_year | custom
+  amenities: []
+
+road_access:
+  # width_ft: 30
+  surface: "unverified" # paved | concrete | kaccha | unverified
+  access_type: "unverified" # public_road | private_approach | unverified
+  verification_status: "not_yet_verified" # seller_provided | owner_verified | independently_documented | not_yet_verified
+  notes: "Road width, surface, and public road ownership pending site verification."
+
+characteristics:
+  topography: "Unverified"
+  # frontage_ft: 60
+  boundary_status: "unverified" # fenced | walled | demarcated | open_unmarked | unverified
+  surrounding_context: ""
+  notes: ""
+
+utilities:
+  electricity: "unverified" # available | nearby_line | not_available | unverified
+  water: "unverified" # municipal | borewell | natural_source | not_available | unverified
+  verification_status: "not_yet_verified"
+  notes: ""
+
+ownership_docs:
+  ownership_type: "unverified" # freehold | leasehold | power_of_attorney | joint_ownership | unverified
+  available_documents: []
+  title_verification_status: "not_yet_verified"
+  notes: "Sanitized summary only. Raw Khatauni/title documents stay in offline encrypted vault."
+
+permitted_uses:
+  - use: "Unverified proposed use"
+    status: "not_yet_verified"
+    basis_note: "Pending land-use and MDDA/TCP zoning verification."
+
+fact_provenance:
+  seller_provided: []
+  owner_verified: []
+  independently_documented: []
+  pending_verification: []
+
+regulatory:
+  ukrera_status: "unverified" # registered | exempt_under_threshold | not_applicable | unverified
+  # ukrera_reg_no: ""
+  mdda_status: "unverified" # approved_verified | outside_mdda_limits | unverified | not_applicable
+  # mdda_permit_no: ""
+  land_use_status: "unknown" # residential_sanctioned | sec_143_converted | agricultural_restricted | mixed_use | unknown
+
+verification:
+  is_verified: false
+  # last_verified_at: "YYYY-MM-DD" # Required if is_verified: true
+  verified_scopes: [] # ownership_reviewed | authorization_reviewed | mdda_checked | ukrera_checked | site_visited
+  public_note: "Draft intake record pending owner verification."
+
+media:
+  images: [] # Populate after extracting ZIPs, stripping EXIF, renaming & moving to src/assets/properties/pid-ddn-xxxxxx/
+  videos: []
+  raw_archives: []
+
+enquiry:
+  contact_channel_key: "primary_sales_desk"
+
+translations:
+  en:
+    status: "draft" # draft | approved
+    slug: "draft-property-intake-pid-ddn-000000"
+    title: "Draft Property Intake Record Template"
+    summary: "Neutral intake summary describing only confirmed property facts without unverified claims."
+    description: |
+      Detailed property description in English using only verified facts and clearly distinguishing seller-provided claims.
+    highlights:
+      - "Pending site and document verification"
+  # hi:
+  #   status: "draft"
+  #   slug: "draft-property-intake-hi-pid-ddn-000000"
+  #   title: "..."
+  #   summary: "..."
+  #   description: "..."
+  #   highlights:
+  #     - "..."
+  # hinglish:
+  #   status: "draft"
+  #   slug: "draft-property-intake-hinglish-pid-ddn-000000"
+  #   title: "..."
+  #   summary: "..."
+  #   description: "..."
+  #   highlights:
+  #     - "..."

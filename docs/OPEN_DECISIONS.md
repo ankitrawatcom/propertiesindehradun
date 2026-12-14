@@ -11,7 +11,7 @@
 |---|---|---|---|
 | **OD-01** | **Hostinger Static `public_html/` & Inode Verification** | Confirm exact `public_html/` path, current inode usage, and active SSL configuration before deployment automation. | Verify in hPanel or authorize read-only SSH check when ready for deployment prep. |
 | **OD-02** | **Static Deployment Method (`dist/` to `public_html/`)** | Choose between: (A) GitHub Actions building `dist/` and deploying via SSH/rsync, (B) Hostinger hPanel Git Astro static build preset, or (C) Manual/local build upload of `dist/`. | Confirm preferred deployment workflow prior to Phase 6. |
-| **OD-03** | **Canonical Host (`propertiesindehradun.in` vs `www`)** | `.htaccess` must enforce one canonical hostname via `301` redirect to prevent duplicate indexing. | Confirm apex (`https://propertiesindehradun.in`) vs `www`. |
+| **OD-03** | **Canonical Host (`propertiesindehradun.in` vs `www`)** | **RESOLVED (Phase 2C Owner Decision):** Permanent canonical URL is `https://propertiesindehradun.in/` (apex without `www`). `www.propertiesindehradun.in` permanently `301`-redirects to apex HTTPS in `dist/.htaccess`, and all canonical tags, hreflang, sitemaps, OG URLs, and JSON-LD emit apex URLs. | Locked — no further action needed. |
 
 ---
 

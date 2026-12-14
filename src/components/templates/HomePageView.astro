@@ -293,7 +293,7 @@ const faqSchema = buildFaqSchema(copy.faqs);
             <PropertyCard
               property={prop}
               locale={locale}
-              localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
+              localityName={localityNames[prop.data.location.locality_slug ?? ''] ?? prop.data.location.locality_slug ?? ''}
               eagerImage={idx < 3}
             />
           ))}

@@ -1,0 +1,133 @@
+id: "PID-DDN-000001"
+is_synthetic_demo: false
+transaction_type: "sale"
+category: "residential-land"
+tags: []
+
+status: "draft"
+keep_indexed: false
+
+source_type: "owner_listed"
+attribution:
+  entity_name: "Initial owner-supplied intake brief (pending authorization & seller identity verification)"
+  authorization_confirmed: false
+  authorization_type: "owner_consent"
+
+pricing:
+  asking_price_inr: 20000000
+  price_type: "total_price"
+  negotiable: false
+
+location:
+  unverified_locality_note: "Exact Dehradun locality/revenue village pending confirmation from coordinates 30.396244, 78.143028 before any locality slug assignment."
+  city: "Dehradun"
+  district: "Dehradun"
+  state: "Uttarakhand"
+  coordinates:
+    lat: 30.396244
+    lng: 78.143028
+    dms: "30°23'46.5\"N 78°08'34.9\"E"
+    precision: "seller_submitted_pin"
+
+measurements:
+  plot_area:
+    value: 1.5
+    unit: "bigha"
+    is_approximate: true
+    conversion_note: "Reported as 1.5 Bigha. Exact square-foot/square-yard conversion omitted until local settlement/revenue bigha basis is confirmed from documents."
+
+specs:
+  furnishing: "not_applicable"
+  parking:
+    spaces: 0
+    type: "none"
+  facing: "unknown"
+  construction_status: "open_plot"
+  possession_status: "custom"
+  amenities: []
+
+road_access:
+  surface: "unverified"
+  access_type: "unverified"
+  verification_status: "not_yet_verified"
+  notes: "Road width, surface, and public road ownership have not been verified yet."
+
+characteristics:
+  boundary_status: "unverified"
+  notes: "Terrain, frontage, and site boundaries await review of unpacked ZIP media and site visit."
+
+utilities:
+  electricity: "unverified"
+  water: "unverified"
+  verification_status: "not_yet_verified"
+  notes: "Electricity and water connection status not yet verified."
+
+ownership_docs:
+  ownership_type: "unverified"
+  available_documents: []
+  title_verification_status: "not_yet_verified"
+  notes: "No ownership documents or land-use records have been verified yet."
+
+permitted_uses:
+  - use: "Hotel, resort and hospitality project"
+    status: "seller_provided"
+    basis_note: "Noted as a potential use only; land-use classification, zoning, road norms, and hospitality approvals are unverified."
+
+fact_provenance:
+  seller_provided:
+    - "Land area reported as 1.5 Bigha"
+    - "Total asking price of Rs 2 Crore (INR 2,00,00,000)"
+    - "Location pin supplied as 30.396244, 78.143028 (DMS: 30°23'46.5\"N 78°08'34.9\"E)"
+    - "Potential project suitability described as hotel, resort, and hospitality project"
+    - "Two owner-supplied ZIP archives containing property photographs and videos"
+  owner_verified: []
+  independently_documented: []
+  pending_verification:
+    - "Confirm mapped Dehradun locality / revenue village without guessing"
+    - "Unpack both owner-supplied ZIP archives offline, strip EXIF/GPS, curate photos, and assign video posters"
+    - "Confirm local bigha-to-sqft conversion standard against revenue records before adding any converted area"
+    - "Verify approach road width, public road access, electricity, water, ownership documents, MDDA/TCP applicability, UKRERA status, and hospitality permissibility"
+    - "Author verified Hindi and Hinglish copy prior to promotion from draft"
+
+regulatory:
+  ukrera_status: "unverified"
+  mdda_status: "unverified"
+  land_use_status: "unknown"
+
+verification:
+  is_verified: false
+  verified_scopes: []
+  public_note: "Draft intake record only. Kept unpublished until locality, documents, measurements, approvals, and curated media are verified."
+
+media:
+  images: []
+  videos: []
+  raw_archives:
+    - archive_label: "owner-supplied-archive-01"
+      archive_type: "owner_zip"
+      media_contents: "photos_and_videos"
+      intake_status: "pending_extraction"
+      vault_note: "First owner-supplied ZIP archive containing property photographs and videos; retained offline for EXIF stripping and visual review."
+    - archive_label: "owner-supplied-archive-02"
+      archive_type: "owner_zip"
+      media_contents: "photos_and_videos"
+      intake_status: "pending_extraction"
+      vault_note: "Second owner-supplied ZIP archive containing property photographs and videos; retained offline for EXIF stripping and visual review."
+
+enquiry:
+  contact_channel_key: "primary_sales_desk"
+
+translations:
+  en:
+    status: "draft"
+    slug: "draft-1-5-bigha-land-parcel-pid-ddn-000001"
+    title: "Draft: 1.5 Bigha Land Parcel with Hospitality Potential (Pending Verification)"
+    summary: "Draft intake entry for a 1.5 Bigha land parcel offered at a total asking price of Rs 2 Crore near coordinates 30.396244, 78.143028."
+    description: |
+      Draft intake record created from owner-supplied summary facts: approximately 1.5 Bigha land parcel with a total asking price of Rs 2 Crore, pinned at 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E), and noted for potential hotel, resort, and hospitality development.
+      Locality classification, exact square-foot conversion, road width, utilities, ownership status, and regulatory approvals have not yet been verified and are intentionally withheld from publication.
+    highlights:
+      - "Reported land area: 1.5 Bigha (approximate unit)"
+      - "Total asking price: Rs 2 Crore"
+      - "Coordinates: 30.396244, 78.143028 (30°23'46.5\"N 78°08'34.9\"E)"
+      - "Two owner-supplied photo/video ZIP archives pending offline triage"

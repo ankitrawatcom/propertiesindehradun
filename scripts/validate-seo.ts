@@ -111,10 +111,31 @@ for (const file of htmlFiles) {
     }
   }
 
+  const ogUrlMatch = html.match(/<meta property="og:url" content="([^"]+)"/);
+  if (!ogUrlMatch || ogUrlMatch[1] !== `${siteUrl}${expectedPath}`) {
+    console.error(`[SEO ERROR] ${expectedPath}: og:url mismatch (${ogUrlMatch?.[1]})`);
+    errors += 1;
+  }
+
+  if (html.includes('www.propertiesindehradun.in') || html.includes('http://propertiesindehradun.in')) {
+    console.error(`[SEO ERROR] ${expectedPath}: conflicting canonical host (www or http) found in HTML`);
+    errors += 1;
+  }
+
+  if (html.includes('PID-DDN-000001') || html.includes('draft-1-5-bigha')) {
+    console.error(`[SEO ERROR] ${expectedPath}: draft property PID-DDN-000001 leaked into public HTML`);
+    errors += 1;
+  }
+
   const jsonLdMatches = html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
   for (const m of jsonLdMatches) {
     try {
-      JSON.parse(m[1]!);
+      const parsed = JSON.parse(m[1]!);
+      const rawSchema = JSON.stringify(parsed);
+      if (rawSchema.includes('www.propertiesindehradun.in') || rawSchema.includes('http://propertiesindehradun.in')) {
+        console.error(`[SCHEMA ERROR] ${expectedPath}: conflicting canonical host in JSON-LD`);
+        errors += 1;
+      }
     } catch {
       console.error(`[SCHEMA ERROR] ${expectedPath}: invalid JSON-LD`);
       errors += 1;
@@ -160,12 +181,48 @@ for (const reqFile of ['.htaccess', 'robots.txt', 'sitemap-index.xml', 'sitemap-
   if (!fs.existsSync(full)) {
     console.error(`[SEO ERROR] Missing ${reqFile} in dist/`);
     errors += 1;
-  } else if (reqFile.startsWith('sitemap-') && reqFile !== 'sitemap-index.xml') {
-    const xml = fs.readFileSync(full, 'utf8');
-    if (xml.includes('pid-ddn-9000') || xml.includes('dalanwala') || xml.includes('demo-search')) {
-      console.error(`[SEO ERROR] ${reqFile} leaked demo, demo-search, or noindex locality URL!`);
+  } else if (reqFile === '.htaccess') {
+    const ht = fs.readFileSync(full, 'utf8');
+    if (
+      !ht.includes('RewriteCond %{HTTP_HOST} ^www\\.propertiesindehradun\\.in$ [NC]') ||
+      !ht.includes('RewriteRule ^ https://propertiesindehradun.in%{REQUEST_URI} [L,R=301]')
+    ) {
+      console.error('[SEO ERROR] dist/.htaccess missing www-to-apex 301 canonical redirect rule');
       errors += 1;
     }
+  } else if (reqFile === 'robots.txt') {
+    const rob = fs.readFileSync(full, 'utf8');
+    if (!rob.includes('Sitemap: https://propertiesindehradun.in/sitemap-index.xml') || rob.includes('www.')) {
+      console.error('[SEO ERROR] dist/robots.txt sitemap must point to canonical apex domain');
+      errors += 1;
+    }
+  } else if (reqFile.startsWith('sitemap-')) {
+    const xml = fs.readFileSync(full, 'utf8');
+    if (xml.includes('www.propertiesindehradun.in') || xml.includes('http://propertiesindehradun.in')) {
+      console.error(`[SEO ERROR] ${reqFile} contains conflicting host (www or http)`);
+      errors += 1;
+    }
+    if (xml.includes('pid-ddn-9000') || xml.includes('pid-ddn-000001') || xml.includes('dalanwala') || xml.includes('demo-search')) {
+      console.error(`[SEO ERROR] ${reqFile} leaked demo, draft, demo-search, or noindex locality URL!`);
+      errors += 1;
+    }
+  }
+}
+
+// Confirm no .zip archives ever ship into dist/
+function walkAllFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkAllFiles(full));
+    else out.push(full);
+  }
+  return out;
+}
+for (const distFile of walkAllFiles(distDir)) {
+  if (distFile.toLowerCase().endsWith('.zip')) {
+    console.error(`[SEO ERROR] Raw ZIP file leaked into dist/: ${distFile}`);
+    errors += 1;
   }
 }
 

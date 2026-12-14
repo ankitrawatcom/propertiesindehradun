@@ -47,12 +47,26 @@ const translationBlockSchema = z.object({
   seo_description: z.string().max(320).optional(),
 });
 
+const verificationTierEnum = z.enum([
+  'seller_provided',
+  'owner_verified',
+  'independently_documented',
+  'not_yet_verified',
+]);
+
 const areaMeasurementSchema = z.object({
   value: z.number().positive(),
   unit: z.enum(['sqft', 'sqyd', 'sqm', 'acre', 'bigha', 'biswa', 'nali']),
   is_approximate: z.boolean().default(false),
   conversion_note: z.string().optional(),
 });
+
+const PUBLIC_LIFECYCLE_STATUSES = new Set([
+  'published',
+  'under_offer',
+  'sold',
+  'rented',
+]);
 
 const properties = defineCollection({
   type: 'data',
@@ -91,16 +105,44 @@ const properties = defineCollection({
         pricing: z.object({
           asking_price_inr: z.number().int().positive().optional(),
           rent_monthly_inr: z.number().int().positive().optional(),
+          price_type: z
+            .enum([
+              'total_price',
+              'per_sqyd',
+              'per_sqft',
+              'per_bigha',
+              'per_acre',
+              'monthly_rent',
+              'on_request',
+            ])
+            .optional(),
           security_deposit_inr: z.number().int().nonnegative().optional(),
           negotiable: z.boolean().default(false),
         }),
         location: z.object({
-          locality_slug: z.string().min(2),
+          locality_slug: z.string().min(2).optional(),
           sub_locality: z.string().optional(),
+          nearest_landmark: z.string().optional(),
+          unverified_locality_note: z.string().optional(),
           city: z.string().default('Dehradun'),
           district: z.string().default('Dehradun'),
           state: z.string().default('Uttarakhand'),
           postal_code: z.string().regex(/^[0-9]{6}$/).optional(),
+          coordinates: z
+            .object({
+              lat: z.number().min(-90).max(90),
+              lng: z.number().min(-180).max(180),
+              dms: z.string().optional(),
+              google_maps_url: z.string().url().optional(),
+              precision: z.enum([
+                'seller_submitted_pin',
+                'owner_verified_pin',
+                'locality_centroid',
+                'corridor_approx',
+                'street_approx',
+              ]),
+            })
+            .optional(),
           approx_coordinates: z
             .object({
               lat: z.number(),
@@ -127,22 +169,34 @@ const properties = defineCollection({
               unit: z.enum(['sqft', 'sqyd', 'sqm']),
             })
             .optional(),
+          converted_area: z
+            .object({
+              value: z.number().positive(),
+              unit: z.enum(['sqft', 'sqyd', 'sqm', 'acre']),
+              conversion_basis: z.string().min(5),
+              is_approximate: z.boolean().default(true),
+            })
+            .optional(),
           comparable_sqft_estimate: z.number().positive().optional(),
         }),
         specs: z.object({
           bedrooms: z.number().int().min(0).max(20).optional(),
           bathrooms: z.number().int().min(0).max(20).optional(),
           balconies: z.number().int().min(0).max(20).optional(),
-          furnishing: z.enum([
-            'unfurnished',
-            'semi_furnished',
-            'fully_furnished',
-            'not_applicable',
-          ]),
-          parking: z.object({
-            spaces: z.number().int().min(0).max(20),
-            type: z.enum(['none', 'open', 'covered', 'stilt', 'garage']),
-          }),
+          furnishing: z
+            .enum([
+              'unfurnished',
+              'semi_furnished',
+              'fully_furnished',
+              'not_applicable',
+            ])
+            .default('not_applicable'),
+          parking: z
+            .object({
+              spaces: z.number().int().min(0).max(20),
+              type: z.enum(['none', 'open', 'covered', 'stilt', 'garage']),
+            })
+            .default({ spaces: 0, type: 'none' }),
           facing: z
             .enum([
               'north',
@@ -157,23 +211,109 @@ const properties = defineCollection({
             ])
             .default('unknown'),
           road_width_ft: z.number().positive().optional(),
-          construction_status: z.enum([
-            'ready_to_move',
-            'under_construction',
-            'new_launch',
-            'resale',
-            'open_plot',
-          ]),
-          possession_status: z.enum([
-            'immediate',
-            'within_3_months',
-            'within_6_months',
-            'within_1_year',
-            'over_1_year',
-            'custom',
-          ]),
+          construction_status: z
+            .enum([
+              'ready_to_move',
+              'under_construction',
+              'new_launch',
+              'resale',
+              'open_plot',
+            ])
+            .default('open_plot'),
+          possession_status: z
+            .enum([
+              'immediate',
+              'within_3_months',
+              'within_6_months',
+              'within_1_year',
+              'over_1_year',
+              'custom',
+            ])
+            .default('custom'),
           amenities: z.array(z.string()).default([]),
         }),
+        road_access: z
+          .object({
+            width_ft: z.number().positive().optional(),
+            surface: z
+              .enum(['paved', 'concrete', 'kaccha', 'unverified'])
+              .default('unverified'),
+            access_type: z
+              .enum(['public_road', 'private_approach', 'unverified'])
+              .default('unverified'),
+            verification_status: verificationTierEnum.default('not_yet_verified'),
+            notes: z.string().optional(),
+          })
+          .optional(),
+        characteristics: z
+          .object({
+            topography: z.string().optional(),
+            frontage_ft: z.number().positive().optional(),
+            boundary_status: z
+              .enum([
+                'fenced',
+                'walled',
+                'demarcated',
+                'open_unmarked',
+                'unverified',
+              ])
+              .default('unverified'),
+            surrounding_context: z.string().optional(),
+            notes: z.string().optional(),
+          })
+          .optional(),
+        utilities: z
+          .object({
+            electricity: z
+              .enum(['available', 'nearby_line', 'not_available', 'unverified'])
+              .default('unverified'),
+            water: z
+              .enum([
+                'municipal',
+                'borewell',
+                'natural_source',
+                'not_available',
+                'unverified',
+              ])
+              .default('unverified'),
+            verification_status: verificationTierEnum.default('not_yet_verified'),
+            notes: z.string().optional(),
+          })
+          .optional(),
+        ownership_docs: z
+          .object({
+            ownership_type: z
+              .enum([
+                'freehold',
+                'leasehold',
+                'power_of_attorney',
+                'joint_ownership',
+                'unverified',
+              ])
+              .default('unverified'),
+            available_documents: z.array(z.string()).default([]),
+            title_verification_status:
+              verificationTierEnum.default('not_yet_verified'),
+            notes: z.string().optional(),
+          })
+          .optional(),
+        permitted_uses: z
+          .array(
+            z.object({
+              use: z.string().min(3),
+              status: verificationTierEnum,
+              basis_note: z.string().optional(),
+            })
+          )
+          .default([]),
+        fact_provenance: z
+          .object({
+            seller_provided: z.array(z.string()).default([]),
+            owner_verified: z.array(z.string()).default([]),
+            independently_documented: z.array(z.string()).default([]),
+            pending_verification: z.array(z.string()).default([]),
+          })
+          .optional(),
         regulatory: z.object({
           ukrera_status: z.enum([
             'registered',
@@ -219,6 +359,15 @@ const properties = defineCollection({
               z.object({
                 src: image(),
                 is_primary: z.boolean().default(false),
+                sort_order: z.number().int().positive().optional(),
+                original_filename: z.string().optional(),
+                caption: z
+                  .object({
+                    en: z.string().optional(),
+                    hi: z.string().optional(),
+                    hinglish: z.string().optional(),
+                  })
+                  .optional(),
                 alt: z.object({
                   en: z.string().min(8),
                   hi: z.string().min(8).optional(),
@@ -226,7 +375,49 @@ const properties = defineCollection({
                 }),
               })
             )
-            .min(1),
+            .default([]),
+          videos: z
+            .array(
+              z.object({
+                title: z.object({
+                  en: z.string().min(3),
+                  hi: z.string().optional(),
+                  hinglish: z.string().optional(),
+                }),
+                sort_order: z.number().int().positive().default(1),
+                original_filename: z.string().optional(),
+                archive_ref: z.string().optional(),
+                poster_image: image().optional(),
+                playback_url: z.string().url().optional(),
+                duration_sec: z.number().int().positive().optional(),
+                verification_status:
+                  verificationTierEnum.default('seller_provided'),
+              })
+            )
+            .default([]),
+          raw_archives: z
+            .array(
+              z.object({
+                archive_label: z.string().min(2),
+                archive_type: z
+                  .enum(['owner_zip', 'site_visit_batch', 'other'])
+                  .default('owner_zip'),
+                media_contents: z.enum([
+                  'photos_and_videos',
+                  'photos_only',
+                  'videos_only',
+                ]),
+                intake_status: z
+                  .enum([
+                    'pending_extraction',
+                    'curated',
+                    'archived_offline',
+                  ])
+                  .default('pending_extraction'),
+                vault_note: z.string().optional(),
+              })
+            )
+            .default([]),
           video_url: z.string().url().optional(),
         }),
         enquiry: z.object({
@@ -268,14 +459,50 @@ const properties = defineCollection({
         if (
           data.measurements.plot_area &&
           (data.measurements.plot_area.unit === 'bigha' ||
-            data.measurements.plot_area.unit === 'biswa') &&
+            data.measurements.plot_area.unit === 'biswa' ||
+            data.measurements.plot_area.unit === 'nali') &&
           !data.measurements.plot_area.is_approximate
         ) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: 'Regional bigha/biswa measurements must set is_approximate: true',
+            message:
+              'Regional bigha/biswa/nali measurements must set is_approximate: true',
             path: ['measurements', 'plot_area', 'is_approximate'],
           });
+        }
+        if (
+          data.measurements.plot_area &&
+          (data.measurements.plot_area.unit === 'bigha' ||
+            data.measurements.plot_area.unit === 'biswa' ||
+            data.measurements.plot_area.unit === 'nali') &&
+          data.measurements.comparable_sqft_estimate !== undefined &&
+          !data.measurements.converted_area &&
+          !data.measurements.plot_area.conversion_note
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message:
+              'Regional area conversions require explicit converted_area.conversion_basis or conversion_note',
+            path: ['measurements', 'comparable_sqft_estimate'],
+          });
+        }
+        if (PUBLIC_LIFECYCLE_STATUSES.has(data.status)) {
+          if (!data.location.locality_slug) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              message:
+                'Public listings (published/under_offer/sold/rented) require a confirmed location.locality_slug',
+              path: ['location', 'locality_slug'],
+            });
+          }
+          if (data.media.images.length === 0) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              message:
+                'Public listings require at least one curated image in media.images',
+              path: ['media', 'images'],
+            });
+          }
         }
         if (data.regulatory.ukrera_status === 'registered' && !data.regulatory.ukrera_reg_no) {
           ctx.addIssue({

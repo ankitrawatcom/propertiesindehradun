@@ -83,11 +83,15 @@ export function renderHtaccess(manifest: RedirectsManifest): string {
 
   return `# Static Apache / LiteSpeed configuration for PropertiesInDehradun.in
 # Do NOT deploy until owner explicitly authorizes production deployment.
-# Canonical host www/apex redirect remains pending owner decision (OD-03).
+# Canonical host locked (OD-03): https://propertiesindehradun.in/ (apex without www).
 
 RewriteEngine On
 
-# Force HTTPS (activate on production domain)
+# Redirect www.propertiesindehradun.in (HTTP or HTTPS) directly to canonical apex HTTPS in 1 hop
+RewriteCond %{HTTP_HOST} ^www\\.propertiesindehradun\\.in$ [NC]
+RewriteRule ^ https://propertiesindehradun.in%{REQUEST_URI} [L,R=301]
+
+# Force HTTPS on canonical apex host
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ${redirectsBlock}

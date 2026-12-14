@@ -9,17 +9,28 @@ interface PropertyYaml {
   transaction_type: string;
   category: string;
   status: string;
-  location: { locality_slug: string };
+  location: {
+    locality_slug?: string;
+    coordinates?: { lat: number; lng: number; dms?: string };
+  };
   pricing: { asking_price_inr?: number; rent_monthly_inr?: number };
   measurements: {
-    plot_area?: { value: number; unit: string; is_approximate?: boolean };
+    plot_area?: { value: number; unit: string; is_approximate?: boolean; conversion_note?: string };
     carpet_area?: { value: number; unit: string };
     builtup_area?: { value: number; unit: string };
+    converted_area?: { value: number; unit: string; conversion_basis?: string };
+    comparable_sqft_estimate?: number;
   };
   regulatory: { ukrera_status: string; ukrera_reg_no?: string };
   verification: { is_verified: boolean; last_verified_at?: string; verified_scopes?: string[] };
+  media?: {
+    images?: Array<{ is_primary?: boolean; sort_order?: number }>;
+    videos?: Array<{ sort_order?: number }>;
+  };
   translations: Record<string, { status: string; slug: string } | undefined>;
 }
+
+const PUBLIC_STATUSES = new Set(['published', 'under_offer', 'sold', 'rented']);
 
 const propsDir = path.resolve('src/content/properties');
 const locDir = path.resolve('src/content/localities/en');
@@ -47,8 +58,38 @@ for (const file of files) {
   }
   seenIds.add(doc.id);
 
-  if (!validLocalities.has(doc.location.locality_slug)) {
+  if (PUBLIC_STATUSES.has(doc.status) && !doc.location.locality_slug) {
+    console.error(`[ERROR] ${file}: Public status "${doc.status}" requires location.locality_slug`);
+    errors += 1;
+  }
+  if (doc.location.locality_slug && !validLocalities.has(doc.location.locality_slug)) {
     console.error(`[ERROR] ${file}: Unknown locality_slug "${doc.location.locality_slug}"`);
+    errors += 1;
+  }
+
+  const images = doc.media?.images ?? [];
+  if (PUBLIC_STATUSES.has(doc.status) && images.length === 0) {
+    console.error(`[ERROR] ${file}: Public status "${doc.status}" requires at least 1 image in media.images`);
+    errors += 1;
+  }
+  const imgOrders = images.map((i) => i.sort_order).filter((o): o is number => o !== undefined);
+  if (new Set(imgOrders).size !== imgOrders.length) {
+    console.error(`[ERROR] ${file}: Duplicate sort_order in media.images`);
+    errors += 1;
+  }
+  const vidOrders = (doc.media?.videos ?? []).map((v) => v.sort_order).filter((o): o is number => o !== undefined);
+  if (new Set(vidOrders).size !== vidOrders.length) {
+    console.error(`[ERROR] ${file}: Duplicate sort_order in media.videos`);
+    errors += 1;
+  }
+
+  const plot = doc.measurements.plot_area;
+  if (plot && ['bigha', 'biswa', 'nali'].includes(plot.unit) && !plot.is_approximate) {
+    console.error(`[ERROR] ${file}: Regional ${plot.unit} unit must set is_approximate: true`);
+    errors += 1;
+  }
+  if (doc.measurements.converted_area && !doc.measurements.converted_area.conversion_basis) {
+    console.error(`[ERROR] ${file}: converted_area requires explicit conversion_basis`);
     errors += 1;
   }
 
@@ -72,6 +113,22 @@ for (const file of files) {
     }
     seenSlugs.add(key);
   }
+}
+
+// Guard against raw ZIP archives committed under public/
+function hasZipInDir(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const hits: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) hits.push(...hasZipInDir(full));
+    else if (entry.name.toLowerCase().endsWith('.zip')) hits.push(full);
+  }
+  return hits;
+}
+for (const zipPath of hasZipInDir(path.resolve('public'))) {
+  console.error(`[ERROR] Raw ZIP archive must not reside in public/: ${zipPath}`);
+  errors += 1;
 }
 
 let redirectCount = 0;

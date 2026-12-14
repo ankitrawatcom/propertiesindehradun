@@ -154,6 +154,7 @@ const budgetOptions = [
     {properties.map((prop, idx) => {
       const priceInr = getPrimaryPriceInr(prop);
       const bhk = prop.data.specs.bedrooms ?? 0;
+      const locSlug = prop.data.location.locality_slug ?? '';
       return (
         <div
           class="search-card-item"
@@ -161,14 +162,14 @@ const budgetOptions = [
           data-tx={prop.data.transaction_type}
           data-cat={prop.data.category}
           data-tags={prop.data.tags.join(',')}
-          data-loc={prop.data.location.locality_slug}
+          data-loc={locSlug}
           data-price={String(priceInr)}
           data-bhk={String(bhk)}
         >
           <PropertyCard
             property={prop}
             locale={locale}
-            localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
+            localityName={localityNames[locSlug] ?? locSlug}
             eagerImage={idx < 3}
           />
         </div>

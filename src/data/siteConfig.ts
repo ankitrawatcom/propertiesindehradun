@@ -53,6 +53,8 @@ export const LOCALE_LIST: LocaleConfig[] = [LOCALES.en, LOCALES.hi, LOCALES.hing
  */
 export const siteConfig = {
   brandName: 'Properties in Dehradun',
+  canonicalHost: 'propertiesindehradun.in',
+  wwwHost: 'www.propertiesindehradun.in',
   siteUrl: 'https://propertiesindehradun.in',
   region: 'Dehradun, Uttarakhand, India',
   regionLabel: {
