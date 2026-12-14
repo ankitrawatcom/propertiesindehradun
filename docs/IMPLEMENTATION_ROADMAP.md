@@ -10,9 +10,9 @@
 
 | Phase | Name | Primary Deliverable | Depends On |
 |---|---|---|---|
-| **Phase 0** | Strategy, Static Content Architecture & SEO *(Current)* | 15 Phase 0 docs on `phase-0/foundation-architecture` | — |
-| **Phase 1** | Technical Foundation & Content Schemas | Astro + TS + Tailwind scaffold, Zod Content Collections, Antigravity prompt/validation scripts, CI checks | Phase 0 sign-off |
-| **Phase 2** | Design System & Multilingual Core | Trilingual UI tokens, Devanagari typography, `/`, `/en/`, `/hi/`, `/hinglish/` homepages & shared layouts | Phase 1 + Brand direction |
+| **Phase 0** | Strategy, Static Content Architecture & SEO *(Complete)* | 14 Phase 0 docs on `phase-0/foundation-architecture` | — |
+| **Phase 1** | Product Experience, Design System & Blueprint *(Current — Complete)* | 10 Phase 1 UX, UI, template, workflow & SEO blueprint docs | Phase 0 sign-off |
+| **Phase 2** | Astro Technical Scaffold & Multilingual Design System | Astro + TS + Tailwind scaffold, Zod Content Collections, CLI validators, `/`, `/en/`, `/hi/`, `/hinglish/` shells & Homepage | Phase 1 review + Open Decisions (`OD-03`, `OD-04`, `OD-05`, `OD-10`) |
 | **Phase 3** | Static Property Engine & Discovery | Property Detail Pages, property cards, optimized image pipeline, WhatsApp/Call/Mailto CTAs, optional client-side filter | Phase 1 & 2 |
 | **Phase 4** | SEO Landing Pages & Content Hub | 10 commercial hubs, Wave 1–3 locality guides, MDDA/UKRERA/Bhoo Kanoon guides, Schema.org, sitemaps, `.htaccess` redirects | Phase 2 & 3 |
 | **Phase 5** | Prompt-Driven Operations, QA & Analytics | End-to-end Antigravity property-addition playbook, GA4/GSC prep, WCAG 2.1 AA, CWV ≥ 90, SEO/link/hreflang test suite | Phases 1–4 |

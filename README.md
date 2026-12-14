@@ -4,7 +4,7 @@
 **Domain:** https://propertiesindehradun.in  
 **Owner:** Ankit Rawat  
 **Repository:** https://github.com/ankitrawatcom/propertiesindehradun  
-**Current Phase:** Phase 0 — Strategy, Static Content Architecture, Hosting Feasibility & SEO Foundation  
+**Current Phase:** Phase 1 Complete — Product Experience, Design System & Website Blueprint (Awaiting Owner Review)  
 
 ---
 
@@ -87,8 +87,25 @@ propertiesindehradun/
 
 ---
 
+## Phase 1 Blueprint Index (Product Experience & Design System)
+
+| Document | Purpose |
+|---|---|
+| [Brand & Design Direction](docs/BRAND_AND_DESIGN_DIRECTION.md) | 3 explored directions, comparison, recommended *Doon Editorial & Valley Heritage* |
+| [Design System](docs/DESIGN_SYSTEM.md) | WCAG AA color tokens, EN/Devanagari typography, spacing, cards, buttons, icons |
+| [Homepage Blueprint](docs/HOMEPAGE_BLUEPRINT.md) | Complete wireframe and evaluation of all 16 homepage sections |
+| [Website Information Architecture](docs/WEBSITE_INFORMATION_ARCHITECTURE.md) | Complete trilingual sitemap, canonical URL patterns & navigation structure |
+| [Page Template Specifications](docs/PAGE_TEMPLATE_SPECIFICATIONS.md) | Templates A–H & exact 14-step visual order for Property Detail Pages |
+| [Mobile UX Specification](docs/MOBILE_UX_SPECIFICATION.md) | Mobile-first header, search, cards, gallery, sticky CTA & language switcher |
+| [Property Content Examples](docs/PROPERTY_CONTENT_EXAMPLES.md) | 4 synthetic demonstration YAML listings (Plot, Apartment, House, Rental) |
+| [Prompt-Driven Workflows](docs/PROMPT_DRIVEN_WORKFLOWS.md) | 11 reusable Google Antigravity prompt, validation & Git review workflows |
+| [SEO Page Specifications](docs/SEO_PAGE_SPECIFICATIONS.md) | Page metadata formulas, grounded JSON-LD, OG tags, sitemaps & `robots.txt` |
+| [Phase 1 Acceptance Criteria](docs/PHASE_1_ACCEPTANCE_CRITERIA.md) | Phase 1 exit checklist & Phase 2 coding readiness gate |
+
+---
+
 ## Strict Governance & Scope Notice
 
-- **Phase 0 Status:** Documentation and local repository setup only. No application code has been written yet.
+- **Phase 0 & Phase 1 Status:** Strategy, architecture, design system, and page blueprints only. No application source code has been written yet.
 - **No Production Changes:** No files have been deployed to Hostinger, and no DNS/SSL or hosting configuration changes have been made.
 - **Never Commit Sensitive Data:** `.env` files, credentials, private ownership documents (title deeds, ID proofs), and private customer PII must never be committed to Git.
