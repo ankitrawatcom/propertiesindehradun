@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { LOCALES, siteConfig, type Locale } from '../data/siteConfig';
+import { UI } from '../i18n/ui';
+import { buildOrganizationAndWebsiteSchema } from '../utils/seo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface AlternateLink {
+  locale: Locale;
+  url: string;
+}
+
+export interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternates?: AlternateLink[];
+  xDefaultPath?: string;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
+  hasMobileStickyBar?: boolean;
+  isGateway?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  canonicalPath,
+  alternates = [],
+  xDefaultPath,
+  robots = 'index, follow',
+  ogType = 'website',
+  ogImage,
+  jsonLd = [],
+  hasMobileStickyBar = false,
+  isGateway = false,
+} = Astro.props;
+
+const localeCfg = LOCALES[locale];
+const t = UI[locale];
+const canonicalUrl = `${siteConfig.siteUrl}${canonicalPath}`;
+const xDefaultUrl = `${siteConfig.siteUrl}${xDefaultPath ?? canonicalPath}`;
+const allSchemas = [...buildOrganizationAndWebsiteSchema(), ...jsonLd];
+---
+
+<!DOCTYPE html>
+<html lang={localeCfg.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternates.map((alt) => (
+      <link
+        rel="alternate"
+        hreflang={LOCALES[alt.locale].bcp47}
+        href={`${siteConfig.siteUrl}${alt.url}`}
+      />
+    ))}
+    {alternates.length > 0 && (
+      <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+    )}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={localeCfg.bcp47.replace('-', '_')} />
+    {ogImage && <meta property="og:image" content={`${siteConfig.siteUrl}${ogImage}`} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink">
+    <a
+      href="#main-content"
+      class="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-pine focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      {t.skipToContent}
+    </a>
+
+    {!isGateway && (
+      <Header locale={locale} currentPath={canonicalPath} alternates={alternates} />
+    )}
+
+    <main id="main-content" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+
+    {!isGateway && (
+      <Footer locale={locale} hasMobileStickyBar={hasMobileStickyBar} />
+    )}
+  </body>
+</html>

@@ -1,0 +1,97 @@
+# SYNTHETIC DEMONSTRATION DATA — DO NOT PUBLISH AS REAL INVENTORY
+id: "PID-DDN-900004"
+is_synthetic_demo: true
+transaction_type: "rent"
+category: "flat"
+status: "published"
+source_type: "agent_listed"
+attribution:
+  entity_name: "Demo Doon Channel Partner"
+  authorization_confirmed: true
+  authorization_type: "non_exclusive_mandate"
+pricing:
+  rent_monthly_inr: 24000
+  security_deposit_inr: 24000
+  negotiable: true
+location:
+  locality_slug: "jakhan"
+  sub_locality: "Canal Road Link Lane"
+  city: "Dehradun"
+  district: "Dehradun"
+  state: "Uttarakhand"
+  postal_code: "248001"
+measurements:
+  carpet_area:
+    value: 1050
+    unit: "sqft"
+  comparable_sqft_estimate: 1050
+specs:
+  bedrooms: 2
+  bathrooms: 2
+  balconies: 1
+  furnishing: "fully_furnished"
+  parking:
+    spaces: 1
+    type: "stilt"
+  facing: "east"
+  construction_status: "ready_to_move"
+  possession_status: "immediate"
+  amenities:
+    - "water_supply"
+    - "power_backup"
+    - "modular_kitchen"
+regulatory:
+  ukrera_status: "not_applicable"
+  mdda_status: "unverified"
+  land_use_status: "residential_sanctioned"
+verification:
+  is_verified: true
+  last_verified_at: "2026-12-12"
+  verified_scopes:
+    - "authorization_reviewed"
+    - "site_visited"
+  public_note: "Synthetic demo record illustrating monthly rent, deposit, furnishing, and agent attribution."
+media:
+  images:
+    - src: "../../assets/demo/pid-ddn-900004-rent.png"
+      is_primary: true
+      alt:
+        en: "Synthetic demo visual for 2 BHK fully furnished flat for rent in Jakhan, Dehradun"
+        hi: "जाखन, देहरादून में किराए पर 2 BHK फर्निश्ड फ्लैट का डेमो चित्र"
+        hinglish: "Jakhan Dehradun mein rent par 2 BHK furnished flat ka demo visual"
+enquiry:
+  contact_channel_key: "primary_rental_desk"
+translations:
+  en:
+    status: "approved"
+    slug: "demo-2-bhk-furnished-flat-rent-jakhan-pid-ddn-900004"
+    title: "2 BHK Fully Furnished Builder Floor Flat for Rent in Jakhan"
+    summary: "Demo sample: 1,050 Sq. Ft. fully furnished 2 BHK flat with stilt parking near Canal Road link in Jakhan at ₹24,000/month."
+    description: |
+      Synthetic demonstration rental listing showing monthly rent formatting, refundable security deposit, furnishing status, and agent/channel-partner attribution.
+    highlights:
+      - "₹24,000/month rent + ₹24,000 security deposit"
+      - "Fully furnished with 1 stilt parking space"
+      - "Immediate possession for families or working professionals"
+  hi:
+    status: "approved"
+    slug: "demo-jakhan-2-bhk-furnished-flat-rent-pid-ddn-900004"
+    title: "जाखन, देहरादून में किराए के लिए 2 BHK फुली फर्निश्ड फ्लैट"
+    summary: "डेमो उदाहरण: जाखन में स्टिल्ट पार्किंग वाला 1,050 वर्ग फीट 2 BHK फ्लैट ₹24,000/माह किराए पर।"
+    description: |
+      यह सिंथेटिक किराया डेमो प्रविष्टि दिखाती है कि मासिक किराया, सिक्योरिटी डिपॉज़िट, फर्निशिंग और एजेंट स्रोत विवरण कैसे दर्शाए जाते हैं।
+    highlights:
+      - "मासिक किराया ₹24,000 + ₹24,000 सिक्योरिटी डिपॉज़िट"
+      - "फुली फर्निश्ड, स्टिल्ट कार पार्किंग"
+      - "तुरंत शिफ्टिंग के लिए उपलब्ध"
+  hinglish:
+    status: "approved"
+    slug: "demo-jakhan-2-bhk-furnished-flat-rent-pid-ddn-900004"
+    title: "Jakhan, Dehradun mein Rent par 2 BHK Fully Furnished Flat"
+    summary: "Demo sample: Jakhan mein 1,050 Sq. Ft. fully furnished 2 BHK flat ₹24,000/month rent aur stilt parking ke saath."
+    description: |
+      Yeh synthetic rental demo listing dikhati hai ki monthly rent, security deposit, furnishing aur agent attribution kaise dikhaya jaata hai.
+    highlights:
+      - "₹24,000/month rent + 1 month security deposit"
+      - "Fully furnished with 1 stilt parking"
+      - "Immediate possession available"

@@ -1,0 +1,34 @@
+{
+  "name": "propertiesindehradun",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "PropertiesInDehradun.in — Prompt-driven static-first multilingual real-estate marketplace built with Astro, TypeScript, and Tailwind CSS.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "check:duplicates": "tsx scripts/check-duplicates.ts",
+    "check:translations": "tsx scripts/check-translations.ts",
+    "validate:seo": "tsx scripts/validate-seo.ts",
+    "validate": "npm run validate:content && npm run check:duplicates && npm run check:translations && npm run check && npm run build && npm run validate:seo"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "@fontsource/noto-sans-devanagari": "^5.2.6",
+    "@fontsource/plus-jakarta-sans": "^5.2.6",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.17.1",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@types/js-yaml": "^4.0.9",
+    "js-yaml": "^4.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

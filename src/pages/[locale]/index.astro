@@ -1,0 +1,16 @@
+---
+import HomePageView from '../../components/templates/HomePageView.astro';
+import type { Locale } from '../../data/siteConfig';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'en' } },
+    { params: { locale: 'hi' } },
+    { params: { locale: 'hinglish' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<HomePageView locale={locale} />

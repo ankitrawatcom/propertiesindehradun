@@ -1,0 +1,37 @@
+---
+import PropertyDetailView from '../../../components/templates/PropertyDetailView.astro';
+import type { Locale } from '../../../data/siteConfig';
+import {
+  getAllProperties,
+  getPublishedPropertiesForLocale,
+  type PropertyEntry,
+} from '../../../utils/catalog';
+
+export async function getStaticPaths() {
+  const allProps = await getAllProperties();
+  const paths: Array<{
+    params: { locale: Locale; slug: string };
+    props: { property: PropertyEntry };
+  }> = [];
+
+  (['en', 'hi', 'hinglish'] as const).forEach((locale) => {
+    const validForLocale = getPublishedPropertiesForLocale(allProps, locale);
+    for (const property of validForLocale) {
+      const tr = property.data.translations[locale];
+      if (tr) {
+        paths.push({
+          params: { locale, slug: tr.slug },
+          props: { property },
+        });
+      }
+    }
+  });
+
+  return paths;
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const { property } = Astro.props as { property: PropertyEntry };
+---
+
+<PropertyDetailView property={property} locale={locale} />

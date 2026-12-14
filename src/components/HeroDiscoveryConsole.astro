@@ -1,0 +1,149 @@
+---
+import type { Locale } from '../data/siteConfig';
+import { UI } from '../i18n/ui';
+import { getRoute } from '../utils/routes';
+
+export interface Props {
+  locale: Locale;
+  localities: Array<{ slug: string; name: string }>;
+}
+
+const { locale, localities } = Astro.props;
+const t = UI[locale];
+const searchPageUrl = getRoute('search', locale);
+
+const categories = [
+  { value: '', label: t.search.allCategories },
+  { value: 'plot', label: locale === 'hi' ? 'आवासीय प्लॉट' : 'Residential Plot' },
+  { value: 'flat', label: locale === 'hi' ? 'फ्लैट / बिल्डर फ्लोर' : 'Flat / Builder Floor' },
+  { value: 'apartment', label: locale === 'hi' ? 'गेटेड अपार्टमेंट' : 'Gated Apartment' },
+  { value: 'independent-house', label: locale === 'hi' ? 'स्वतंत्र मकान' : 'Independent House' },
+  { value: 'villa', label: locale === 'hi' ? 'विला / लग्ज़री घर' : 'Villa / Luxury Home' },
+  { value: 'vacation-home', label: locale === 'hi' ? 'वेकेशन / सेकंड होम' : 'Vacation / Second Home' },
+];
+
+const saleBudgets = [
+  { value: '', label: t.search.anyBudget },
+  { value: '5000000', label: locale === 'hi' ? '₹50 लाख तक' : 'Up to ₹50 Lakhs' },
+  { value: '10000000', label: locale === 'hi' ? '₹1 करोड़ तक' : 'Up to ₹1 Cr' },
+  { value: '20000000', label: locale === 'hi' ? '₹2 करोड़ तक' : 'Up to ₹2 Cr' },
+  { value: '50000000', label: locale === 'hi' ? '₹5 करोड़ तक' : 'Up to ₹5 Cr' },
+];
+---
+
+<search class="mt-6 rounded-2xl border border-border bg-surface p-4 sm:p-6 shadow-sm">
+  <form id="hero-discovery-form" data-search-url={searchPageUrl} class="space-y-4">
+    <!-- Buy / Rent Segmented Control -->
+    <div class="grid grid-cols-2 gap-2 rounded-xl bg-subtle p-1 max-w-xs" role="group" aria-label={t.search.transactionLabel}>
+      <button
+        type="button"
+        data-tx-btn="sale"
+        aria-pressed="true"
+        class="tx-toggle min-h-[44px] rounded-lg bg-pine px-4 text-sm font-semibold text-white transition-colors"
+      >
+        {t.transaction.buyLabel}
+      </button>
+      <button
+        type="button"
+        data-tx-btn="rent"
+        aria-pressed="false"
+        class="tx-toggle min-h-[44px] rounded-lg px-4 text-sm font-semibold text-ink hover:text-pine transition-colors"
+      >
+        {t.transaction.rentLabel}
+      </button>
+    </div>
+    <input type="hidden" id="hero-tx" name="tx" value="sale" />
+
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <label for="hero-cat" class="mb-1 block text-xs font-semibold text-ink-secondary">
+          {t.search.categoryLabel}
+        </label>
+        <select
+          id="hero-cat"
+          name="cat"
+          class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm text-ink"
+        >
+          {categories.map((c) => (
+            <option value={c.value}>{c.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="hero-loc" class="mb-1 block text-xs font-semibold text-ink-secondary">
+          {t.search.localityLabel}
+        </label>
+        <select
+          id="hero-loc"
+          name="loc"
+          class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm text-ink"
+        >
+          <option value="">{t.search.allLocalities}</option>
+          {localities.map((l) => (
+            <option value={l.slug}>{l.name}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="hero-budget" class="mb-1 block text-xs font-semibold text-ink-secondary">
+          {t.search.maxBudgetLabel}
+        </label>
+        <select
+          id="hero-budget"
+          name="max"
+          class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm text-ink"
+        >
+          {saleBudgets.map((b) => (
+            <option value={b.value}>{b.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-end">
+        <button
+          type="submit"
+          class="min-h-[44px] w-full rounded-lg bg-pine px-5 text-sm font-semibold text-white hover:bg-pine-hover cursor-pointer"
+        >
+          {t.cta.browseProperties}
+        </button>
+      </div>
+    </div>
+  </form>
+</search>
+
+<script>
+  const form = document.getElementById('hero-discovery-form') as HTMLFormElement | null;
+  const txInput = document.getElementById('hero-tx') as HTMLInputElement | null;
+  const txButtons = document.querySelectorAll<HTMLButtonElement>('.tx-toggle');
+
+  txButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.txBtn ?? 'sale';
+      if (txInput) txInput.value = val;
+      txButtons.forEach((other) => {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', active ? 'true' : 'false');
+        other.classList.toggle('bg-pine', active);
+        other.classList.toggle('text-white', active);
+        other.classList.toggle('text-ink', !active);
+      });
+    });
+  });
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const base = form.dataset.searchUrl ?? '/en/properties/';
+      const data = new FormData(form);
+      const params = new URLSearchParams();
+      for (const [k, v] of data.entries()) {
+        const val = String(v).trim();
+        if (val) params.set(k, val);
+      }
+      const hash = params.toString();
+      window.location.href = hash ? `${base}#${hash}` : base;
+    });
+  }
+</script>

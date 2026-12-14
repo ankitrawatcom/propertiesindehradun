@@ -1,0 +1,454 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroDiscoveryConsole from '../HeroDiscoveryConsole.astro';
+import PropertyCard from '../PropertyCard.astro';
+import EnquiryButtons from '../EnquiryButtons.astro';
+import { COMMERCIAL_CATEGORIES } from '../../data/categories';
+import type { Locale } from '../../data/siteConfig';
+import { UI } from '../../i18n/ui';
+import { buildFaqSchema } from '../../utils/seo';
+import { getRoute, getLocalityRoute } from '../../utils/routes';
+import { getActiveListingsForLocale, getAllProperties } from '../../utils/catalog';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+
+const allProps = await getAllProperties();
+const activeListings = getActiveListingsForLocale(allProps, locale).slice(0, 6);
+const allLocalities = (await getCollection('localities')).filter(
+  (l) => l.data.locale === locale
+);
+const localityNames: Record<string, string> = Object.fromEntries(
+  allLocalities.map((l) => [l.data.slug_key, l.data.name])
+);
+const allGuides = (await getCollection('guides')).filter(
+  (g) => g.data.locale === locale
+);
+
+const copy = {
+  en: {
+    seoTitle: 'Properties in Dehradun | Plots, Flats, Houses & Rentals',
+    seoDescription:
+      'Discover residential plots, flats, independent houses, villas, and rentals in Dehradun, Uttarakhand with clear listing attribution and MDDA/UKRERA context.',
+    eyebrow: 'Dehradun, Uttarakhand · Transparent Real-Estate Discovery',
+    h1: 'Discover Properties in Dehradun with Local Clarity',
+    subhead:
+      'Explore residential plots, flats, independent houses, villas, vacation homes, and rentals across Dehradun — with honest listing attribution and Uttarakhand regulatory guidance.',
+    featuredTitle: 'Featured Sample Listings (Phase 2 Demo)',
+    featuredSub:
+      'These clearly labeled synthetic demonstration entries illustrate card layouts, unit formatting, and source badges prior to live inventory onboarding.',
+    categoriesTitle: 'Explore Properties by Category',
+    localitiesTitle: 'Popular Dehradun Localities',
+    localitiesSub:
+      'Understand municipal core vs MDDA planning vs outer district corridors before buying or renting.',
+    whyTitle: 'Why Choose Properties in Dehradun',
+    whyPillars: [
+      {
+        title: '5-Role Hybrid Attribution',
+        body: 'Every listing clearly distinguishes business-owned, directly represented, owner, builder, and agent listings.',
+      },
+      {
+        title: 'Evidence-Based Verification',
+        body: 'Verified badges and regulatory statuses appear only when checked—never assumed or fabricated.',
+      },
+      {
+        title: 'Dehradun Legal Context',
+        body: 'Clear guidance on MDDA layouts, UKRERA thresholds, Section 143, and local Bigha/Nali/Gaj units.',
+      },
+      {
+        title: 'English, Hindi & Hinglish',
+        body: 'Native, readable guidance tailored to local families, investors, tenants, and outstation buyers.',
+      },
+    ],
+    dualBuyerTitle: 'For Buyers & Tenants',
+    dualBuyerBody:
+      'Filter static listings by transaction, category, locality, and budget—or check our MDDA & UKRERA due-diligence guides before visiting.',
+    dualSellerTitle: 'For Owners, Builders & Agents',
+    dualSellerBody:
+      'Want your Dehradun property represented transparently? Review our verification standards and share property facts through our contact desk.',
+    guidesTitle: 'Dehradun Property Market & Legal Guides',
+    faqTitle: 'Frequently Asked Questions',
+    faqs: [
+      {
+        question: 'Does Properties in Dehradun own every listed property?',
+        answer:
+          'No. Properties in Dehradun operates a hybrid marketplace clearly labeling whether a listing is business-owned, directly represented, owner-listed, builder-offered, or agent-listed.',
+      },
+      {
+        question: 'How do you handle MDDA and UKRERA claims?',
+        answer:
+          'Approval statuses are shown only when supporting permit numbers or UKRERA registration IDs are verified against official portals; otherwise listings transparently show Unverified or Not Applicable.',
+      },
+      {
+        question: 'Are Bigha and Biswa measurements exact across Dehradun?',
+        answer:
+          'No. While 1 Nali equals 2,160 sq. ft., Bigha and Biswa vary locally between plains and transitional hills. Always verify exact Sq. Ft. or Sq. Metres in the registered sale deed.',
+      },
+      {
+        question: 'What rules apply to non-Uttarakhand residents buying land?',
+        answer:
+          'Under Uttarakhand land law amendments, non-domiciles cannot buy agricultural land in Dehradun district and face a one-time 250 sq. metre residential cap outside municipal limits.',
+      },
+    ],
+    finalCtaTitle: 'Looking for a Property or Want to List in Dehradun?',
+    finalCtaBody:
+      'Reach out directly once official WhatsApp and phone channels are activated, or explore our Contact & Verification guide.',
+  },
+  hi: {
+    seoTitle: 'देहरादून में प्रॉपर्टी | प्लॉट, फ्लैट, मकान और किराए के घर',
+    seoDescription:
+      'देहरादून, उत्तराखंड में प्लॉट, फ्लैट, स्वतंत्र मकान, विला और किराए की प्रॉपर्टी देखें — पारदर्शी लिस्टिंग स्रोत और MDDA/UKRERA जानकारी के साथ।',
+    eyebrow: 'देहरादून, उत्तराखंड · पारदर्शी प्रॉपर्टी खोज मंच',
+    h1: 'देहरादून में स्पष्ट जानकारी के साथ प्रॉपर्टी खोजें',
+    subhead:
+      'देहरादून में आवासीय प्लॉट, फ्लैट, स्वतंत्र मकान, विला, वेकेशन होम और किराए के घर — स्पष्ट स्रोत पहचान और स्थानीय कानूनी मार्गदर्शन के साथ।',
+    featuredTitle: 'प्रमुख डेमो प्रॉपर्टी उदाहरण (Phase 2)',
+    featuredSub:
+      'लाइव प्रॉपर्टी जुड़ने से पहले ये स्पष्ट रूप से चिह्नित सिंथेटिक डेमो उदाहरण कार्ड लेआउट और माप प्रारूप दिखाते हैं।',
+    categoriesTitle: 'श्रेणी के अनुसार प्रॉपर्टी देखें',
+    localitiesTitle: 'देहरादून के प्रमुख क्षेत्र',
+    localitiesSub:
+      'खरीदने या किराए पर लेने से पहले नगर निगम, MDDA और बाहरी जिला सीमाओं को समझें।',
+    whyTitle: 'Properties in Dehradun क्यों चुनें',
+    whyPillars: [
+      {
+        title: '5-स्तरीय पारदर्शी स्रोत',
+        body: 'हर प्रॉपर्टी पर स्पष्ट होता है कि वह व्यवसाय, प्रत्यक्ष प्रतिनिधि, व्यक्तिगत स्वामी, बिल्डर या एजेंट द्वारा है।',
+      },
+      {
+        title: 'प्रमाण आधारित सत्यापन',
+        body: 'बिना जांच के कभी भी झूठा सत्यापित बैज या सरकारी स्वीकृति का दावा नहीं दिखाया जाता।',
+      },
+      {
+        title: 'स्थानीय कानूनी मार्गदर्शन',
+        body: 'MDDA लेआउट, UKRERA, धारा 143 और गज/बीघा/नाली इकाइयों की सटीक जानकारी।',
+      },
+      {
+        title: 'अंग्रेज़ी, हिन्दी व हिंग्लिश',
+        body: 'स्थानीय परिवारों, निवेशकों और बाहरी खरीदारों के लिए सहज भाषा विकल्प।',
+      },
+    ],
+    dualBuyerTitle: 'खरीदारों और किराएदारों के लिए',
+    dualBuyerBody:
+      'प्रॉपर्टी श्रेणियों और स्थानीय गाइड्स के माध्यम से सही जानकारी प्राप्त करें।',
+    dualSellerTitle: 'स्वामी, बिल्डर व एजेंट के लिए',
+    dualSellerBody:
+      'पारदर्शी सत्यापन मानकों के साथ अपनी देहरादून प्रॉपर्टी सूचीबद्ध करने के लिए नियम पढ़ें।',
+    guidesTitle: 'देहरादून प्रॉपर्टी व कानूनी गाइड्स',
+    faqTitle: 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
+    faqs: [
+      {
+        question: 'क्या Properties in Dehradun हर प्रॉपर्टी का स्वयं मालिक है?',
+        answer:
+          'नहीं। यह एक हाइब्रिड प्लेटफॉर्म है जहाँ हर लिस्टिंग पर स्पष्ट लिखा होता है कि वह स्वामी, बिल्डर, एजेंट या प्रत्यक्ष प्रतिनिधित्व द्वारा है।',
+      },
+      {
+        question: 'MDDA और UKRERA दावों की जांच कैसे होती है?',
+        answer:
+          'जब तक आधिकारिक पोर्टल पर परमिट या RERA नंबर की पुष्टि न हो, प्रॉपर्टी को असत्यापित के रूप में ही दिखाया जाता है।',
+      },
+      {
+        question: 'क्या पूरे देहरादून में बीघा और बिस्वा एक समान हैं?',
+        answer:
+          'नहीं। 1 नाली = 2,160 वर्ग फीट निश्चित है, पर बीघा/बिस्वा स्थानीय स्तर पर भिन्न होते हैं। हमेशा रजिस्ट्री से वर्ग फीट जांचें।',
+      },
+    ],
+    finalCtaTitle: 'देहरादून में प्रॉपर्टी खोज रहे हैं या लिस्ट करना चाहते हैं?',
+    finalCtaBody:
+      'आधिकारिक संपर्क चैनल सक्रिय होने पर सीधे जुड़ें या हमारी संपर्क व सत्यापन गाइड देखें।',
+  },
+  hinglish: {
+    seoTitle: 'Dehradun Mein Property | Plots, Flats, Ghar aur Rent Listings',
+    seoDescription:
+      'Dehradun mein residential plots, flats, independent houses, villas aur rental properties dekhein — clear listing source aur MDDA/UKRERA context ke saath.',
+    eyebrow: 'Dehradun, Uttarakhand · Transparent Property Discovery',
+    h1: 'Dehradun Mein Property Sahi Jankari Ke Saath Khojein',
+    subhead:
+      'Residential plots, flats, independent houses, villas, vacation homes aur rentals — clear listing attribution aur MDDA/UKRERA guidance ke saath.',
+    featuredTitle: 'Featured Demo Listings (Phase 2 Sample)',
+    featuredSub:
+      'Live inventory onboard hone se pehle yeh clearly labeled synthetic demo records layout aur local units dikhate hain.',
+    categoriesTitle: 'Category Ke Hisab Se Properties Dekhein',
+    localitiesTitle: 'Dehradun Ki Popular Localities',
+    localitiesSub:
+      'Deal se pehle Municipal Core, MDDA Planning Area aur Outer District corridors ka farq samjhein.',
+    whyTitle: 'Properties in Dehradun Kyun Chunein',
+    whyPillars: [
+      {
+        title: 'Clear 5-Role Attribution',
+        body: 'Har listing par saaf dikhta hai ki property business-owned, represented, owner, builder ya agent dwara hai.',
+      },
+      {
+        title: 'Sirf Evidence-Backed Verification',
+        body: 'Bina proof check kiye kabhi bhi fake Verified badge ya MDDA approval nahi dikhaya jaata.',
+      },
+      {
+        title: 'Local Dehradun Clarity',
+        body: 'MDDA, UKRERA, Section 143 aur Gaj/Bigha/Nali units par honest jankari.',
+      },
+      {
+        title: 'English, Hindi & Hinglish',
+        body: 'Local families, tenants aur Delhi-NCR/NRI buyers ke liye aasan bhasha mein.',
+      },
+    ],
+    dualBuyerTitle: 'Buyers Aur Tenants Ke Liye',
+    dualBuyerBody:
+      'Static filters se property dekhein aur visit se pehle MDDA/UKRERA buying guide zaroor padhein.',
+    dualSellerTitle: 'Owners, Builders Aur Agents Ke Liye',
+    dualSellerBody:
+      'Transparent source attribution ke saath apni property share karne ke liye seller guidelines dekhein.',
+    guidesTitle: 'Dehradun Market & Document Guides',
+    faqTitle: 'Aksar Pooche Jaane Wale Sawal (FAQ)',
+    faqs: [
+      {
+        question: 'Kya har listing Properties in Dehradun ki apni property hai?',
+        answer:
+          'Nahi. Har listing par clearly likha hota hai ki woh direct owner, direct mandate, builder ya agent/channel partner ki hai.',
+      },
+      {
+        question: 'Kya Bigha aur Biswa pure Dehradun mein same hote hain?',
+        answer:
+          'Nahi. 1 Nali = 2,160 sq. ft. fix hota hai, par Bigha/Biswa alag areas mein badal sakte hain. Hamesha registry se sq. ft. check karein.',
+      },
+      {
+        question: 'Outstation buyers ke liye Dehradun mein kya niyam hain?',
+        answer:
+          'Uttarakhand Bhoo Kanoon ke tahat non-domiciles agricultural land nahi kharid sakte aur municipal limits ke bahar 250 sq.m residential limit lagti hai.',
+      },
+    ],
+    finalCtaTitle: 'Dehradun Mein Property Dhundh Rahe Hain Ya List Karna Chahte Hain?',
+    finalCtaBody:
+      'Official WhatsApp aur phone activate hone par direct enquiry karein ya Contact & Verification page dekhein.',
+  },
+}[locale];
+
+const faqSchema = buildFaqSchema(copy.faqs);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.seoTitle}
+  description={copy.seoDescription}
+  canonicalPath={getRoute('home', locale)}
+  alternates={[
+    { locale: 'en', url: getRoute('home', 'en') },
+    { locale: 'hi', url: getRoute('home', 'hi') },
+    { locale: 'hinglish', url: getRoute('home', 'hinglish') },
+  ]}
+  xDefaultPath={getRoute('home', 'en')}
+  jsonLd={faqSchema ? [faqSchema] : []}
+>
+  <!-- 3-6: Hero + Unified Discovery Console -->
+  <section class="border-b border-border bg-subtle/60 py-10 sm:py-14">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-terracotta">
+        {copy.eyebrow}
+      </p>
+      <h1 class="mt-2 max-w-3xl text-3xl sm:text-4xl font-bold text-pine">
+        {copy.h1}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base sm:text-lg text-ink-secondary">
+        {copy.subhead}
+      </p>
+
+      <HeroDiscoveryConsole
+        locale={locale}
+        localities={allLocalities.map((l) => ({ slug: l.data.slug_key, name: l.data.name }))}
+      />
+    </div>
+  </section>
+
+  <!-- 7: Featured Properties -->
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-pine">{copy.featuredTitle}</h2>
+          <p class="mt-1 text-sm text-ink-secondary">{copy.featuredSub}</p>
+        </div>
+        <a
+          href={getRoute('search', locale)}
+          class="inline-flex min-h-[44px] items-center rounded-lg border border-pine px-4 text-sm font-semibold text-pine hover:bg-subtle self-start"
+        >
+          {t.nav.allProperties} &rarr;
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {activeListings.map((prop, idx) => (
+          <PropertyCard
+            property={prop}
+            locale={locale}
+            localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
+            eagerImage={idx < 3}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8: Explore by Category -->
+  <section class="border-y border-border bg-subtle/50 py-12 sm:py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-pine">{copy.categoriesTitle}</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {COMMERCIAL_CATEGORIES.slice(0, 8).map((cat) => (
+          <a
+            href={getRoute(cat.key, locale)}
+            class="group flex flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-colors hover:border-pine"
+          >
+            <div>
+              <h3 class="text-base font-bold text-ink group-hover:text-pine">
+                {cat.labels[locale].name}
+              </h3>
+              <p class="mt-1.5 text-sm text-ink-secondary">{cat.labels[locale].shortDesc}</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-terracotta">
+              {t.cta.browseProperties} &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9: Popular Dehradun Localities -->
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-pine">{copy.localitiesTitle}</h2>
+          <p class="mt-1 text-sm text-ink-secondary">{copy.localitiesSub}</p>
+        </div>
+        <a
+          href={getRoute('localities', locale)}
+          class="inline-flex min-h-[44px] items-center text-sm font-semibold text-terracotta hover:underline"
+        >
+          {t.nav.localities} &rarr;
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {allLocalities.map((loc) => (
+          <a
+            href={getLocalityRoute(loc.data.slug_key, locale)}
+            class="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-pine"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-pine">{loc.data.name}</h3>
+              <span class="rounded-md bg-subtle px-2 py-0.5 text-[11px] font-semibold text-ink-secondary">
+                {t.zones[loc.data.zone_classification]}
+              </span>
+            </div>
+            <p class="mt-2 line-clamp-2 text-sm text-ink-secondary">{loc.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10: Why Choose Us + 11: Buyer & Owner Split -->
+  <section class="border-y border-border bg-subtle py-12 sm:py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-pine">{copy.whyTitle}</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {copy.whyPillars.map((p) => (
+          <div class="rounded-xl border border-border bg-surface p-5">
+            <h3 class="text-base font-bold text-pine">{p.title}</h3>
+            <p class="mt-2 text-sm text-ink-secondary">{p.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="rounded-xl border border-border bg-surface p-6">
+          <h3 class="text-lg font-bold text-pine">{copy.dualBuyerTitle}</h3>
+          <p class="mt-2 text-sm text-ink-secondary">{copy.dualBuyerBody}</p>
+          <a
+            href={getRoute('guide_buyer', locale)}
+            class="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-pine px-4 text-sm font-semibold text-white hover:bg-pine-hover"
+          >
+            {t.cta.readGuide}
+          </a>
+        </div>
+        <div class="rounded-xl border border-border bg-surface p-6">
+          <h3 class="text-lg font-bold text-pine">{copy.dualSellerTitle}</h3>
+          <p class="mt-2 text-sm text-ink-secondary">{copy.dualSellerBody}</p>
+          <a
+            href={getRoute('guide_seller', locale)}
+            class="mt-4 inline-flex min-h-[44px] items-center rounded-lg border border-pine px-4 text-sm font-semibold text-pine hover:bg-subtle"
+          >
+            {t.cta.readGuide}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12: Local Property Market Guides -->
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-pine">{copy.guidesTitle}</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {allGuides.map((g) => {
+          const guideRouteKey = g.data.guide_key as 'guide_buyer' | 'guide_seller' | 'guide_rental' | 'guide_docs';
+          return (
+            <a
+              href={getRoute(guideRouteKey, locale)}
+              class="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 hover:border-pine"
+            >
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wide text-terracotta">
+                  {g.data.updated_at}
+                </span>
+                <h3 class="mt-1.5 text-base font-bold text-ink">{g.data.title}</h3>
+                <p class="mt-2 line-clamp-3 text-sm text-ink-secondary">{g.data.summary}</p>
+              </div>
+              <span class="mt-4 text-xs font-semibold text-pine">{t.cta.readGuide} &rarr;</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14: FAQ Accordion (native <details> without heading inside <summary>) -->
+  <section class="border-t border-border bg-subtle/40 py-12 sm:py-16" aria-labelledby="home-faq-heading">
+    <div class="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
+      <h2 id="home-faq-heading" class="text-2xl font-bold text-pine">{copy.faqTitle}</h2>
+      <div class="mt-6 space-y-3">
+        {copy.faqs.map((faq) => (
+          <details name="home-faq" class="faq-item rounded-xl border border-border bg-surface p-4">
+            <summary class="flex min-h-[36px] items-center justify-between gap-4 text-base font-semibold text-ink">
+              <span>{faq.question}</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-pine transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="mt-3 border-t border-border pt-3 text-sm text-ink-secondary">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15: Final Enquiry CTA -->
+  <section class="bg-pine py-12 text-white">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-6 lg:grid-cols-2">
+        <div>
+          <h2 class="text-2xl font-bold">{copy.finalCtaTitle}</h2>
+          <p class="mt-2 text-sm text-white/85">{copy.finalCtaBody}</p>
+        </div>
+        <div class="rounded-xl bg-surface p-4 text-ink">
+          <EnquiryButtons locale={locale} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

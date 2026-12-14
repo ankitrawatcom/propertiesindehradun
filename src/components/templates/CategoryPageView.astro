@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import PropertyCard from '../PropertyCard.astro';
+import { getCategoryMeta } from '../../data/categories';
+import type { Locale } from '../../data/siteConfig';
+import { UI } from '../../i18n/ui';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+import { getRoute, type PageKey } from '../../utils/routes';
+import {
+  filterListings,
+  getActiveListingsForLocale,
+  getAllProperties,
+} from '../../utils/catalog';
+
+export interface Props {
+  locale: Locale;
+  categoryKey: PageKey;
+}
+
+const { locale, categoryKey } = Astro.props;
+const t = UI[locale];
+const catMeta = getCategoryMeta(categoryKey);
+const copy = catMeta.labels[locale];
+
+const allProps = await getAllProperties();
+const localeActive = getActiveListingsForLocale(allProps, locale);
+const matching = filterListings(localeActive, {
+  transaction: catMeta.filterTransaction,
+  category: catMeta.filterCategory,
+});
+
+const localityNames: Record<string, string> = Object.fromEntries(
+  (await getCollection('localities'))
+    .filter((l) => l.data.locale === locale)
+    .map((l) => [l.data.slug_key, l.data.name])
+);
+
+const homeUrl = getRoute('home', locale);
+const canonicalPath = getRoute(categoryKey, locale);
+const crumbs = [
+  { name: locale === 'hi' ? 'होम' : 'Home', url: homeUrl },
+  { name: copy.name, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.seoTitle}
+  description={copy.seoDescription}
+  canonicalPath={canonicalPath}
+  alternates={[
+    { locale: 'en', url: getRoute(categoryKey, 'en') },
+    { locale: 'hi', url: getRoute(categoryKey, 'hi') },
+    { locale: 'hinglish', url: getRoute(categoryKey, 'hinglish') },
+  ]}
+  xDefaultPath={getRoute(categoryKey, 'en')}
+  jsonLd={[buildBreadcrumbSchema(crumbs)]}
+>
+  <section class="border-b border-border bg-subtle/50 py-8 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={crumbs} />
+      <h1 class="text-2xl sm:text-3xl font-bold text-pine">{copy.h1}</h1>
+      <p class="mt-3 max-w-3xl text-base text-ink-secondary">{copy.directAnswer}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <span class="rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-pine">
+          {t.search.resultsCount.replace('{count}', String(matching.length))}
+        </span>
+        <a
+          href={getRoute('search', locale)}
+          class="inline-flex min-h-[38px] items-center rounded-lg border border-pine px-3 text-sm font-semibold text-pine hover:bg-surface"
+        >
+          {t.nav.allProperties} &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      {matching.length > 0 ? (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {matching.map((prop, idx) => (
+            <PropertyCard
+              property={prop}
+              locale={locale}
+              localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
+              eagerImage={idx < 3}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="rounded-2xl border border-border bg-surface p-8 text-center">
+          <p class="text-base font-semibold text-ink">
+            {locale === 'hi'
+              ? 'इस श्रेणी में अभी कोई सक्रिय प्रॉपर्टी सूचीबद्ध नहीं है।'
+              : locale === 'hinglish'
+                ? 'Is category mein abhi koi active property listed nahi hai.'
+                : 'No active listings are currently published in this category.'}
+          </p>
+          <a
+            href={getRoute('search', locale)}
+            class="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-pine px-5 text-sm font-semibold text-white hover:bg-pine-hover"
+          >
+            {t.nav.allProperties}
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-subtle/40 py-10">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="rounded-xl border border-border bg-surface p-6">
+        <h2 class="text-lg font-bold text-pine">{copy.checklistTitle}</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-secondary">
+          {copy.checklistItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

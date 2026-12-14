@@ -1,0 +1,106 @@
+# SYNTHETIC DEMONSTRATION DATA — DO NOT PUBLISH AS REAL INVENTORY
+id: "PID-DDN-900001"
+is_synthetic_demo: true
+transaction_type: "sale"
+category: "plot"
+tags:
+  - "corner-plot"
+status: "published"
+source_type: "directly_represented"
+attribution:
+  entity_name: "Properties in Dehradun (Demo Mandate)"
+  authorization_confirmed: true
+  authorization_type: "exclusive_mandate"
+pricing:
+  asking_price_inr: 7600000
+  negotiable: true
+location:
+  locality_slug: "sahastradhara-road"
+  sub_locality: "Near IT Park Belt"
+  city: "Dehradun"
+  district: "Dehradun"
+  state: "Uttarakhand"
+  postal_code: "248013"
+  approx_coordinates:
+    lat: 30.3624
+    lng: 78.0812
+    precision: "corridor_approx"
+measurements:
+  plot_area:
+    value: 200
+    unit: "sqyd"
+    is_approximate: false
+    conversion_note: "Declared as 200 Sq. Yards (Gaj) = 1,800 Sq. Ft. standard equivalent."
+  comparable_sqft_estimate: 1800
+specs:
+  furnishing: "not_applicable"
+  parking:
+    spaces: 0
+    type: "none"
+  facing: "north_east"
+  road_width_ft: 30
+  construction_status: "open_plot"
+  possession_status: "immediate"
+  amenities:
+    - "gated_colony"
+    - "electricity_connection"
+    - "water_supply"
+regulatory:
+  ukrera_status: "exempt_under_threshold"
+  mdda_status: "approved_verified"
+  mdda_permit_no: "DEMO-MDDA-LAYOUT-REF"
+  land_use_status: "residential_sanctioned"
+verification:
+  is_verified: true
+  last_verified_at: "2026-12-10"
+  verified_scopes:
+    - "authorization_reviewed"
+    - "mdda_checked"
+    - "site_visited"
+  public_note: "Synthetic demonstration record: shows how verified MDDA layout checks and exact Gaj measurements appear."
+media:
+  images:
+    - src: "../../assets/demo/pid-ddn-900001-plot.png"
+      is_primary: true
+      alt:
+        en: "Synthetic demo visual for 200 Sq. Yard residential plot off Sahastradhara Road, Dehradun"
+        hi: "सहस्रधारा रोड, देहरादून के पास 200 वर्ग गज आवासीय प्लॉट का डेमो चित्र"
+        hinglish: "Sahastradhara Road Dehradun ke paas 200 Gaj plot ka demo visual"
+enquiry:
+  contact_channel_key: "primary_sales_desk"
+translations:
+  en:
+    status: "approved"
+    slug: "demo-200-sqyd-plot-sahastradhara-road-pid-ddn-900001"
+    title: "200 Sq. Yard North-East Facing Residential Plot near IT Park, Sahastradhara Road"
+    summary: "Demo sample: 200 Gaj (1,800 Sq. Ft.) corner residential plot on a 30 ft paved road off Sahastradhara Road."
+    description: |
+      This synthetic demonstration entry illustrates how a residential plot listing is structured on PropertiesInDehradun.in, highlighting exact Sq. Yard (Gaj) measurement, approach road width, and transparent MDDA/UKRERA fields.
+    highlights:
+      - "200 Sq. Yards (Gaj) residential plot"
+      - "30 ft wide internal approach road"
+      - "North-East facing corner orientation"
+    seo_title: "Demo Plot Sample: 200 Sq. Yard Plot on Sahastradhara Road | PID-DDN-900001"
+    seo_description: "Synthetic demonstration listing illustrating plot schema, Gaj unit clarity, and MDDA disclosures for Dehradun."
+  hi:
+    status: "approved"
+    slug: "demo-sahastradhara-road-200-gaj-plot-pid-ddn-900001"
+    title: "सहस्रधारा रोड (आईटी पार्क के पास) 200 वर्ग गज उत्तर-पूर्व मुखी आवासीय प्लॉट"
+    summary: "डेमो उदाहरण: सहस्रधारा रोड पर 30 फीट सड़क वाला 200 गज का आवासीय प्लॉट।"
+    description: |
+      यह सिंथेटिक डेमो प्रविष्टि दिखाती है कि PropertiesInDehradun.in पर प्लॉट लिस्टिंग में गज/वर्ग फीट माप, सड़क की चौड़ाई और MDDA/UKRERA विवरण कैसे प्रस्तुत किए जाते हैं।
+    highlights:
+      - "200 वर्ग गज (लगभग 1,800 वर्ग फीट) आवासीय प्लॉट"
+      - "30 फीट चौड़ी आंतरिक सड़क"
+      - "उत्तर-पूर्व मुखी कॉर्नर प्लॉट"
+  hinglish:
+    status: "approved"
+    slug: "demo-sahastradhara-road-200-gaj-plot-sale-pid-ddn-900001"
+    title: "Sahastradhara Road (IT Park ke paas) 200 Gaj North-East Facing Plot"
+    summary: "Demo sample: Sahastradhara Road par 30 ft road aur gated colony mein 200 Gaj residential plot."
+    description: |
+      Yeh synthetic demo listing dikhati hai ki PropertiesInDehradun.in par Gaj measurement, 30 ft road width aur MDDA/RERA disclosures kaise display hote hain.
+    highlights:
+      - "200 Gaj (Sq. Yards) residential plot"
+      - "30 ft chaudi approach road"
+      - "North-East facing corner plot"

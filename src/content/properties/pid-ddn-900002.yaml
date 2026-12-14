@@ -1,0 +1,108 @@
+# SYNTHETIC DEMONSTRATION DATA — DO NOT PUBLISH AS REAL INVENTORY
+id: "PID-DDN-900002"
+is_synthetic_demo: true
+transaction_type: "sale"
+category: "apartment"
+tags:
+  - "gated-society"
+  - "mountain-view"
+status: "published"
+source_type: "builder_project"
+attribution:
+  entity_name: "Demo Valley Buildtech (Sample)"
+  authorization_confirmed: true
+  authorization_type: "builder_mandate"
+pricing:
+  asking_price_inr: 11800000
+  negotiable: false
+location:
+  locality_slug: "rajpur-road"
+  sub_locality: "Upper Rajpur Corridor"
+  city: "Dehradun"
+  district: "Dehradun"
+  state: "Uttarakhand"
+  postal_code: "248009"
+measurements:
+  carpet_area:
+    value: 1420
+    unit: "sqft"
+  builtup_area:
+    value: 1780
+    unit: "sqft"
+  comparable_sqft_estimate: 1780
+specs:
+  bedrooms: 3
+  bathrooms: 3
+  balconies: 2
+  furnishing: "semi_furnished"
+  parking:
+    spaces: 1
+    type: "covered"
+  facing: "north"
+  construction_status: "ready_to_move"
+  possession_status: "immediate"
+  amenities:
+    - "lift"
+    - "power_backup"
+    - "24x7_security"
+    - "cctv"
+    - "clubhouse"
+    - "mountain_view"
+regulatory:
+  ukrera_status: "registered"
+  ukrera_reg_no: "DEMO-UKREP-0000"
+  mdda_status: "approved_verified"
+  mdda_permit_no: "DEMO-MDDA-BLDG-REF"
+  land_use_status: "residential_sanctioned"
+verification:
+  is_verified: true
+  last_verified_at: "2026-12-08"
+  verified_scopes:
+    - "authorization_reviewed"
+    - "ukrera_checked"
+    - "mdda_checked"
+  public_note: "Synthetic demonstration record showing UKRERA-registered builder apartment formatting."
+media:
+  images:
+    - src: "../../assets/demo/pid-ddn-900002-apt.png"
+      is_primary: true
+      alt:
+        en: "Synthetic demo visual for 3 BHK gated apartment on Upper Rajpur Road, Dehradun"
+        hi: "राजपुर रोड, देहरादून में 3 BHK गेटेड अपार्टमेंट का डेमो चित्र"
+        hinglish: "Rajpur Road Dehradun mein 3 BHK gated apartment ka demo visual"
+enquiry:
+  contact_channel_key: "primary_sales_desk"
+translations:
+  en:
+    status: "approved"
+    slug: "demo-3-bhk-apartment-rajpur-road-pid-ddn-900002"
+    title: "3 BHK Ready-to-Move Apartment on Upper Rajpur Road, Dehradun"
+    summary: "Demo sample: 1,420 Sq. Ft. carpet area 3 BHK apartment in a gated society with covered parking and lift."
+    description: |
+      Synthetic demonstration entry illustrating how a builder-listed gated society apartment presents carpet vs built-up area, UKRERA registration, and society amenities.
+    highlights:
+      - "1,420 Sq. Ft. carpet / 1,780 Sq. Ft. built-up area"
+      - "Ready-to-move with 1 covered parking space"
+      - "Demonstrates UKRERA-registered builder project disclosures"
+  hi:
+    status: "approved"
+    slug: "demo-rajpur-road-3-bhk-apartment-pid-ddn-900002"
+    title: "अपर राजपुर रोड, देहरादून में रेडी-टू-मूव 3 BHK अपार्टमेंट"
+    summary: "डेमो उदाहरण: गेटेड सोसाइटी में 1,420 वर्ग फीट कारपेट एरिया वाला 3 BHK अपार्टमेंट।"
+    description: |
+      यह सिंथेटिक डेमो प्रविष्टि दिखाती है कि किसी गेटेड अपार्टमेंट की लिस्टिंग में कारपेट एरिया, बिल्ट-अप एरिया और UKRERA विवरण कैसे दिखाए जाते हैं।
+    highlights:
+      - "1,420 वर्ग फीट कारपेट एरिया"
+      - "रेडी-टू-मूव और कवर्ड कार पार्किंग"
+      - "24x7 सुरक्षा, लिफ्ट और क्लबहाउस"
+  hinglish:
+    status: "approved"
+    slug: "demo-rajpur-road-3-bhk-apartment-sale-pid-ddn-900002"
+    title: "Upper Rajpur Road, Dehradun mein 3 BHK Ready-to-Move Apartment"
+    summary: "Demo sample: Gated society mein 1,420 Sq. Ft. carpet area wala 3 BHK apartment covered parking ke saath."
+    description: |
+      Yeh synthetic demo entry dikhati hai ki builder project apartment mein carpet area, built-up area aur UKRERA disclosure kaise present kiya jaata hai.
+    highlights:
+      - "1,420 Sq. Ft. carpet / 1,780 Sq. Ft. built-up"
+      - "Ready-to-move with covered parking"
+      - "Lift, power backup aur 24x7 security"

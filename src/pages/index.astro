@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOCALE_LIST, siteConfig } from '../data/siteConfig';
+import { getRoute } from '../utils/routes';
+---
+
+<BaseLayout
+  locale="en"
+  title="Properties in Dehradun | English, हिन्दी & Hinglish Real Estate Discovery"
+  description="Discover plots, flats, independent houses, villas, vacation homes, and rentals in Dehradun, Uttarakhand in English, Hindi, and Hinglish."
+  canonicalPath="/"
+  alternates={[
+    { locale: 'en', url: '/en/' },
+    { locale: 'hi', url: '/hi/' },
+    { locale: 'hinglish', url: '/hinglish/' },
+  ]}
+  xDefaultPath="/"
+  isGateway={true}
+>
+  <section class="mx-auto flex min-h-screen max-w-[960px] flex-col justify-center px-4 py-12 sm:px-6">
+    <div class="rounded-2xl border border-border bg-surface p-6 sm:p-10 shadow-sm">
+      <p class="text-xs font-bold uppercase tracking-wider text-terracotta">
+        Dehradun, Uttarakhand · propertiesindehradun.in
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-pine">
+        {siteConfig.brandName}
+      </h1>
+      <p class="mt-3 text-base text-ink-secondary">
+        Transparent, multilingual real-estate discovery for plots, flats, independent houses, villas, vacation homes, and rentals across Dehradun. Choose your preferred language:
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {LOCALE_LIST.map((loc) => (
+          <a
+            href={getRoute('home', loc.code)}
+            lang={loc.htmlLang}
+            class="group flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-canvas p-5 transition-colors hover:border-pine hover:bg-subtle"
+          >
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wide text-terracotta">
+                {loc.bcp47}
+              </span>
+              <h2 class="mt-1 text-xl font-bold text-pine">{loc.nativeLabel}</h2>
+            </div>
+            <span class="mt-4 text-sm font-semibold text-pine group-hover:underline">
+              {loc.code === 'hi'
+                ? 'हिन्दी में देखें →'
+                : loc.code === 'hinglish'
+                  ? 'Hinglish mein dekhein →'
+                  : 'Explore in English →'}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p class="mt-8 border-t border-border pt-4 text-xs text-ink-muted">
+        Hybrid Marketplace · Clear Listing Source Attribution · No Unverified Claims
+      </p>
+    </div>
+  </section>
+</BaseLayout>

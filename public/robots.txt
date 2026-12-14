@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://propertiesindehradun.in/sitemap-index.xml

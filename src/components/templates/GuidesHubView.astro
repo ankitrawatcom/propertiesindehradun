@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import type { Locale } from '../../data/siteConfig';
+import { UI } from '../../i18n/ui';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+import { getRoute, type PageKey } from '../../utils/routes';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const guides = (await getCollection('guides')).filter(
+  (g) => g.data.locale === locale
+);
+
+const title =
+  locale === 'hi'
+    ? 'देहरादून प्रॉपर्टी, MDDA व UKRERA गाइड्स'
+    : locale === 'hinglish'
+      ? 'Dehradun Property, MDDA & UKRERA Guides'
+      : 'Dehradun Property Buying, Rental & Documentation Guides';
+
+const canonicalPath = getRoute('guides', locale);
+const crumbs = [
+  { name: locale === 'hi' ? 'होम' : 'Home', url: getRoute('home', locale) },
+  { name: t.nav.guides, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} | Properties in Dehradun`}
+  description={title}
+  canonicalPath={canonicalPath}
+  alternates={[
+    { locale: 'en', url: getRoute('guides', 'en') },
+    { locale: 'hi', url: getRoute('guides', 'hi') },
+    { locale: 'hinglish', url: getRoute('guides', 'hinglish') },
+  ]}
+  xDefaultPath={getRoute('guides', 'en')}
+  jsonLd={[buildBreadcrumbSchema(crumbs)]}
+>
+  <div class="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="text-2xl sm:text-3xl font-bold text-pine">{title}</h1>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      {guides.map((g) => (
+        <a
+          href={getRoute(g.data.guide_key as PageKey, locale)}
+          class="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 hover:border-pine"
+        >
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-terracotta">
+              {g.data.guide_type} &middot; {g.data.updated_at}
+            </span>
+            <h2 class="mt-2 text-lg font-bold text-pine">{g.data.title}</h2>
+            <p class="mt-2 text-sm text-ink-secondary">{g.data.summary}</p>
+          </div>
+          <span class="mt-4 text-sm font-semibold text-terracotta">{t.cta.readGuide} &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,206 @@
+---
+import { LOCALE_LIST, siteConfig, type Locale } from '../data/siteConfig';
+import { UI } from '../i18n/ui';
+import { getRoute, type PageKey } from '../utils/routes';
+import type { AlternateLink } from '../layouts/BaseLayout.astro';
+
+export interface Props {
+  locale: Locale;
+  currentPath: string;
+  alternates?: AlternateLink[];
+}
+
+const { locale, currentPath, alternates = [] } = Astro.props;
+const t = UI[locale];
+
+const navLinks: Array<{ key: PageKey; label: string }> = [
+  { key: 'sale', label: t.nav.buy },
+  { key: 'rent', label: t.nav.rent },
+  { key: 'plots', label: t.nav.plots },
+  { key: 'localities', label: t.nav.localities },
+  { key: 'guides', label: t.nav.guides },
+  { key: 'search', label: t.nav.allProperties },
+  { key: 'about', label: t.nav.about },
+  { key: 'contact', label: t.nav.contact },
+];
+
+function resolveSwitchUrl(targetLocale: Locale): string {
+  const match = alternates.find((a) => a.locale === targetLocale);
+  if (match) return match.url;
+  return getRoute('home', targetLocale);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <!-- Typographic Wordmark (Text + CSS only, per owner directive) -->
+    <a
+      href={getRoute('home', locale)}
+      class="group inline-flex flex-col leading-none no-underline min-h-[44px] justify-center"
+    >
+      <span class="text-base sm:text-lg font-bold tracking-tight text-pine group-hover:text-pine-hover">
+        {siteConfig.brandName}
+      </span>
+      <span class="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-terracotta">
+        <span class="inline-block h-[2px] w-4 bg-terracotta" aria-hidden="true"></span>
+        <span>{t.brandSubtitle}</span>
+      </span>
+    </a>
+
+    <!-- Desktop Primary Navigation -->
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+      {navLinks.map((item) => {
+        const href = getRoute(item.key, locale);
+        const isActive = currentPath === href;
+        return (
+          <a
+            href={href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-semibold transition-colors min-h-[44px] inline-flex items-center',
+              isActive
+                ? 'bg-subtle text-pine'
+                : 'text-ink hover:bg-subtle hover:text-pine',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Right Utilities: Language Switcher + Mobile Drawer Trigger -->
+    <div class="flex items-center gap-2">
+      <nav aria-label="Language" class="flex items-center rounded-lg border border-border bg-canvas p-0.5">
+        {LOCALE_LIST.map((loc) => {
+          const isCurrent = loc.code === locale;
+          return (
+            <a
+              href={resolveSwitchUrl(loc.code)}
+              lang={loc.htmlLang}
+              hreflang={loc.bcp47}
+              aria-current={isCurrent ? 'true' : undefined}
+              class:list={[
+                'rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors min-h-[36px] inline-flex items-center',
+                isCurrent
+                  ? 'bg-pine text-white'
+                  : 'text-ink-secondary hover:text-pine',
+              ]}
+            >
+              <span class="sm:hidden">{loc.shortLabel}</span>
+              <span class="hidden sm:inline">{loc.nativeLabel}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <button
+        id="mobile-menu-open"
+        type="button"
+        aria-label={t.nav.menuOpen}
+        aria-expanded="false"
+        aria-controls="mobile-nav-dialog"
+        class="lg:hidden inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 min-h-[44px] min-w-[44px] text-ink hover:bg-subtle"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Accessible Mobile Navigation Drawer using native <dialog> -->
+<dialog
+  id="mobile-nav-dialog"
+  aria-label={t.nav.menuOpen}
+  closedby="any"
+  class="m-0 ml-auto h-dvh max-h-none w-[min(20rem,88vw)] max-w-none border-l border-border bg-surface p-0 text-ink shadow-xl"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between border-b border-border px-4 py-3">
+      <span class="text-base font-bold text-pine">{siteConfig.brandName}</span>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        autofocus
+        aria-label={t.nav.menuClose}
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border text-ink hover:bg-subtle"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-4 py-4">
+      <ul class="space-y-1">
+        {navLinks.map((item) => {
+          const href = getRoute(item.key, locale);
+          const isActive = currentPath === href;
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-[48px] items-center rounded-lg px-3 text-base font-semibold',
+                  isActive ? 'bg-subtle text-pine' : 'text-ink hover:bg-subtle',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <div class="border-t border-border bg-canvas px-4 py-4">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-secondary">
+        {t.footer.languagesHeading}
+      </p>
+      <div class="grid grid-cols-3 gap-2">
+        {LOCALE_LIST.map((loc) => (
+          <a
+            href={resolveSwitchUrl(loc.code)}
+            lang={loc.htmlLang}
+            class:list={[
+              'flex min-h-[44px] items-center justify-center rounded-lg border text-sm font-semibold',
+              loc.code === locale
+                ? 'border-pine bg-pine text-white'
+                : 'border-border bg-surface text-ink',
+            ]}
+          >
+            {loc.nativeLabel}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+
+  if (dialog && openBtn && closeBtn) {
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
+</script>

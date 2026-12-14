@@ -1,0 +1,21 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import LocalityPageView from '../../../components/templates/LocalityPageView.astro';
+import type { Locale } from '../../../data/siteConfig';
+
+export async function getStaticPaths() {
+  const localities = await getCollection('localities');
+  return localities.map((entry) => ({
+    params: {
+      locale: entry.data.locale,
+      slug: entry.data.slug_key,
+    },
+    props: { entry },
+  }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const { entry } = Astro.props as { entry: CollectionEntry<'localities'> };
+---
+
+<LocalityPageView locality={entry} locale={locale} />

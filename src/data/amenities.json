@@ -1,0 +1,62 @@
+{
+  "gated_colony": {
+    "en": "Gated Colony",
+    "hi": "गेटेड कॉलोनी",
+    "hinglish": "Gated Colony"
+  },
+  "electricity_connection": {
+    "en": "Electricity Connection",
+    "hi": "बिजली कनेक्शन",
+    "hinglish": "Electricity Connection"
+  },
+  "water_supply": {
+    "en": "24x7 Water Supply",
+    "hi": "पानी की सुविधा",
+    "hinglish": "Water Supply"
+  },
+  "lift": {
+    "en": "Elevator / Lift",
+    "hi": "लिफ्ट",
+    "hinglish": "Lift"
+  },
+  "power_backup": {
+    "en": "Power Backup",
+    "hi": "पावर बैकअप",
+    "hinglish": "Power Backup"
+  },
+  "24x7_security": {
+    "en": "24x7 Security",
+    "hi": "24x7 सुरक्षा",
+    "hinglish": "24x7 Security"
+  },
+  "cctv": {
+    "en": "CCTV Surveillance",
+    "hi": "सीसीटीवी निगरानी",
+    "hinglish": "CCTV"
+  },
+  "clubhouse": {
+    "en": "Clubhouse",
+    "hi": "क्लबहाउस",
+    "hinglish": "Clubhouse"
+  },
+  "garden_lawn": {
+    "en": "Private Lawn / Garden",
+    "hi": "निजी लॉन / बगीचा",
+    "hinglish": "Garden / Lawn"
+  },
+  "water_storage": {
+    "en": "Water Storage Tank",
+    "hi": "वॉटर स्टोरेज टैंक",
+    "hinglish": "Water Storage"
+  },
+  "modular_kitchen": {
+    "en": "Modular Kitchen",
+    "hi": "मॉड्यूलर किचन",
+    "hinglish": "Modular Kitchen"
+  },
+  "mountain_view": {
+    "en": "Mountain / Valley View",
+    "hi": "पहाड़ी दृश्य",
+    "hinglish": "Mountain View"
+  }
+}

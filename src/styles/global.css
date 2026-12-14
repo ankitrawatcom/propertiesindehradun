@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/500.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+@theme {
+  --color-canvas: #FBF9F5;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F2EDE3;
+  --color-border: #DED8CC;
+  --color-pine: #143D32;
+  --color-pine-hover: #0E2D25;
+  --color-terracotta: #A94B26;
+  --color-ink: #18221E;
+  --color-ink-secondary: #4A5550;
+  --color-ink-muted: #5A6560;
+  --color-whatsapp: #15803D;
+  --color-whatsapp-hover: #166534;
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="hi-IN"] {
+    font-family: var(--font-devanagari);
+  }
+
+  html[lang="hi-IN"] body {
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  html[lang="hi-IN"] h1,
+  html[lang="hi-IN"] h2,
+  html[lang="hi-IN"] h3,
+  html[lang="hi-IN"] h4 {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a:any-link, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(24, 34, 30, 0.55);
+}
+
+/* Native <details> FAQ marker styling without nested headings inside <summary> */
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}

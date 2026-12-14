@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import EnquiryButtons from '../EnquiryButtons.astro';
+import { siteConfig, type Locale } from '../../data/siteConfig';
+import { UI } from '../../i18n/ui';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+import { getRoute } from '../../utils/routes';
+
+export interface Props {
+  locale: Locale;
+  pageType: 'about' | 'contact' | 'privacy' | 'terms' | 'disclaimer';
+}
+
+const { locale, pageType } = Astro.props;
+const t = UI[locale];
+
+const contentMap: Record<
+  Props['pageType'],
+  Record<Locale, { title: string; seoTitle: string; seoDesc: string; paragraphs: string[] }>
+> = {
+  about: {
+    en: {
+      title: 'About Properties in Dehradun',
+      seoTitle: 'About Properties in Dehradun | Transparent Hybrid Real Estate',
+      seoDesc: 'Learn about PropertiesInDehradun.in—a multilingual, transparent real-estate discovery marketplace for Dehradun, Uttarakhand.',
+      paragraphs: [
+        'Properties in Dehradun (propertiesindehradun.in) is built to bring clarity, local regulatory context, and multilingual accessibility (English, Hindi, and Hinglish) to property discovery across Dehradun and Uttarakhand.',
+        'We operate a hybrid marketplace model accommodating business-owned properties, directly represented mandates, verified individual owners, builders/developers, and channel partners—always separating who owns a property from who markets it.',
+        'We never display unverified approval claims or fabricated ratings. Every verification badge reflects offline review of supporting documents or official portals.',
+      ],
+    },
+    hi: {
+      title: 'Properties in Dehradun के बारे में',
+      seoTitle: 'हमारे बारे में | Properties in Dehradun',
+      seoDesc: 'PropertiesInDehradun.in — देहरादून के लिए पारदर्शी, त्रिभाषी प्रॉपर्टी खोज प्लेटफॉर्म के बारे में जानें।',
+      paragraphs: [
+        'Properties in Dehradun देहरादून और आसपास के क्षेत्रों में पारदर्शी प्रॉपर्टी खोज, स्थानीय इकाइयों की स्पष्टता और MDDA/UKRERA मार्गदर्शन के लिए बनाया गया है।',
+        'हमारा हाइब्रिड मॉडल व्यवसाय-स्वामित्व, प्रत्यक्ष प्रतिनिधित्व, व्यक्तिगत स्वामी, बिल्डर और एजेंट लिस्टिंग को स्पष्ट रूप से अलग दिखाता है।',
+      ],
+    },
+    hinglish: {
+      title: 'About Properties in Dehradun',
+      seoTitle: 'About Us | Properties in Dehradun',
+      seoDesc: 'PropertiesInDehradun.in ke transparent hybrid marketplace aur Dehradun local standards ke baare mein jaanein.',
+      paragraphs: [
+        'Properties in Dehradun (propertiesindehradun.in) Dehradun aur Uttarakhand ke liye ek transparent, multilingual real-estate discovery platform hai.',
+        'Har listing par saaf attribution hota hai aur bina evidence ke koi bhi verification ya approval claim nahi dikhaya jaata.',
+      ],
+    },
+  },
+  contact: {
+    en: {
+      title: 'Contact Properties in Dehradun',
+      seoTitle: 'Contact Us | Properties in Dehradun',
+      seoDesc: 'Connect with Properties in Dehradun for property buying, rental enquiries, or transparent listing representation.',
+      paragraphs: [
+        'Use the direct enquiry channels below once official WhatsApp, phone, and email details are activated by the owner.',
+        `Operating Hours: ${siteConfig.contact.operatingHours.en}`,
+      ],
+    },
+    hi: {
+      title: 'संपर्क करें — Properties in Dehradun',
+      seoTitle: 'संपर्क करें | Properties in Dehradun',
+      seoDesc: 'देहरादून में प्रॉपर्टी खरीदने, किराए पर लेने या लिस्टिंग सहायता के लिए संपर्क करें।',
+      paragraphs: [
+        'आधिकारिक WhatsApp, फ़ोन और ईमेल विवरण सक्रिय होने पर नीचे दिए गए सीधे माध्यमों से संपर्क करें।',
+        `कार्य समय: ${siteConfig.contact.operatingHours.hi}`,
+      ],
+    },
+    hinglish: {
+      title: 'Contact Properties in Dehradun',
+      seoTitle: 'Contact Us | Properties in Dehradun',
+      seoDesc: 'Dehradun mein property buy, rent ya listing submission ke liye contact details dekhein.',
+      paragraphs: [
+        'Official WhatsApp, phone aur email activate hone par neeche diye gaye direct buttons se enquiry karein.',
+        `Operating Hours: ${siteConfig.contact.operatingHours.hinglish}`,
+      ],
+    },
+  },
+  privacy: {
+    en: {
+      title: 'Privacy Policy',
+      seoTitle: 'Privacy Policy | Properties in Dehradun',
+      seoDesc: 'Privacy practices for PropertiesInDehradun.in static property discovery platform.',
+      paragraphs: [
+        'PropertiesInDehradun.in operates as a static informational website without server-side user accounts or database-stored customer profiles.',
+        'Private property ownership deeds, identity proofs, and personal seller contact numbers are never stored in public site files.',
+      ],
+    },
+    hi: {
+      title: 'गोपनीयता नीति (Privacy Policy)',
+      seoTitle: 'गोपनीयता नीति | Properties in Dehradun',
+      seoDesc: 'PropertiesInDehradun.in की गोपनीयता एवं डेटा सुरक्षा नीति।',
+      paragraphs: [
+        'PropertiesInDehradun.in एक स्टैटिक वेबसाइट है जिसमें कोई उपयोगकर्ता खाता या सर्वर-साइड निजी डेटाबेस नहीं है।',
+        'संपत्ति स्वामित्व के निजी दस्तावेज और व्यक्तिगत पहचान पत्र कभी भी सार्वजनिक वेबसाइट फाइलों में नहीं रखे जाते।',
+      ],
+    },
+    hinglish: {
+      title: 'Privacy Policy',
+      seoTitle: 'Privacy Policy | Properties in Dehradun',
+      seoDesc: 'PropertiesInDehradun.in ki privacy aur zero-PII static architecture policy.',
+      paragraphs: [
+        'PropertiesInDehradun.in ek static website hai jismein koi user login ya server-side personal database nahi hai.',
+        'Private property papers aur personal identity documents kabhi bhi public website files mein store nahi kiye jaate.',
+      ],
+    },
+  },
+  terms: {
+    en: {
+      title: 'Terms of Use',
+      seoTitle: 'Terms of Use | Properties in Dehradun',
+      seoDesc: 'Terms governing use of PropertiesInDehradun.in property discovery and editorial guides.',
+      paragraphs: [
+        'Information on PropertiesInDehradun.in is provided for property discovery and educational guidance only. Availability, pricing, and specifications are subject to verification with the listing owner or authorized representative.',
+      ],
+    },
+    hi: {
+      title: 'उपयोग की शर्तें (Terms of Use)',
+      seoTitle: 'उपयोग की शर्तें | Properties in Dehradun',
+      seoDesc: 'PropertiesInDehradun.in के उपयोग की सामान्य शर्तें।',
+      paragraphs: [
+        'इस वेबसाइट पर दी गई जानकारी केवल प्रॉपर्टी खोज और सामान्य मार्गदर्शन के लिए है। मूल्य, उपलब्धता और विवरणों की अंतिम पुष्टि स्वामित्व अभिलेखों से करना आवश्यक है।',
+      ],
+    },
+    hinglish: {
+      title: 'Terms of Use',
+      seoTitle: 'Terms of Use | Properties in Dehradun',
+      seoDesc: 'PropertiesInDehradun.in use karne ke terms aur conditions.',
+      paragraphs: [
+        'Is website par di gayi jankari sirf property discovery aur educational guidance ke liye hai. Final price aur availability transaction se pehle confirm karein.',
+      ],
+    },
+  },
+  disclaimer: {
+    en: {
+      title: 'Legal & Regulatory Disclaimer',
+      seoTitle: 'Legal Disclaimer | Properties in Dehradun',
+      seoDesc: 'Important legal disclaimer regarding MDDA, UKRERA, land measurements, and independent due diligence.',
+      paragraphs: [
+        t.pdp.disclaimerText,
+        'Regional measurements such as Bigha and Biswa vary locally across Uttarakhand; buyers must verify exact legal Sq. Ft. or Sq. Metres against the registered deed and Khatauni.',
+      ],
+    },
+    hi: {
+      title: 'कानूनी अस्वीकरण (Legal Disclaimer)',
+      seoTitle: 'कानूनी अस्वीकरण | Properties in Dehradun',
+      seoDesc: 'MDDA, UKRERA, भूमि इकाइयों और स्वतंत्र जांच से संबंधित महत्वपूर्ण अस्वीकरण।',
+      paragraphs: [
+        t.pdp.disclaimerText,
+        'बीघा और बिस्वा जैसे क्षेत्रीय माप स्थानीय स्तर पर भिन्न हो सकते हैं; हमेशा रजिस्ट्री व खतौनी के मानक क्षेत्रफल की पुष्टि करें।',
+      ],
+    },
+    hinglish: {
+      title: 'Legal Disclaimer',
+      seoTitle: 'Legal Disclaimer | Properties in Dehradun',
+      seoDesc: 'MDDA, UKRERA, land measurements aur independent due diligence ke baare mein disclaimer.',
+      paragraphs: [
+        t.pdp.disclaimerText,
+        'Bigha aur Biswa jaise local measurements area ke hisab se alag ho sakte hain; registry aur Khatauni se exact legal area zaroor verify karein.',
+      ],
+    },
+  },
+};
+
+const copy = contentMap[pageType][locale];
+const canonicalPath = getRoute(pageType, locale);
+const crumbs = [
+  { name: locale === 'hi' ? 'होम' : 'Home', url: getRoute('home', locale) },
+  { name: copy.title, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.seoTitle}
+  description={copy.seoDesc}
+  canonicalPath={canonicalPath}
+  alternates={[
+    { locale: 'en', url: getRoute(pageType, 'en') },
+    { locale: 'hi', url: getRoute(pageType, 'hi') },
+    { locale: 'hinglish', url: getRoute(pageType, 'hinglish') },
+  ]}
+  xDefaultPath={getRoute(pageType, 'en')}
+  jsonLd={[buildBreadcrumbSchema(crumbs)]}
+>
+  <div class="mx-auto max-w-[820px] px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs items={crumbs} />
+    <article class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-pine">{copy.title}</h1>
+      <div class="mt-5 space-y-4 text-base text-ink-secondary">
+        {copy.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+      {pageType === 'contact' && (
+        <div class="mt-6 border-t border-border pt-6">
+          <EnquiryButtons locale={locale} />
+        </div>
+      )}
+    </article>
+  </div>
+</BaseLayout>

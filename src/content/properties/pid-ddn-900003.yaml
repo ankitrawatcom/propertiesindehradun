@@ -1,0 +1,97 @@
+# SYNTHETIC DEMONSTRATION DATA — DO NOT PUBLISH AS REAL INVENTORY
+id: "PID-DDN-900003"
+is_synthetic_demo: true
+transaction_type: "sale"
+category: "independent-house"
+status: "published"
+source_type: "owner_listed"
+attribution:
+  entity_name: "Individual Property Owner (Demo)"
+  authorization_confirmed: true
+  authorization_type: "owner_consent"
+pricing:
+  asking_price_inr: 16500000
+  negotiable: true
+location:
+  locality_slug: "vasant-vihar"
+  sub_locality: "Phase II Residential Block"
+  city: "Dehradun"
+  district: "Dehradun"
+  state: "Uttarakhand"
+  postal_code: "248006"
+measurements:
+  plot_area:
+    value: 250
+    unit: "sqyd"
+    is_approximate: false
+  builtup_area:
+    value: 2400
+    unit: "sqft"
+  comparable_sqft_estimate: 2400
+specs:
+  bedrooms: 4
+  bathrooms: 4
+  balconies: 2
+  furnishing: "semi_furnished"
+  parking:
+    spaces: 2
+    type: "open"
+  facing: "east"
+  road_width_ft: 25
+  construction_status: "resale"
+  possession_status: "immediate"
+  amenities:
+    - "garden_lawn"
+    - "water_storage"
+regulatory:
+  ukrera_status: "not_applicable"
+  mdda_status: "unverified"
+  land_use_status: "residential_sanctioned"
+verification:
+  is_verified: false
+  verified_scopes: []
+  public_note: "Synthetic demo showing how an unverified owner-listed resale house displays transparent pending-verification messaging."
+media:
+  images:
+    - src: "../../assets/demo/pid-ddn-900003-house.png"
+      is_primary: true
+      alt:
+        en: "Synthetic demo visual for 4 BHK independent house in Vasant Vihar, Dehradun"
+        hi: "वसंत विहार, देहरादून में 4 BHK स्वतंत्र मकान का डेमो चित्र"
+        hinglish: "Vasant Vihar Dehradun mein 4 BHK independent house ka demo visual"
+enquiry:
+  contact_channel_key: "primary_sales_desk"
+translations:
+  en:
+    status: "approved"
+    slug: "demo-4-bhk-independent-house-vasant-vihar-pid-ddn-900003"
+    title: "4 BHK East-Facing Independent House on 250 Sq. Yard Plot in Vasant Vihar"
+    summary: "Demo sample: Resale 4 BHK independent house on a 250 Gaj plot with 25 ft road access in Vasant Vihar."
+    description: |
+      Synthetic demonstration listing showing an unverified individual owner listing (`is_verified: false`), illustrating how unverified status and independent verification guidance are displayed honestly.
+    highlights:
+      - "250 Sq. Yard plot with 2,400 Sq. Ft. built-up area"
+      - "4 Bedrooms, East-facing, 25 ft road"
+      - "Transparently flagged as Unverified / Seller Provided"
+  hi:
+    status: "approved"
+    slug: "demo-vasant-vihar-4-bhk-makan-pid-ddn-900003"
+    title: "वसंत विहार, देहरादून में 250 गज प्लॉट पर 4 BHK स्वतंत्र मकान"
+    summary: "डेमो उदाहरण: वसंत विहार में 250 वर्ग गज प्लॉट और 2,400 वर्ग फीट निर्माण वाला 4 BHK स्वतंत्र मकान।"
+    description: |
+      यह सिंथेटिक डेमो प्रविष्टि दिखाती है कि जब किसी संपत्ति का सत्यापन लंबित हो (`is_verified: false`), तो प्लेटफॉर्म उसे बिना किसी झूठे बैज के पारदर्शी रूप से कैसे प्रदर्शित करता है।
+    highlights:
+      - "250 वर्ग गज प्लॉट / 2,400 वर्ग फीट निर्माण"
+      - "4 बेडरूम, पूर्व मुखी, 25 फीट सड़क"
+      - "पारदर्शी असत्यापित स्थिति संकेत"
+  hinglish:
+    status: "approved"
+    slug: "demo-vasant-vihar-4-bhk-independent-house-pid-ddn-900003"
+    title: "Vasant Vihar, Dehradun mein 250 Gaj Plot par 4 BHK Independent House"
+    summary: "Demo sample: Vasant Vihar mein 250 Gaj plot par bana 4 BHK resale independent ghar."
+    description: |
+      Yeh synthetic demo listing dikhati hai ki unverified owner listing par platform bina kisi misleading badge ke transparent status kaise dikhata hai.
+    highlights:
+      - "250 Gaj plot / 2,400 Sq. Ft. built-up"
+      - "4 BHK, East-facing, 25 ft road"
+      - "Unverified status clearly disclosed"

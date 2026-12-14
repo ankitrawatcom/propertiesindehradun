@@ -1,0 +1,93 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CategoryPageView from '../../components/templates/CategoryPageView.astro';
+import GuidePageView from '../../components/templates/GuidePageView.astro';
+import GuidesHubView from '../../components/templates/GuidesHubView.astro';
+import InfoPageView from '../../components/templates/InfoPageView.astro';
+import type { Locale } from '../../data/siteConfig';
+import { STATIC_ROUTES, type PageKey } from '../../utils/routes';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  const categoryKeys: PageKey[] = [
+    'sale',
+    'rent',
+    'plots',
+    'flats',
+    'apartments',
+    'houses',
+    'villas',
+    'vacation',
+    'flats_rent',
+    'houses_rent',
+  ];
+  const guideKeys: PageKey[] = [
+    'guide_buyer',
+    'guide_seller',
+    'guide_rental',
+    'guide_docs',
+  ];
+  const infoKeys: Array<'about' | 'contact' | 'privacy' | 'terms' | 'disclaimer'> = [
+    'about',
+    'contact',
+    'privacy',
+    'terms',
+    'disclaimer',
+  ];
+
+  const paths: Array<{
+    params: { locale: Locale; slug: string };
+    props:
+      | { kind: 'category'; pageKey: PageKey }
+      | { kind: 'guides_hub' }
+      | { kind: 'guide'; guide: CollectionEntry<'guides'> }
+      | { kind: 'info'; infoType: 'about' | 'contact' | 'privacy' | 'terms' | 'disclaimer' };
+  }> = [];
+
+  (['en', 'hi', 'hinglish'] as const).forEach((locale) => {
+    const stripPrefix = (fullUrl: string) =>
+      fullUrl.replace(new RegExp(`^/${locale}/`), '').replace(/\/$/, '');
+
+    for (const key of categoryKeys) {
+      paths.push({
+        params: { locale, slug: stripPrefix(STATIC_ROUTES[key][locale]) },
+        props: { kind: 'category', pageKey: key },
+      });
+    }
+
+    paths.push({
+      params: { locale, slug: stripPrefix(STATIC_ROUTES.guides[locale]) },
+      props: { kind: 'guides_hub' },
+    });
+
+    for (const key of guideKeys) {
+      const guide = guides.find(
+        (g) => g.data.guide_key === key && g.data.locale === locale
+      );
+      if (guide) {
+        paths.push({
+          params: { locale, slug: stripPrefix(STATIC_ROUTES[key][locale]) },
+          props: { kind: 'guide', guide },
+        });
+      }
+    }
+
+    for (const infoType of infoKeys) {
+      paths.push({
+        params: { locale, slug: stripPrefix(STATIC_ROUTES[infoType][locale]) },
+        props: { kind: 'info', infoType },
+      });
+    }
+  });
+
+  return paths;
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const props = Astro.props;
+---
+
+{props.kind === 'category' && <CategoryPageView locale={locale} categoryKey={props.pageKey} />}
+{props.kind === 'guides_hub' && <GuidesHubView locale={locale} />}
+{props.kind === 'guide' && <GuidePageView guide={props.guide} locale={locale} />}
+{props.kind === 'info' && <InfoPageView locale={locale} pageType={props.infoType} />}

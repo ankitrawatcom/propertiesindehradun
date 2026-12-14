@@ -1,0 +1,270 @@
+---
+import type { Locale } from '../data/siteConfig';
+import { UI } from '../i18n/ui';
+import PropertyCard from './PropertyCard.astro';
+import { getPrimaryPriceInr, type PropertyEntry } from '../utils/catalog';
+
+export interface Props {
+  locale: Locale;
+  properties: PropertyEntry[];
+  localityNames: Record<string, string>;
+}
+
+const { locale, properties, localityNames } = Astro.props;
+const t = UI[locale];
+
+const categoryOptions = [
+  { value: '', label: t.search.allCategories },
+  { value: 'plot', label: locale === 'hi' ? 'प्लॉट' : 'Plot' },
+  { value: 'flat', label: locale === 'hi' ? 'फ्लैट' : 'Flat' },
+  { value: 'apartment', label: locale === 'hi' ? 'अपार्टमेंट' : 'Apartment' },
+  { value: 'independent-house', label: locale === 'hi' ? 'स्वतंत्र मकान' : 'Independent House' },
+  { value: 'villa', label: locale === 'hi' ? 'विला' : 'Villa' },
+  { value: 'vacation-home', label: locale === 'hi' ? 'वेकेशन होम' : 'Vacation Home' },
+];
+
+const localitySlugs = Array.from(
+  new Set(properties.map((p) => p.data.location.locality_slug))
+);
+
+const budgetOptions = [
+  { value: '', label: t.search.anyBudget },
+  { value: '25000', label: locale === 'hi' ? '₹25,000 (किराया)' : '₹25,000 (Rent)' },
+  { value: '50000', label: locale === 'hi' ? '₹50,000 (किराया)' : '₹50,000 (Rent)' },
+  { value: '5000000', label: locale === 'hi' ? '₹50 लाख' : '₹50 Lakhs' },
+  { value: '10000000', label: locale === 'hi' ? '₹1 करोड़' : '₹1 Cr' },
+  { value: '15000000', label: locale === 'hi' ? '₹1.5 करोड़' : '₹1.5 Cr' },
+  { value: '20000000', label: locale === 'hi' ? '₹2 करोड़' : '₹2 Cr' },
+];
+---
+
+<section aria-labelledby="search-heading">
+  <div class="rounded-2xl border border-border bg-surface p-4 sm:p-6 shadow-xs">
+    <h1 id="search-heading" class="text-2xl sm:text-3xl font-bold text-pine">
+      {t.search.heading}
+    </h1>
+    <p class="mt-1 text-sm text-ink-secondary">{t.search.subheading}</p>
+    <p class="mt-2 rounded-lg bg-subtle px-3 py-2 text-xs font-medium text-ink-secondary">
+      {t.search.staticNote}
+    </p>
+
+    <search class="mt-5">
+      <form id="client-search-form" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        <div>
+          <label for="f-tx" class="mb-1 block text-xs font-semibold text-ink-secondary">
+            {t.search.transactionLabel}
+          </label>
+          <select id="f-tx" name="tx" class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm">
+            <option value="">{t.transaction.all}</option>
+            <option value="sale">{t.transaction.buyLabel}</option>
+            <option value="rent">{t.transaction.rentLabel}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="f-cat" class="mb-1 block text-xs font-semibold text-ink-secondary">
+            {t.search.categoryLabel}
+          </label>
+          <select id="f-cat" name="cat" class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm">
+            {categoryOptions.map((c) => (
+              <option value={c.value}>{c.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="f-loc" class="mb-1 block text-xs font-semibold text-ink-secondary">
+            {t.search.localityLabel}
+          </label>
+          <select id="f-loc" name="loc" class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm">
+            <option value="">{t.search.allLocalities}</option>
+            {localitySlugs.map((slug) => (
+              <option value={slug}>{localityNames[slug] ?? slug}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="f-min" class="mb-1 block text-xs font-semibold text-ink-secondary">
+            {t.search.minBudgetLabel}
+          </label>
+          <select id="f-min" name="min" class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm">
+            {budgetOptions.map((b) => (
+              <option value={b.value}>{b.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="f-max" class="mb-1 block text-xs font-semibold text-ink-secondary">
+            {t.search.maxBudgetLabel}
+          </label>
+          <select id="f-max" name="max" class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm">
+            {budgetOptions.map((b) => (
+              <option value={b.value}>{b.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="f-bhk" class="mb-1 block text-xs font-semibold text-ink-secondary">
+            {t.search.bedroomsLabel}
+          </label>
+          <select id="f-bhk" name="bhk" class="min-h-[44px] w-full rounded-lg border border-border bg-canvas px-3 text-sm">
+            <option value="">{t.search.anyBedrooms}</option>
+            <option value="1">1+ BHK</option>
+            <option value="2">2+ BHK</option>
+            <option value="3">3+ BHK</option>
+            <option value="4">4+ BHK</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+        <p
+          id="search-results-count"
+          data-template={t.search.resultsCount}
+          aria-live="polite"
+          class="text-sm font-semibold text-pine"
+        >
+          {t.search.resultsCount.replace('{count}', String(properties.length))}
+        </p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="min-h-[40px] rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-ink hover:border-pine hover:text-pine cursor-pointer"
+        >
+          {t.cta.resetFilters}
+        </button>
+      </div>
+    </search>
+  </div>
+
+  <!-- Pre-rendered Static Listing Cards Filtered Client-Side -->
+  <div id="search-results-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {properties.map((prop, idx) => {
+      const priceInr = getPrimaryPriceInr(prop);
+      const bhk = prop.data.specs.bedrooms ?? 0;
+      return (
+        <div
+          class="search-card-item"
+          data-id={prop.data.id}
+          data-tx={prop.data.transaction_type}
+          data-cat={prop.data.category}
+          data-loc={prop.data.location.locality_slug}
+          data-price={String(priceInr)}
+          data-bhk={String(bhk)}
+        >
+          <PropertyCard
+            property={prop}
+            locale={locale}
+            localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
+            eagerImage={idx < 3}
+          />
+        </div>
+      );
+    })}
+  </div>
+
+  <!-- Accessible Empty State -->
+  <div
+    id="search-empty-state"
+    hidden
+    class="mt-8 rounded-2xl border border-border bg-surface p-8 text-center"
+  >
+    <h2 class="text-lg font-bold text-ink">{t.search.emptyTitle}</h2>
+    <p class="mt-2 text-sm text-ink-secondary">{t.search.emptyBody}</p>
+    <button
+      id="empty-reset-btn"
+      type="button"
+      class="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-pine px-5 text-sm font-semibold text-white hover:bg-pine-hover cursor-pointer"
+    >
+      {t.cta.resetFilters}
+    </button>
+  </div>
+</section>
+
+<script>
+  const txEl = document.getElementById('f-tx') as HTMLSelectElement | null;
+  const catEl = document.getElementById('f-cat') as HTMLSelectElement | null;
+  const locEl = document.getElementById('f-loc') as HTMLSelectElement | null;
+  const minEl = document.getElementById('f-min') as HTMLSelectElement | null;
+  const maxEl = document.getElementById('f-max') as HTMLSelectElement | null;
+  const bhkEl = document.getElementById('f-bhk') as HTMLSelectElement | null;
+  const countEl = document.getElementById('search-results-count');
+  const emptyEl = document.getElementById('search-empty-state');
+  const resetBtn = document.getElementById('reset-filters-btn');
+  const emptyResetBtn = document.getElementById('empty-reset-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.search-card-item'));
+
+  function applyFilters() {
+    const tx = txEl?.value ?? '';
+    const cat = catEl?.value ?? '';
+    const loc = locEl?.value ?? '';
+    const minVal = minEl?.value ? Number(minEl.value) : 0;
+    const maxVal = maxEl?.value ? Number(maxEl.value) : Infinity;
+    const minBhk = bhkEl?.value ? Number(bhkEl.value) : 0;
+
+    let visibleCount = 0;
+    for (const card of cards) {
+      const cTx = card.dataset.tx ?? '';
+      const cCat = card.dataset.cat ?? '';
+      const cLoc = card.dataset.loc ?? '';
+      const cPrice = Number(card.dataset.price ?? '0');
+      const cBhk = Number(card.dataset.bhk ?? '0');
+
+      const match =
+        (!tx || cTx === tx) &&
+        (!cat || cCat === cat) &&
+        (!loc || cLoc === loc) &&
+        cPrice >= minVal &&
+        cPrice <= maxVal &&
+        (minBhk === 0 || cBhk >= minBhk);
+
+      card.hidden = !match;
+      if (match) visibleCount += 1;
+    }
+
+    if (countEl) {
+      const tpl = countEl.dataset.template ?? '{count}';
+      countEl.textContent = tpl.replace('{count}', String(visibleCount));
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visibleCount > 0;
+    }
+  }
+
+  function hydrateFromHash() {
+    const raw = window.location.hash.replace(/^#/, '');
+    if (!raw) return;
+    const params = new URLSearchParams(raw);
+    if (txEl && params.has('tx')) txEl.value = params.get('tx') ?? '';
+    if (catEl && params.has('cat')) catEl.value = params.get('cat') ?? '';
+    if (locEl && params.has('loc')) locEl.value = params.get('loc') ?? '';
+    if (minEl && params.has('min')) minEl.value = params.get('min') ?? '';
+    if (maxEl && params.has('max')) maxEl.value = params.get('max') ?? '';
+    if (bhkEl && params.has('bhk')) bhkEl.value = params.get('bhk') ?? '';
+  }
+
+  function resetAll() {
+    if (txEl) txEl.value = '';
+    if (catEl) catEl.value = '';
+    if (locEl) locEl.value = '';
+    if (minEl) minEl.value = '';
+    if (maxEl) maxEl.value = '';
+    if (bhkEl) bhkEl.value = '';
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+    applyFilters();
+  }
+
+  [txEl, catEl, locEl, minEl, maxEl, bhkEl].forEach((el) => {
+    el?.addEventListener('change', applyFilters);
+  });
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  hydrateFromHash();
+  applyFilters();
+</script>
