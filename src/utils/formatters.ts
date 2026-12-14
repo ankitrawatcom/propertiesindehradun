@@ -80,6 +80,20 @@ export function formatEnumLabel(value: string, locale: Locale): string {
     sec_143_converted: { en: 'Section 143 Non-Agricultural', hi: 'धारा 143 गैर-कृषि घोषित', hinglish: 'Section 143 Converted' },
     agricultural_restricted: { en: 'Agricultural / Restricted (Verify Eligibility)', hi: 'कृषि / प्रतिबंधित (पात्रता जांचें)', hinglish: 'Agricultural / Restricted' },
     mixed_use: { en: 'Mixed Use', hi: 'मिश्रित उपयोग', hinglish: 'Mixed Use' },
+    seller_provided: { en: 'Seller-Provided (Unverified)', hi: 'विक्रेता-प्रदत्त (असत्यापित)', hinglish: 'Seller-Provided (Unverified)' },
+    owner_verified: { en: 'Owner-Verified (Site Checked)', hi: 'साइट-जांच द्वारा सत्यापित', hinglish: 'Owner-Verified (Site Checked)' },
+    independently_documented: { en: 'Independently Documented', hi: 'दस्तावेज़ प्रमाणित', hinglish: 'Document-Verified' },
+    not_yet_verified: { en: 'Not Yet Verified', hi: 'सत्यापन लंबित', hinglish: 'Not Yet Verified' },
+    available: { en: 'Available', hi: 'उपलब्ध', hinglish: 'Available' },
+    nearby_line: { en: 'Nearby Supply Line', hi: 'पास में सप्लाई लाइन', hinglish: 'Nearby Line' },
+    municipal: { en: 'Municipal Supply', hi: 'नगर जल आपूर्ति', hinglish: 'Municipal Water' },
+    borewell: { en: 'Borewell', hi: 'बोरवेल', hinglish: 'Borewell' },
+    natural_source: { en: 'Natural Source', hi: 'प्राकृतिक स्रोत', hinglish: 'Natural Water Source' },
+    paved: { en: 'Paved Road', hi: 'पक्की सड़क', hinglish: 'Paved Road' },
+    concrete: { en: 'Concrete Road', hi: 'कंक्रीट सड़क', hinglish: 'Concrete Road' },
+    kaccha: { en: 'Unpaved / Kaccha Track', hi: 'कच्चा मार्ग', hinglish: 'Kaccha Track' },
+    public_road: { en: 'Public Road', hi: 'सार्वजनिक सड़क', hinglish: 'Public Road' },
+    private_approach: { en: 'Private Approach', hi: 'निजी पहुंच मार्ग', hinglish: 'Private Approach' },
   };
   return table[value]?.[locale] ?? value.replace(/_/g, ' ');
 }

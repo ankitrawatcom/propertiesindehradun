@@ -28,7 +28,9 @@ const title =
 const desc =
   locale === 'hi'
     ? 'राजपुर रोड, सहस्रधारा रोड, जाखन, वसंत विहार और डालनवाला सहित देहरादून के प्रमुख क्षेत्रों की जानकारी।'
-    : 'Explore Dehradun municipal neighborhoods, MDDA planning corridors, and surrounding markets.';
+    : locale === 'hinglish'
+      ? 'Rajpur Road, Sahastradhara Road, Jakhan, Vasant Vihar aur Dehradun ke pramukh residential aur MDDA areas ki jankari.'
+      : 'Explore Dehradun municipal neighborhoods, MDDA planning corridors, and surrounding markets.';
 
 const canonicalPath = getRoute('localities', locale);
 const crumbs = [

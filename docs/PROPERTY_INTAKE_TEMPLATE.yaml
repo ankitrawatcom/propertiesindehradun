@@ -16,6 +16,9 @@ tags: [] # optional: luxury | vacation-home | gated-society | mountain-view | co
 
 status: "draft" # draft | pending_review | verification_pending | approved | published | under_offer | sold | rented | withdrawn | archived
 keep_indexed: false # true only for maintained published/sold/rented pages
+# date_posted: "YYYY-MM-DD"
+# updated_at: "YYYY-MM-DD"
+search_intents: [] # Buyer/investor search intents genuinely supported by property facts
 
 source_type: "owner_listed" # business_owned | directly_represented | owner_listed | builder_project | agent_listed
 attribution:
@@ -34,6 +37,7 @@ location:
   # locality_slug: "rajpur-road" # REQUIRED before publishing; omit in draft if unconfirmed
   sub_locality: ""
   nearest_landmark: ""
+  nearby_localities: []
   unverified_locality_note: ""
   city: "Dehradun"
   district: "Dehradun"
@@ -129,8 +133,10 @@ verification:
   public_note: "Draft intake record pending owner verification."
 
 media:
-  images: [] # Populate after extracting ZIPs, stripping EXIF, renaming & moving to src/assets/properties/pid-ddn-xxxxxx/
+  images: [] # Populate ONLY upon promotion from draft -> published (copy from staged_images)
   videos: []
+  staged_images: [] # Curated EXIF-scrubbed files staged inside src/assets/properties/pid-ddn-xxxxxx/
+  staged_videos: [] # Video metadata + poster references while draft
   raw_archives: []
 
 enquiry:
@@ -146,6 +152,11 @@ translations:
       Detailed property description in English using only verified facts and clearly distinguishing seller-provided claims.
     highlights:
       - "Pending site and document verification"
+    pricing_context: "" # Optional deposit, rate-per-unit, or negotiation context
+    investment_considerations: [] # Supported, non-promissory investment points only
+    buyer_faqs: [] # Visible Q&A items rendered directly in PDP and FAQPage JSON-LD
+    seo_title: "" # Unique SEO title (<= 60-65 chars)
+    seo_description: "" # Compelling unique meta description (<= 155 chars)
   # hi:
   #   status: "draft"
   #   slug: "draft-property-intake-hi-pid-ddn-000000"

@@ -4,6 +4,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 import { z } from 'astro/zod';
 import { renderHtaccess, validateRedirectsManifest } from '../src/utils/htaccess';
+import { buildPropertySchema, buildVideoObjectSchemas } from '../src/utils/seo';
 
 // Negative & positive schema invariants matching src/content/config.ts
 const areaSchema = z.object({
@@ -266,6 +267,58 @@ assert.equal(
 );
 assert.equal(enHomeHtml.includes('PID-DDN-000001'), false);
 assert.equal(demoSandboxHtml.includes('PID-DDN-000001'), false);
+
+// 8. Permanent Property SEO & AI Visibility Policy assertions
+assert.ok(demoPdpHtml.includes('"@type":"WebPage"'), 'PDP JSON-LD must include WebPage');
+assert.ok(demoPdpHtml.includes('"@type":"RealEstateListing"'), 'PDP JSON-LD must include RealEstateListing');
+assert.ok(demoPdpHtml.includes('"@type":"ImageObject"'), 'PDP JSON-LD must emit ImageObject items');
+assert.ok(demoPdpHtml.includes('/en/guides/'), 'PDP must include contextual internal links to buyer/regulatory guides');
+
+assert.equal(
+  buildVideoObjectSchemas([
+    {
+      name: 'Clip without contentUrl',
+      description: 'Should be gated out',
+      thumbnailUrl: 'https://propertiesindehradun.in/thumb.jpg',
+      contentUrl: '',
+      uploadDate: '2026-12-14',
+    },
+  ]).length,
+  0,
+  'Incomplete VideoObject must NOT be emitted'
+);
+assert.equal(
+  buildVideoObjectSchemas([
+    {
+      name: 'Complete Clip',
+      description: 'Valid walkthrough clip',
+      thumbnailUrl: 'https://propertiesindehradun.in/thumb.jpg',
+      contentUrl: 'https://propertiesindehradun.in/clip.mp4',
+      uploadDate: '2026-12-14',
+      durationIso: 'PT52S',
+    },
+  ]).length,
+  1,
+  'Complete VideoObject should emit cleanly'
+);
+
+const noAddrSchema = buildPropertySchema({
+  name: 'Unverified Pin Land',
+  description: 'No postal address when locality is unknown',
+  url: '/en/property/test/',
+  inLanguage: 'en',
+  coordinates: { lat: 30.396244, lng: 78.143028 },
+  priceInr: 20000000,
+  status: 'draft',
+  images: [{ url: 'https://propertiesindehradun.in/x.jpg', representativeOfPage: true }],
+}) as Record<string, any>;
+assert.equal(noAddrSchema.about.address, undefined, 'PostalAddress must be omitted when locality/postalCode is unknown');
+assert.equal(noAddrSchema.about.geo.latitude, 30.396244, 'GeoCoordinates must match coordinates when supplied');
+
+const seoReportPath = path.resolve('docs/reports/PER_PROPERTY_SEO_VALIDATION_REPORT.md');
+assert.ok(fs.existsSync(seoReportPath), 'Per-property SEO validation report must be generated');
+const seoReportText = fs.readFileSync(seoReportPath, 'utf8');
+assert.ok(seoReportText.includes('PID-DDN-000001') && seoReportText.includes('PID-DDN-900004'));
 
 const sampleHtaccess = renderHtaccess({
   redirects: [

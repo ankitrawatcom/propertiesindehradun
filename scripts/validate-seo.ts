@@ -1,8 +1,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import yaml from 'js-yaml';
 
 const distDir = path.resolve('dist');
 const siteUrl = 'https://propertiesindehradun.in';
+const seenTitles = new Map<string, string>();
+const seenDescriptions = new Map<string, string>();
+const pdpAuditBySlug = new Map<
+  string,
+  {
+    path: string;
+    titleUnique: boolean;
+    canonicalOk: boolean;
+    hreflangCount: number;
+    schemaTypes: string[];
+    imageCount: number;
+    hasGuidesLink: boolean;
+    robots: string;
+  }
+>();
 
 function walkHtml(dir: string): string[] {
   const out: string[] = [];
@@ -48,19 +64,49 @@ for (const file of htmlFiles) {
   }
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
-  if (!titleMatch || titleMatch[1]!.trim().length < 5) {
+  const titleText = titleMatch?.[1]?.trim() ?? '';
+  let titleUnique = true;
+  if (!titleMatch || titleText.length < 5) {
     console.error(`[SEO ERROR] ${expectedPath}: missing or short <title>`);
     errors += 1;
+    titleUnique = false;
+  } else if (expectedPath !== '/404.html') {
+    const prev = seenTitles.get(titleText);
+    if (prev) {
+      console.error(`[SEO ERROR] ${expectedPath}: duplicate <title> already used by ${prev}`);
+      errors += 1;
+      titleUnique = false;
+    } else {
+      seenTitles.set(titleText, expectedPath);
+    }
+  }
+
+  const descMatch = html.match(/<meta name="description" content="([^"]*)"/);
+  const descText = descMatch?.[1]?.trim() ?? '';
+  if (!descMatch || descText.length < 15) {
+    console.error(`[SEO ERROR] ${expectedPath}: missing or short meta description`);
+    errors += 1;
+  } else if (expectedPath !== '/404.html') {
+    const prevDesc = seenDescriptions.get(descText);
+    if (prevDesc) {
+      console.error(`[SEO ERROR] ${expectedPath}: duplicate meta description already used by ${prevDesc}`);
+      errors += 1;
+    } else {
+      seenDescriptions.set(descText, expectedPath);
+    }
   }
 
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/);
-  if (!canonicalMatch || canonicalMatch[1] !== `${siteUrl}${expectedPath}`) {
+  const canonicalOk = Boolean(canonicalMatch && canonicalMatch[1] === `${siteUrl}${expectedPath}`);
+  if (!canonicalOk) {
     console.error(`[SEO ERROR] ${expectedPath}: canonical mismatch (${canonicalMatch?.[1]})`);
     errors += 1;
   }
 
+  let hreflangCount = 0;
   const altMatches = html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g);
   for (const m of altMatches) {
+    hreflangCount += 1;
     const hrefUrl = m[2]!;
     if (!hrefUrl.startsWith(siteUrl)) {
       console.error(`[SEO ERROR] ${expectedPath}: invalid hreflang domain ${hrefUrl}`);
@@ -128,18 +174,72 @@ for (const file of htmlFiles) {
   }
 
   const jsonLdMatches = html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+  const schemaTypes: string[] = [];
+  let imageObjCount = 0;
   for (const m of jsonLdMatches) {
     try {
-      const parsed = JSON.parse(m[1]!);
+      const parsed = JSON.parse(m[1]!) as Record<string, any>;
       const rawSchema = JSON.stringify(parsed);
       if (rawSchema.includes('www.propertiesindehradun.in') || rawSchema.includes('http://propertiesindehradun.in')) {
         console.error(`[SCHEMA ERROR] ${expectedPath}: conflicting canonical host in JSON-LD`);
         errors += 1;
       }
+      if (typeof parsed['@type'] === 'string') schemaTypes.push(parsed['@type']);
+      if (parsed['@type'] === 'RealEstateListing' && expectedPath.includes('/property/')) {
+        const imgs = Array.isArray(parsed.image) ? parsed.image : [];
+        imageObjCount = imgs.length;
+        if (imgs.length === 0 || imgs.some((img: any) => img['@type'] !== 'ImageObject' || !img.contentUrl)) {
+          console.error(`[SCHEMA ERROR] ${expectedPath}: RealEstateListing.image must use ImageObject items with contentUrl`);
+          errors += 1;
+        }
+        if (!parsed.offers || typeof parsed.offers.price !== 'number' || parsed.offers.price <= 0) {
+          console.error(`[SCHEMA ERROR] ${expectedPath}: RealEstateListing.offers.price must be positive number`);
+          errors += 1;
+        }
+      }
+      if (parsed['@type'] === 'FAQPage') {
+        const qList = Array.isArray(parsed.mainEntity) ? parsed.mainEntity : [];
+        if (qList.length === 0) {
+          console.error(`[SCHEMA ERROR] ${expectedPath}: Empty FAQPage emitted`);
+          errors += 1;
+        }
+        for (const q of qList) {
+          if (q.name && !html.includes(String(q.name))) {
+            console.error(`[SCHEMA ERROR] ${expectedPath}: FAQPage question missing from visible DOM (${q.name})`);
+            errors += 1;
+          }
+        }
+      }
+      if (parsed['@type'] === 'VideoObject') {
+        if (!parsed.name || !parsed.description || !parsed.thumbnailUrl || !parsed.contentUrl || !parsed.uploadDate) {
+          console.error(`[SCHEMA ERROR] ${expectedPath}: Incomplete VideoObject missing required properties`);
+          errors += 1;
+        }
+      }
     } catch {
       console.error(`[SCHEMA ERROR] ${expectedPath}: invalid JSON-LD`);
       errors += 1;
     }
+  }
+
+  if (expectedPath.includes('/property/')) {
+    for (const reqType of ['WebPage', 'BreadcrumbList', 'RealEstateListing']) {
+      if (!schemaTypes.includes(reqType)) {
+        console.error(`[SCHEMA ERROR] ${expectedPath}: missing required PDP JSON-LD @type ${reqType}`);
+        errors += 1;
+      }
+    }
+    const robotsMatch = html.match(/<meta name="robots" content="([^"]+)"/);
+    pdpAuditBySlug.set(expectedPath, {
+      path: expectedPath,
+      titleUnique,
+      canonicalOk,
+      hreflangCount,
+      schemaTypes,
+      imageCount: imageObjCount,
+      hasGuidesLink: html.includes('/guides/'),
+      robots: robotsMatch?.[1] ?? 'unknown',
+    });
   }
 }
 
@@ -225,6 +325,62 @@ for (const distFile of walkAllFiles(distDir)) {
     errors += 1;
   }
 }
+
+// Generate deterministic per-property SEO validation report
+const propsDir = path.resolve('src/content/properties');
+const propFiles = fs.readdirSync(propsDir).filter((f) => f.endsWith('.yaml') || f.endsWith('.yml')).sort();
+const allSitemapXml = ['sitemap-en.xml', 'sitemap-hi.xml', 'sitemap-hinglish.xml']
+  .map((f) => fs.readFileSync(path.join(distDir, f), 'utf8'))
+  .join('\n');
+
+const reportRows: string[] = [];
+for (const pf of propFiles) {
+  const doc = yaml.load(fs.readFileSync(path.join(propsDir, pf), 'utf8')) as any;
+  const routes = (['en', 'hi', 'hinglish'] as const)
+    .map((loc) => {
+      const tr = doc.translations?.[loc];
+      return tr && tr.status === 'approved' ? `/${loc}/property/${tr.slug}/` : null;
+    })
+    .filter((x): x is string => x !== null);
+  const builtAudits = routes.map((r) => pdpAuditBySlug.get(r)).filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const inSitemap = routes.some((r) => allSitemapXml.includes(r));
+  const schemasSummary = builtAudits[0]?.schemaTypes.join(', ') || 'None (Not Built)';
+  const robotsSummary = builtAudits[0]?.robots ?? 'Excluded (draft)';
+  const gateStatus =
+    doc.status === 'draft'
+      ? !inSitemap && builtAudits.length === 0
+        ? 'PASS (Draft Isolated)'
+        : 'FAIL (Draft Leaked)'
+      : builtAudits.length === routes.length && builtAudits.every((b) => b.titleUnique && b.canonicalOk && b.hasGuidesLink)
+        ? doc.is_synthetic_demo && !inSitemap
+          ? 'PASS (Demo QA Isolated)'
+          : 'PASS'
+        : 'FAIL';
+
+  reportRows.push(
+    `| \`${doc.id}\` | \`${doc.status}\` | \`${Boolean(doc.is_synthetic_demo)}\` | ${builtAudits.length} | \`${robotsSummary}\` | ${inSitemap ? 'Yes' : 'No'} | ${schemasSummary} | **${gateStatus}** |`
+  );
+}
+
+const reportContent = `# Per-Property SEO & AI Visibility Validation Report
+
+**Canonical Host:** \`${siteUrl}/\`  
+**Built HTML Pages Audited:** ${htmlFiles.length}  
+**Total Gate Errors:** ${errors}
+
+| Property ID | Status | Demo Fixture? | Built Locales | Robots Directive | In XML Sitemaps? | Emitted JSON-LD Types | SEO Gate Verdict |
+|---|---|---|---|---|---|---|---|
+${reportRows.join('\n')}
+
+## Automated Gate Checks Executed
+- Global unique \`<title>\` and \`<meta name="description">\` across canonical built pages.
+- Self-referencing apex \`https://propertiesindehradun.in/...\` canonicals, \`og:url\`, and reciprocal \`hreflang\`.
+- Schema/content consistency (\`WebPage\`, \`BreadcrumbList\`, \`RealEstateListing\`, \`ImageObject[]\`, gated \`VideoObject\` & \`FAQPage\`).
+- Internal guide & category link checks, image \`alt\` & asset resolution, zero \`.zip\` bundles in \`dist/\`, and draft/demo sitemap exclusion.
+`;
+
+fs.mkdirSync(path.resolve('docs/reports'), { recursive: true });
+fs.writeFileSync(path.resolve('docs/reports/PER_PROPERTY_SEO_VALIDATION_REPORT.md'), reportContent, 'utf8');
 
 console.log(`SEO & link audit checked ${htmlFiles.length} built HTML pages. Errors: ${errors}`);
 if (errors > 0) process.exit(1);

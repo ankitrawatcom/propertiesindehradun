@@ -43,6 +43,16 @@ const translationBlockSchema = z.object({
   summary: z.string().min(20).max(320),
   description: z.string().min(30),
   highlights: z.array(z.string().min(3)).min(1).max(8),
+  pricing_context: z.string().optional(),
+  investment_considerations: z.array(z.string().min(5)).default([]),
+  buyer_faqs: z
+    .array(
+      z.object({
+        question: z.string().min(8),
+        answer: z.string().min(15),
+      })
+    )
+    .default([]),
   seo_title: z.string().max(160).optional(),
   seo_description: z.string().max(320).optional(),
 });
@@ -93,6 +103,14 @@ const createMediaVideoSchema = <T extends z.ZodTypeAny>(posterType: T) =>
     archive_ref: z.string().optional(),
     poster_image: posterType.optional(),
     playback_url: z.string().url().optional(),
+    description: z
+      .object({
+        en: z.string().optional(),
+        hi: z.string().optional(),
+        hinglish: z.string().optional(),
+      })
+      .optional(),
+    upload_date: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/).optional(),
     duration_sec: z.number().int().positive().optional(),
     verification_status: verificationTierEnum.default('seller_provided'),
   });
@@ -126,6 +144,9 @@ const properties = defineCollection({
           .default([]),
         status: propertyStatusEnum,
         keep_indexed: z.boolean().default(true),
+        date_posted: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/).optional(),
+        updated_at: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/).optional(),
+        search_intents: z.array(z.string().min(3)).default([]),
         source_type: sourceTypeEnum,
         attribution: z.object({
           entity_name: z.string().min(2).max(160),
@@ -159,6 +180,7 @@ const properties = defineCollection({
           locality_slug: z.string().min(2).optional(),
           sub_locality: z.string().optional(),
           nearest_landmark: z.string().optional(),
+          nearby_localities: z.array(z.string().min(2)).default([]),
           unverified_locality_note: z.string().optional(),
           city: z.string().default('Dehradun'),
           district: z.string().default('Dehradun'),

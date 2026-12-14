@@ -113,6 +113,23 @@ export interface UiDictionary {
     closedBannerSale: string;
     closedBannerRent: string;
     exploreLocalityLink: string;
+    roadAccessHeading: string;
+    utilitiesHeading: string;
+    characteristicsHeading: string;
+    permittedUsesHeading: string;
+    investmentHeading: string;
+    provenanceHeading: string;
+    relatedLinksHeading: string;
+    electricityLabel: string;
+    waterLabel: string;
+    landmarkLabel: string;
+    coordinatesLabel: string;
+    sellerProvidedLabel: string;
+    ownerVerifiedLabel: string;
+    documentedLabel: string;
+    pendingLabel: string;
+    guidesLinkLabel: string;
+    categoryHubPrefix: string;
   };
   localityUi: {
     snapshotCaption: string;
@@ -252,6 +269,23 @@ export const UI: Record<Locale, UiDictionary> = {
       closedBannerSale: 'This property is marked as SOLD and is no longer available.',
       closedBannerRent: 'This property is marked as RENTED and is no longer available.',
       exploreLocalityLink: 'Read full locality guide',
+      roadAccessHeading: 'Access & Site Characteristics',
+      utilitiesHeading: 'Utilities & Infrastructure',
+      characteristicsHeading: 'Site & Terrain Profile',
+      permittedUsesHeading: 'Potential Usage & Verification Status',
+      investmentHeading: 'Buyer & Investment Considerations',
+      provenanceHeading: 'Verified vs Seller-Provided Information',
+      relatedLinksHeading: 'Related Guides & Discovery Hubs',
+      electricityLabel: 'Electricity',
+      waterLabel: 'Water Supply',
+      landmarkLabel: 'Nearest Landmark',
+      coordinatesLabel: 'Coordinates',
+      sellerProvidedLabel: 'Seller-Provided Claims',
+      ownerVerifiedLabel: 'Owner-Verified Checks',
+      documentedLabel: 'Independently Documented',
+      pendingLabel: 'Pending Verification',
+      guidesLinkLabel: 'MDDA / UKRERA & Buyer Guides',
+      categoryHubPrefix: 'Browse all',
     },
     localityUi: {
       snapshotCaption: 'Locality Snapshot',
@@ -389,6 +423,23 @@ export const UI: Record<Locale, UiDictionary> = {
       closedBannerSale: 'यह प्रॉपर्टी बिक चुकी है और अब उपलब्ध नहीं है।',
       closedBannerRent: 'यह प्रॉपर्टी किराए पर जा चुकी है और अब उपलब्ध नहीं है।',
       exploreLocalityLink: 'इस क्षेत्र की पूरी गाइड पढ़ें',
+      roadAccessHeading: 'पहुंच मार्ग और भूमि की विशेषताएं',
+      utilitiesHeading: 'बिजली, पानी और बुनियादी सुविधाएं',
+      characteristicsHeading: 'स्थल विवरण',
+      permittedUsesHeading: 'संभावित उपयोग और सत्यापन स्थिति',
+      investmentHeading: 'खरीदार व निवेश संबंधी मुख्य बिंदु',
+      provenanceHeading: 'सत्यापित बनाम विक्रेता-प्रदत्त जानकारी',
+      relatedLinksHeading: 'संबंधित गाइड और प्रॉपर्टी श्रेणियां',
+      electricityLabel: 'बिजली उपलब्धता',
+      waterLabel: 'पानी की व्यवस्था',
+      landmarkLabel: 'नजदीकी लैंडमार्क',
+      coordinatesLabel: 'निर्देशांक (Coordinates)',
+      sellerProvidedLabel: 'विक्रेता द्वारा दी गई जानकारी',
+      ownerVerifiedLabel: 'टीम द्वारा सत्यापित जांच',
+      documentedLabel: 'आधिकारिक दस्तावेज़ प्रमाणित',
+      pendingLabel: 'सत्यापन लंबित',
+      guidesLinkLabel: 'MDDA / UKRERA और प्रॉपर्टी गाइड पढ़ें',
+      categoryHubPrefix: 'सभी देखें:',
     },
     localityUi: {
       snapshotCaption: 'क्षेत्र का संक्षिप्त विवरण',
@@ -526,6 +577,23 @@ export const UI: Record<Locale, UiDictionary> = {
       closedBannerSale: 'Yeh property SOLD ho chuki hai aur ab available nahi hai.',
       closedBannerRent: 'Yeh property RENT ho chuki hai aur ab available nahi hai.',
       exploreLocalityLink: 'Is locality ki poori guide padhein',
+      roadAccessHeading: 'Approach Road aur Site Details',
+      utilitiesHeading: 'Electricity, Water aur Utilities',
+      characteristicsHeading: 'Zameen / Property Profile',
+      permittedUsesHeading: 'Potential Usage aur Verification Status',
+      investmentHeading: 'Buyer & Investment Considerations',
+      provenanceHeading: 'Verified vs Seller-Provided Jankari',
+      relatedLinksHeading: 'Related Guides & Category Hubs',
+      electricityLabel: 'Electricity',
+      waterLabel: 'Water Supply',
+      landmarkLabel: 'Nearest Landmark',
+      coordinatesLabel: 'Coordinates',
+      sellerProvidedLabel: 'Seller-Provided Claims',
+      ownerVerifiedLabel: 'Owner-Verified Checks',
+      documentedLabel: 'Document-Verified Facts',
+      pendingLabel: 'Verification Pending',
+      guidesLinkLabel: 'MDDA / UKRERA aur Buyer Guides padhein',
+      categoryHubPrefix: 'Saari listings dekhein:',
     },
     localityUi: {
       snapshotCaption: 'Locality Snapshot',
