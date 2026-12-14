@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Node / Astro
+node_modules/
+.astro/
+dist/
+.npm/
+npm-debug.log*
+
+# PHP / Composer
+vendor/
+composer.phar
+
+# Private documents, uploads & database dumps (NEVER commit)
+storage/
+uploads/
+private_docs/
+*.sql
+*.sql.gz
+*.sqlite
+*.db
+backups/
+
+# Local tools & OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
