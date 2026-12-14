@@ -19,7 +19,7 @@ pricing:
   negotiable: false
 
 location:
-  unverified_locality_note: "Exact Dehradun locality/revenue village pending confirmation from coordinates 30.396244, 78.143028 before any locality slug assignment."
+  unverified_locality_note: "Geographic coordinates fall in the outer Sahastradhara-Maldevta hill foothills corridor (near candidate village Bhaiswargaon, Raipur block, Dehradun tehsil). Official Mauza/revenue village and mapped locality_slug remain unverified pending Khatauni lookup."
   city: "Dehradun"
   district: "Dehradun"
   state: "Uttarakhand"
@@ -27,6 +27,7 @@ location:
     lat: 30.396244
     lng: 78.143028
     dms: "30°23'46.5\"N 78°08'34.9\"E"
+    google_maps_url: "https://www.google.com/maps?q=30.396244,78.143028"
     precision: "seller_submitted_pin"
 
 measurements:
@@ -34,7 +35,7 @@ measurements:
     value: 1.5
     unit: "bigha"
     is_approximate: true
-    conversion_note: "Reported as 1.5 Bigha. Exact square-foot/square-yard conversion omitted until local settlement/revenue bigha basis is confirmed from documents."
+    conversion_note: "Seller-confirmed as 1.5 Bigha. Exact square-foot/square-yard conversion omitted until local settlement/revenue bigha basis is confirmed from documents."
 
 specs:
   furnishing: "not_applicable"
@@ -47,20 +48,22 @@ specs:
   amenities: []
 
 road_access:
-  surface: "unverified"
+  surface: "kaccha"
   access_type: "unverified"
-  verification_status: "not_yet_verified"
-  notes: "Road width, surface, and public road ownership have not been verified yet."
+  verification_status: "seller_provided"
+  notes: "Visual media shows an unpaved hillside earth track alongside a stone retaining edge; exact legal road width and public vs private right-of-way remain unverified."
 
 characteristics:
+  topography: "Sloped hillside parcel with terraced pockets overlooking Dehradun valley ridges (observed visually in triaged photos; gradient unmeasured)."
   boundary_status: "unverified"
-  notes: "Terrain, frontage, and site boundaries await review of unpacked ZIP media and site visit."
+  surrounding_context: "Green hill slopes, outer Dehradun valley backdrop, sparse hillside structures/tents."
+  notes: "Observed features from triaged photographs await on-site physical boundary demarcation and survey."
 
 utilities:
   electricity: "unverified"
   water: "unverified"
   verification_status: "not_yet_verified"
-  notes: "Electricity and water connection status not yet verified."
+  notes: "Water storage tank observed in hillside clearing photo; permanent municipal/borewell supply and electricity meter availability remain unverified."
 
 ownership_docs:
   ownership_type: "unverified"
@@ -71,23 +74,23 @@ ownership_docs:
 permitted_uses:
   - use: "Hotel, resort and hospitality project"
     status: "seller_provided"
-    basis_note: "Noted as a potential use only; land-use classification, zoning, road norms, and hospitality approvals are unverified."
+    basis_note: "Seller-provided potential use only; land-use classification, MDDA/TCP zoning, approach road norms, and hospitality permissions remain unverified."
 
 fact_provenance:
   seller_provided:
-    - "Land area reported as 1.5 Bigha"
-    - "Total asking price of Rs 2 Crore (INR 2,00,00,000)"
-    - "Location pin supplied as 30.396244, 78.143028 (DMS: 30°23'46.5\"N 78°08'34.9\"E)"
-    - "Potential project suitability described as hotel, resort, and hospitality project"
-    - "Two owner-supplied ZIP archives containing property photographs and videos"
-  owner_verified: []
+    - "Land area confirmed by seller/intake brief as 1.5 Bigha"
+    - "Total asking price confirmed as Rs 2,00,00,000 (Rs 2 Crore)"
+    - "Coordinates submitted as 30.396244, 78.143028 (DMS: 30°23'46.5\"N 78°08'34.9\"E)"
+    - "Potential project use suggested as hotel, resort and hospitality project"
+  owner_verified:
+    - "Phase 3B media triage completed on 2 owner-supplied ZIP archives (10 photographs, 6 videos); 7 EXIF-free photos and 3 video posters cleared for staging while excluding 1 hazy photo, 2 photos with bystanders, 2 micro-clips, and 1 video requiring trim/review"
   independently_documented: []
   pending_verification:
-    - "Confirm mapped Dehradun locality / revenue village without guessing"
-    - "Unpack both owner-supplied ZIP archives offline, strip EXIF/GPS, curate photos, and assign video posters"
-    - "Confirm local bigha-to-sqft conversion standard against revenue records before adding any converted area"
-    - "Verify approach road width, public road access, electricity, water, ownership documents, MDDA/TCP applicability, UKRERA status, and hospitality permissibility"
-    - "Author verified Hindi and Hinglish copy prior to promotion from draft"
+    - "Verify exact revenue village (Mauza) and Khatauni via bhulekh.uk.gov.in before assigning locality_slug"
+    - "Verify MDDA planning boundary/Master Plan zone via mddaonline.in and check Section 143 / hospitality permissibility"
+    - "Confirm local revenue settlement conversion basis before adding any converted area"
+    - "Verify approach road width, public road status, electricity, and water supply on site"
+    - "Author verified Hindi and Hinglish translations prior to promotion from draft"
 
 regulatory:
   ukrera_status: "unverified"
@@ -97,22 +100,90 @@ regulatory:
 verification:
   is_verified: false
   verified_scopes: []
-  public_note: "Draft intake record only. Kept unpublished until locality, documents, measurements, approvals, and curated media are verified."
+  public_note: "Draft intake record (Phase 3B media triaged). Kept unpublished until revenue locality, title documents, measurements, utilities, and approvals are verified."
 
 media:
   images: []
   videos: []
+  staged_images:
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-01-dehradun-valley-ridge-panorama.jpg"
+      is_primary: true
+      sort_order: 1
+      original_filename: "archive-01/WhatsApp Image 2026-12-14 at 15.31.15.jpeg"
+      alt:
+        en: "Wide valley panorama looking over green mountain ridges toward Dehradun valley under overcast sky"
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-02-daylight-valley-horizon-view.jpg"
+      is_primary: false
+      sort_order: 2
+      original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (7).jpeg"
+      alt:
+        en: "Daylight view across forested mountain slopes toward the outer Dehradun valley horizon"
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-03-terraced-clearing-site-platform.jpg"
+      is_primary: false
+      sort_order: 3
+      original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (2).jpeg"
+      alt:
+        en: "Terraced hillside clearing showing leveled earth ledges, temporary camp tents, and a white water tank"
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-04-hillside-approach-track-retaining-wall.jpg"
+      is_primary: false
+      sort_order: 4
+      original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (4).jpeg"
+      alt:
+        en: "Unpaved dirt track alongside a stone retaining wall overlooking adjacent forested valley slopes"
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-05-upper-terrace-cut-slope-foliage.jpg"
+      is_primary: false
+      sort_order: 5
+      original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15.jpeg"
+      alt:
+        en: "Stepped earthen hillside bank with lush banana plants, trees, and a small hillside shelter above"
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-06-natural-ridge-terrain-soil-profile.jpg"
+      is_primary: false
+      sort_order: 6
+      original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (8).jpeg"
+      alt:
+        en: "Natural rocky and earthen hillside slope covered with dense ridge vegetation"
+    - src: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-07-dense-green-hillside-tree-canopy.jpg"
+      is_primary: false
+      sort_order: 7
+      original_filename: "archive-02/WhatsApp Image 2026-12-14 at 15.31.15 (1).jpeg"
+      alt:
+        en: "Green tree canopy along a steep hillside slope with mountain ridges in the background"
+  staged_videos:
+    - title:
+        en: "Hillside Site & Approach Track Walkthrough (52s)"
+      sort_order: 1
+      original_filename: "WhatsApp Video 2026-12-14 at 15.31.15 (1).mp4"
+      archive_ref: "WhatsApp Unknown 2026-12-14 at 15.35.37.zip"
+      poster_image: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-video-01-site-walkthrough-poster.jpg"
+      duration_sec: 52
+      verification_status: "owner_verified"
+    - title:
+        en: "Dehradun Valley Horizon Panorama Clip (14s)"
+      sort_order: 2
+      original_filename: "WhatsApp Video 2026-12-14 at 15.31.15.mp4"
+      archive_ref: "WhatsApp Unknown 2026-12-14 at 15.35.37.zip"
+      poster_image: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-video-02-valley-horizon-pan-poster.jpg"
+      duration_sec: 14
+      verification_status: "owner_verified"
+    - title:
+        en: "Mountain Valley Slope Panoramic Clip (18s)"
+      sort_order: 3
+      original_filename: "WhatsApp Video 2026-12-14 at 15.31.15 (1).mp4"
+      archive_ref: "WhatsApp Unknown 2026-12-14 at 15.35.42.zip"
+      poster_image: "../../assets/properties/pid-ddn-000001/pid-ddn-000001-video-03-hillside-slope-pan-poster.jpg"
+      duration_sec: 18
+      verification_status: "owner_verified"
   raw_archives:
-    - archive_label: "owner-supplied-archive-01"
+    - archive_label: "WhatsApp Unknown 2026-12-14 at 15.35.37.zip"
       archive_type: "owner_zip"
       media_contents: "photos_and_videos"
-      intake_status: "pending_extraction"
-      vault_note: "First owner-supplied ZIP archive containing property photographs and videos; retained offline for EXIF stripping and visual review."
-    - archive_label: "owner-supplied-archive-02"
+      intake_status: "curated"
+      vault_note: "11,004,045 bytes | SHA-256: 08DD94876A93D449BA5480022993B6AC569D54B9DC687EF465938911D43A9B96 | 1 photo + 4 videos retained offline."
+    - archive_label: "WhatsApp Unknown 2026-12-14 at 15.35.42.zip"
       archive_type: "owner_zip"
       media_contents: "photos_and_videos"
-      intake_status: "pending_extraction"
-      vault_note: "Second owner-supplied ZIP archive containing property photographs and videos; retained offline for EXIF stripping and visual review."
+      intake_status: "curated"
+      vault_note: "12,215,784 bytes | SHA-256: E86C7259C3ABE8E38C6CC3290E1BF9AE979E907C5762F775B6A65CC8A3BFF3C8 | 9 photos + 2 videos retained offline."
 
 enquiry:
   contact_channel_key: "primary_sales_desk"
@@ -122,12 +193,12 @@ translations:
     status: "draft"
     slug: "draft-1-5-bigha-land-parcel-pid-ddn-000001"
     title: "Draft: 1.5 Bigha Land Parcel with Hospitality Potential (Pending Verification)"
-    summary: "Draft intake entry for a 1.5 Bigha land parcel offered at a total asking price of Rs 2 Crore near coordinates 30.396244, 78.143028."
+    summary: "Draft intake entry for a 1.5 Bigha hillside land parcel offered at a total asking price of Rs 2 Crore near coordinates 30.396244, 78.143028."
     description: |
-      Draft intake record created from owner-supplied summary facts: approximately 1.5 Bigha land parcel with a total asking price of Rs 2 Crore, pinned at 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E), and noted for potential hotel, resort, and hospitality development.
-      Locality classification, exact square-foot conversion, road width, utilities, ownership status, and regulatory approvals have not yet been verified and are intentionally withheld from publication.
+      Draft intake record created from seller-confirmed summary facts: approximately 1.5 Bigha land parcel with a total asking price of Rs 2 Crore, pinned at 30.396244, 78.143028 (30°23'46.5"N 78°08'34.9"E), and noted by the seller for potential hotel, resort, and hospitality development.
+      Revenue locality classification, exact square-foot conversion, road width/ownership, utilities, title verification, and regulatory approvals remain unverified and are intentionally withheld from publication.
     highlights:
-      - "Reported land area: 1.5 Bigha (approximate unit)"
-      - "Total asking price: Rs 2 Crore"
+      - "Seller-confirmed area: 1.5 Bigha (approximate unit)"
+      - "Total asking price: Rs 2,00,00,000 (Rs 2 Crore)"
       - "Coordinates: 30.396244, 78.143028 (30°23'46.5\"N 78°08'34.9\"E)"
-      - "Two owner-supplied photo/video ZIP archives pending offline triage"
+      - "7 EXIF-scrubbed gallery photos and 3 video posters curated for owner review"

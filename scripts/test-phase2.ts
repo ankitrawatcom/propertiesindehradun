@@ -248,8 +248,15 @@ assert.equal(draftYaml.measurements.plot_area.is_approximate, true);
 assert.equal(draftYaml.measurements.converted_area, undefined, 'Sample draft must NOT invent sq.ft conversion');
 assert.equal(draftYaml.verification.is_verified, false);
 assert.equal(draftYaml.permitted_uses[0].status, 'seller_provided');
-assert.equal(draftYaml.media.images.length, 0);
+assert.equal(draftYaml.media.images.length, 0, 'Draft must keep media.images empty so Astro does not emit assets into dist/_astro/');
+assert.equal(draftYaml.media.staged_images.length, 7);
+assert.equal(draftYaml.media.staged_videos.length, 3);
 assert.equal(draftYaml.media.raw_archives.length, 2);
+
+const leakedDraftAssets = fs
+  .readdirSync(path.join(distDir, '_astro'))
+  .filter((f) => f.includes('000001'));
+assert.equal(leakedDraftAssets.length, 0, 'Draft property images/posters must NOT be emitted into dist/_astro/');
 
 // Confirm draft PID-DDN-000001 does NOT generate public pages or appear in demo/public outputs
 assert.equal(

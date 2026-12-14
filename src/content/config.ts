@@ -61,6 +61,42 @@ const areaMeasurementSchema = z.object({
   conversion_note: z.string().optional(),
 });
 
+const createMediaImageSchema = <T extends z.ZodTypeAny>(srcType: T) =>
+  z.object({
+    src: srcType,
+    is_primary: z.boolean().default(false),
+    sort_order: z.number().int().positive().optional(),
+    original_filename: z.string().optional(),
+    caption: z
+      .object({
+        en: z.string().optional(),
+        hi: z.string().optional(),
+        hinglish: z.string().optional(),
+      })
+      .optional(),
+    alt: z.object({
+      en: z.string().min(8),
+      hi: z.string().min(8).optional(),
+      hinglish: z.string().min(8).optional(),
+    }),
+  });
+
+const createMediaVideoSchema = <T extends z.ZodTypeAny>(posterType: T) =>
+  z.object({
+    title: z.object({
+      en: z.string().min(3),
+      hi: z.string().optional(),
+      hinglish: z.string().optional(),
+    }),
+    sort_order: z.number().int().positive().default(1),
+    original_filename: z.string().optional(),
+    archive_ref: z.string().optional(),
+    poster_image: posterType.optional(),
+    playback_url: z.string().url().optional(),
+    duration_sec: z.number().int().positive().optional(),
+    verification_status: verificationTierEnum.default('seller_provided'),
+  });
+
 const PUBLIC_LIFECYCLE_STATUSES = new Set([
   'published',
   'under_offer',
@@ -354,47 +390,10 @@ const properties = defineCollection({
           public_note: z.string().optional(),
         }),
         media: z.object({
-          images: z
-            .array(
-              z.object({
-                src: image(),
-                is_primary: z.boolean().default(false),
-                sort_order: z.number().int().positive().optional(),
-                original_filename: z.string().optional(),
-                caption: z
-                  .object({
-                    en: z.string().optional(),
-                    hi: z.string().optional(),
-                    hinglish: z.string().optional(),
-                  })
-                  .optional(),
-                alt: z.object({
-                  en: z.string().min(8),
-                  hi: z.string().min(8).optional(),
-                  hinglish: z.string().min(8).optional(),
-                }),
-              })
-            )
-            .default([]),
-          videos: z
-            .array(
-              z.object({
-                title: z.object({
-                  en: z.string().min(3),
-                  hi: z.string().optional(),
-                  hinglish: z.string().optional(),
-                }),
-                sort_order: z.number().int().positive().default(1),
-                original_filename: z.string().optional(),
-                archive_ref: z.string().optional(),
-                poster_image: image().optional(),
-                playback_url: z.string().url().optional(),
-                duration_sec: z.number().int().positive().optional(),
-                verification_status:
-                  verificationTierEnum.default('seller_provided'),
-              })
-            )
-            .default([]),
+          images: z.array(createMediaImageSchema(image())).default([]),
+          videos: z.array(createMediaVideoSchema(image())).default([]),
+          staged_images: z.array(createMediaImageSchema(z.string())).default([]),
+          staged_videos: z.array(createMediaVideoSchema(z.string())).default([]),
           raw_archives: z
             .array(
               z.object({

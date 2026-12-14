@@ -26,6 +26,8 @@ interface PropertyYaml {
   media?: {
     images?: Array<{ is_primary?: boolean; sort_order?: number }>;
     videos?: Array<{ sort_order?: number }>;
+    staged_images?: Array<{ src: string; is_primary?: boolean; sort_order?: number }>;
+    staged_videos?: Array<{ poster_image?: string; sort_order?: number }>;
   };
   translations: Record<string, { status: string; slug: string } | undefined>;
 }
@@ -81,6 +83,31 @@ for (const file of files) {
   if (new Set(vidOrders).size !== vidOrders.length) {
     console.error(`[ERROR] ${file}: Duplicate sort_order in media.videos`);
     errors += 1;
+  }
+  const stagedImages = doc.media?.staged_images ?? [];
+  const stagedImgOrders = stagedImages.map((i) => i.sort_order).filter((o): o is number => o !== undefined);
+  if (new Set(stagedImgOrders).size !== stagedImgOrders.length) {
+    console.error(`[ERROR] ${file}: Duplicate sort_order in media.staged_images`);
+    errors += 1;
+  }
+  for (const img of stagedImages) {
+    const resolved = path.resolve(propsDir, img.src);
+    if (!fs.existsSync(resolved)) {
+      console.error(`[ERROR] ${file}: Missing staged_images file ${img.src}`);
+      errors += 1;
+    }
+  }
+  const stagedVideos = doc.media?.staged_videos ?? [];
+  const stagedVidOrders = stagedVideos.map((v) => v.sort_order).filter((o): o is number => o !== undefined);
+  if (new Set(stagedVidOrders).size !== stagedVidOrders.length) {
+    console.error(`[ERROR] ${file}: Duplicate sort_order in media.staged_videos`);
+    errors += 1;
+  }
+  for (const vid of stagedVideos) {
+    if (vid.poster_image && !fs.existsSync(path.resolve(propsDir, vid.poster_image))) {
+      console.error(`[ERROR] ${file}: Missing staged_videos poster ${vid.poster_image}`);
+      errors += 1;
+    }
   }
 
   const plot = doc.measurements.plot_area;
