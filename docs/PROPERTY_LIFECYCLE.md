@@ -36,11 +36,11 @@ stateDiagram-v2
 
 | Status | Rendered in Active Category/Locality Grids? | Static Page Generated? | SEO / Redirect Handling |
 |---|---|---|---|
-| `draft`, `pending_review`, `verification_pending`, `approved`, `rejected`, `suspended`, `archived` | **No** | **No** | Excluded from build output and sitemaps |
-| `published` | **Yes** | **Yes** (`200 OK`) | `index, follow`; `Offer.availability = InStock` |
-| `under_offer` | Configurable (labeled "Under Offer") | **Yes** (`200 OK`) | `Offer.availability = LimitedAvailability` + visible notice |
-| `sold` / `rented` | **No** (removed from available grids immediately on next build) | **Yes** (with "Sold / Rented" banner) OR `301` redirect via `redirects.json` | `Offer.availability = SoldOut`; prevents broken links while guiding users to active locality listings |
-| `withdrawn` | **No** | **No** | `301` redirect in `.htaccess` (`src/data/redirects.json`) to parent locality/category page (or `410`) |
+| `draft`, `pending_review`, `verification_pending`, `approved`, `rejected`, `suspended`, `archived` | **No** | **No** | Excluded from build output and sitemaps (`dist/` contains no HTML or sitemap entry). |
+| `published` | **Yes** | **Yes** (`200 OK`) | `index, follow` (unless `is_synthetic_demo: true`); included in language sitemap; `Offer.availability = InStock`. |
+| `under_offer` | Configurable (labeled "Under Offer") | **Yes** (`200 OK`) | `Offer.availability = LimitedAvailability` + visible notice. |
+| `sold` / `rented` | **No** (excluded from active homepage/category/locality/search inventory grids) | **Yes** (`200 OK`, with clear Sold/Rented banner + `SoldOut` schema + similar active properties) | **Indexable & in sitemap only while `keep_indexed: true`** and the page retains useful, maintained locality/spec context; set `keep_indexed: false` (`noindex, follow` + excluded from sitemap) once stale. |
+| `withdrawn` | **No** | **No** (excluded from build output & removed from sitemaps) | **`301` in `dist/.htaccess` (`src/data/redirects.json`) ONLY when a genuine equivalent replacement exists (`has_equivalent_replacement: true` + distinct target listing); otherwise `410 Gone`.** Build-time validation forbids redirecting withdrawn listings to `/`, locale homepages, or unrelated generic category hubs. |
 
 ---
 

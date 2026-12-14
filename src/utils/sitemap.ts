@@ -30,7 +30,7 @@ export async function renderLocaleSitemapXml(locale: Locale): Promise<string> {
   }
 
   const publishedProps = getPublishedPropertiesForLocale(allProps, locale).filter(
-    (p) => !p.data.is_synthetic_demo
+    (p) => !p.data.is_synthetic_demo && p.data.keep_indexed
   );
   for (const prop of publishedProps) {
     const tr = prop.data.translations[locale];

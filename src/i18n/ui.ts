@@ -4,6 +4,7 @@ export interface UiDictionary {
   skipToContent: string;
   brandSubtitle: string;
   nav: {
+    home: string;
     buy: string;
     rent: string;
     plots: string;
@@ -59,6 +60,7 @@ export interface UiDictionary {
     heading: string;
     subheading: string;
     staticNote: string;
+    demoSandboxBanner: string;
     transactionLabel: string;
     categoryLabel: string;
     localityLabel: string;
@@ -84,6 +86,7 @@ export interface UiDictionary {
     attributionHeading: string;
     enquiryHeading: string;
     similarHeading: string;
+    faqHeading: string;
     propertyId: string;
     category: string;
     transaction: string;
@@ -100,7 +103,7 @@ export interface UiDictionary {
     constructionStatus: string;
     possessionStatus: string;
     securityDeposit: string;
-    perMonth: string;
+    perMonth: '/ माह' | '/ month';
     ukreraLabel: string;
     mddaLabel: string;
     landUseLabel: string;
@@ -110,6 +113,17 @@ export interface UiDictionary {
     closedBannerSale: string;
     closedBannerRent: string;
     exploreLocalityLink: string;
+  };
+  localityUi: {
+    snapshotCaption: string;
+    zoneLabel: string;
+    propertyMixLabel: string;
+    connectivityLabel: string;
+    regulatoryNoteLabel: string;
+    listingsHeading: string;
+    noListings: string;
+    noindexNotice: string;
+    noindexTag: string;
   };
   footer: {
     brandDescription: string;
@@ -129,6 +143,7 @@ export const UI: Record<Locale, UiDictionary> = {
     skipToContent: 'Skip to main content',
     brandSubtitle: 'Dehradun, Uttarakhand',
     nav: {
+      home: 'Home',
       buy: 'Buy',
       rent: 'Rent',
       plots: 'Plots',
@@ -182,8 +197,9 @@ export const UI: Record<Locale, UiDictionary> = {
     },
     search: {
       heading: 'Filter Properties in Dehradun',
-      subheading: 'Instant client-side filtering across pre-built catalog records.',
-      staticNote: 'Note: Displaying curated static repository records (including labeled synthetic demo samples for Phase 2 testing).',
+      subheading: 'Client-side filtering across verified static catalog records.',
+      staticNote: 'Live verified inventory is currently being onboarded. Synthetic demonstration listings are isolated from public inventory.',
+      demoSandboxBanner: 'LOCAL QA DEMO SANDBOX — Displaying synthetic demonstration records only (noindex, nofollow).',
       transactionLabel: 'Transaction',
       categoryLabel: 'Property Category',
       localityLabel: 'Locality',
@@ -196,7 +212,7 @@ export const UI: Record<Locale, UiDictionary> = {
       anyBedrooms: 'Any BHK',
       resultsCount: 'Showing {count} matching listings',
       emptyTitle: 'No matching properties found',
-      emptyBody: 'Try widening your budget range, changing locality, or resetting all filters.',
+      emptyBody: 'Verified properties for your selection will appear here once published, or try adjusting filters.',
     },
     pdp: {
       specsHeading: 'Property Specifications',
@@ -209,6 +225,7 @@ export const UI: Record<Locale, UiDictionary> = {
       attributionHeading: 'Listing Source & Attribution',
       enquiryHeading: 'Enquire About This Property',
       similarHeading: 'Similar Properties',
+      faqHeading: 'Frequently Asked Questions',
       propertyId: 'Property ID',
       category: 'Category',
       transaction: 'Transaction',
@@ -236,6 +253,17 @@ export const UI: Record<Locale, UiDictionary> = {
       closedBannerRent: 'This property is marked as RENTED and is no longer available.',
       exploreLocalityLink: 'Read full locality guide',
     },
+    localityUi: {
+      snapshotCaption: 'Locality Snapshot',
+      zoneLabel: 'Zone Classification',
+      propertyMixLabel: 'Typical Property Mix',
+      connectivityLabel: 'Connectivity',
+      regulatoryNoteLabel: 'Regulatory Note',
+      listingsHeading: 'Listings in {name} ({count})',
+      noListings: 'No active verified listings are currently published in this locality.',
+      noindexNotice: 'Threshold-gated locality overview (noindex, follow until sufficient verified inventory is active).',
+      noindexTag: 'Overview (noindex)',
+    },
     footer: {
       brandDescription: 'Transparent, multilingual real-estate discovery for Dehradun, Uttarakhand — clearly distinguishing listing sources, local units, and regulatory facts.',
       categoriesHeading: 'Property Categories',
@@ -245,13 +273,14 @@ export const UI: Record<Locale, UiDictionary> = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
       disclaimer: 'Legal Disclaimer',
-      copyright: 'Properties in Dehradun (propertiesindehradun.in). Static Phase 2 Foundation.',
+      copyright: 'Properties in Dehradun (propertiesindehradun.in).',
     },
   },
   hi: {
     skipToContent: 'मुख्य सामग्री पर जाएं',
     brandSubtitle: 'देहरादून, उत्तराखंड',
     nav: {
+      home: 'होम',
       buy: 'खरीदें',
       rent: 'किराया',
       plots: 'प्लॉट',
@@ -266,8 +295,8 @@ export const UI: Record<Locale, UiDictionary> = {
     transaction: {
       sale: 'बिक्री के लिए',
       rent: 'किराए के लिए',
-      buyLabel: 'खरीदें (Sale)',
-      rentLabel: 'किराए पर (Rent)',
+      buyLabel: 'खरीदें',
+      rentLabel: 'किराए पर',
       all: 'सभी (बिक्री व किराया)',
     },
     badges: {
@@ -306,7 +335,8 @@ export const UI: Record<Locale, UiDictionary> = {
     search: {
       heading: 'देहरादून में प्रॉपर्टी फ़िल्टर करें',
       subheading: 'स्टैटिक डेटा पर तुरंत क्लाइंट-साइड खोज।',
-      staticNote: 'नोट: अभी Phase 2 परीक्षण के लिए स्पष्ट रूप से चिह्नित डेमो प्रॉपर्टी उदाहरण दिखाए जा रहे हैं।',
+      staticNote: 'लाइव सत्यापित प्रॉपर्टी सूचीबद्ध की जा रही हैं। सिंथेटिक डेमो रिकॉर्ड सार्वजनिक सूची से अलग रखे गए हैं।',
+      demoSandboxBanner: 'स्थानीय परीक्षण सैंडबॉक्स — केवल सिंथेटिक डेमो उदाहरण (noindex, nofollow)।',
       transactionLabel: 'लेन-देन प्रकार',
       categoryLabel: 'प्रॉपर्टी श्रेणी',
       localityLabel: 'क्षेत्र / लोकेलिटी',
@@ -319,7 +349,7 @@ export const UI: Record<Locale, UiDictionary> = {
       anyBedrooms: 'कोई भी BHK',
       resultsCount: '{count} प्रॉपर्टी मिल रही हैं',
       emptyTitle: 'कोई मिलती-जुलती प्रॉपर्टी नहीं मिली',
-      emptyBody: 'कृपया बजट सीमा बढ़ाएं, दूसरा क्षेत्र चुनें या फ़िल्टर रीसेट करें।',
+      emptyBody: 'सत्यापित प्रॉपर्टी जुड़ने पर यहां दिखाई देंगी, या कृपया फ़िल्टर बदलकर देखें।',
     },
     pdp: {
       specsHeading: 'प्रॉपर्टी विवरण (Specifications)',
@@ -332,6 +362,7 @@ export const UI: Record<Locale, UiDictionary> = {
       attributionHeading: 'लिस्टिंग स्रोत एवं स्वामित्व विवरण',
       enquiryHeading: 'इस प्रॉपर्टी के बारे में पूछताछ करें',
       similarHeading: 'मिलती-जुलती प्रॉपर्टी',
+      faqHeading: 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
       propertyId: 'प्रॉपर्टी आईडी',
       category: 'श्रेणी',
       transaction: 'प्रकार',
@@ -359,6 +390,17 @@ export const UI: Record<Locale, UiDictionary> = {
       closedBannerRent: 'यह प्रॉपर्टी किराए पर जा चुकी है और अब उपलब्ध नहीं है।',
       exploreLocalityLink: 'इस क्षेत्र की पूरी गाइड पढ़ें',
     },
+    localityUi: {
+      snapshotCaption: 'क्षेत्र का संक्षिप्त विवरण',
+      zoneLabel: 'प्रशासनिक क्षेत्र',
+      propertyMixLabel: 'प्रमुख प्रॉपर्टी प्रकार',
+      connectivityLabel: 'कनेक्टिविटी',
+      regulatoryNoteLabel: 'नियमावली नोट',
+      listingsHeading: '{name} में प्रॉपर्टी ({count})',
+      noListings: 'इस क्षेत्र में अभी कोई सक्रिय सत्यापित प्रॉपर्टी उपलब्ध नहीं है।',
+      noindexNotice: 'पर्याप्त सक्रिय प्रॉपर्टी जुड़ने तक यह क्षेत्रीय पृष्ठ indexation-gated (noindex, follow) है।',
+      noindexTag: 'संक्षिप्त परिचय (noindex)',
+    },
     footer: {
       brandDescription: 'देहरादून, उत्तराखंड के लिए पारदर्शी, त्रिभाषी प्रॉपर्टी खोज मंच — स्पष्ट लिस्टिंग स्रोत, स्थानीय इकाइयों और नियमावली जानकारी के साथ।',
       categoriesHeading: 'प्रॉपर्टी श्रेणियां',
@@ -368,13 +410,14 @@ export const UI: Record<Locale, UiDictionary> = {
       privacy: 'गोपनीयता नीति',
       terms: 'उपयोग की शर्तें',
       disclaimer: 'कानूनी अस्वीकरण',
-      copyright: 'Properties in Dehradun (propertiesindehradun.in). स्टैटिक Phase 2 फाउंडेशन।',
+      copyright: 'Properties in Dehradun (propertiesindehradun.in).',
     },
   },
   hinglish: {
     skipToContent: 'Main content par jayein',
     brandSubtitle: 'Dehradun, Uttarakhand',
     nav: {
+      home: 'Home',
       buy: 'Kharidein',
       rent: 'Rent',
       plots: 'Plots',
@@ -389,8 +432,8 @@ export const UI: Record<Locale, UiDictionary> = {
     transaction: {
       sale: 'For Sale',
       rent: 'For Rent',
-      buyLabel: 'Kharidein (Buy)',
-      rentLabel: 'Rent Par Lein',
+      buyLabel: 'Kharidein',
+      rentLabel: 'Rent Par',
       all: 'Sabhi (Buy & Rent)',
     },
     badges: {
@@ -429,7 +472,8 @@ export const UI: Record<Locale, UiDictionary> = {
     search: {
       heading: 'Dehradun Mein Property Filter Karein',
       subheading: 'Static catalog par fast client-side filtering — bina kisi backend ke.',
-      staticNote: 'Note: Abhi Phase 2 testing ke liye clearly marked synthetic demo listings dikhayi ja rahi hain.',
+      staticNote: 'Verified real Dehradun inventory abhi onboard ho rahi hai. Synthetic demo listings public inventory se alag rakhi gayi hain.',
+      demoSandboxBanner: 'LOCAL QA DEMO SANDBOX — Yahan sirf synthetic test listings dikhayi ja rahi hain (noindex, nofollow).',
       transactionLabel: 'Buy / Rent',
       categoryLabel: 'Property Category',
       localityLabel: 'Locality / Area',
@@ -442,7 +486,7 @@ export const UI: Record<Locale, UiDictionary> = {
       anyBedrooms: 'Koi Bhi BHK',
       resultsCount: '{count} matching properties mili hain',
       emptyTitle: 'Koi matching property nahi mili',
-      emptyBody: 'Apna budget range badhayein, doosri locality chunein ya filters reset karein.',
+      emptyBody: 'Verified listings publish hone par yahan dikhengi, ya apne filters badalkar dekhein.',
     },
     pdp: {
       specsHeading: 'Property Specifications',
@@ -455,6 +499,7 @@ export const UI: Record<Locale, UiDictionary> = {
       attributionHeading: 'Listing Source & Attribution',
       enquiryHeading: 'Is Property Ke Liye Enquiry Karein',
       similarHeading: 'Milti-Julti Properties',
+      faqHeading: 'Aksar Pooche Jaane Wale Sawal (FAQ)',
       propertyId: 'Property ID',
       category: 'Category',
       transaction: 'Transaction',
@@ -482,6 +527,17 @@ export const UI: Record<Locale, UiDictionary> = {
       closedBannerRent: 'Yeh property RENT ho chuki hai aur ab available nahi hai.',
       exploreLocalityLink: 'Is locality ki poori guide padhein',
     },
+    localityUi: {
+      snapshotCaption: 'Locality Snapshot',
+      zoneLabel: 'Zone Classification',
+      propertyMixLabel: 'Typical Property Mix',
+      connectivityLabel: 'Connectivity',
+      regulatoryNoteLabel: 'Regulatory Note',
+      listingsHeading: '{name} Mein Listings ({count})',
+      noListings: 'Is locality mein abhi koi active verified listing published nahi hai.',
+      noindexNotice: 'Threshold-gated locality overview (jab tak sufficient verified listings na hon, noindex, follow rahega).',
+      noindexTag: 'Overview (noindex)',
+    },
     footer: {
       brandDescription: 'Dehradun, Uttarakhand ke liye transparent aur multilingual property discovery platform — clear listing attribution aur local guidance ke saath.',
       categoriesHeading: 'Property Categories',
@@ -491,7 +547,7 @@ export const UI: Record<Locale, UiDictionary> = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
       disclaimer: 'Legal Disclaimer',
-      copyright: 'Properties in Dehradun (propertiesindehradun.in). Static Phase 2 Foundation.',
+      copyright: 'Properties in Dehradun (propertiesindehradun.in).',
     },
   },
 };

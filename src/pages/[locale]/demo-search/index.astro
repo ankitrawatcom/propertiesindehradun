@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ClientPropertySearch from '../../../components/ClientPropertySearch.astro';
+import type { Locale } from '../../../data/siteConfig';
+import { UI } from '../../../i18n/ui';
+import { getRoute } from '../../../utils/routes';
+import { getActiveListingsForLocale, getAllProperties } from '../../../utils/catalog';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'en' } },
+    { params: { locale: 'hi' } },
+    { params: { locale: 'hinglish' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = UI[locale];
+const allProps = await getAllProperties();
+const demoListings = getActiveListingsForLocale(allProps, locale).filter(
+  (p) => p.data.is_synthetic_demo
+);
+const localityNames: Record<string, string> = Object.fromEntries(
+  (await getCollection('localities'))
+    .filter((l) => l.data.locale === locale)
+    .map((l) => [l.data.slug_key, l.data.name])
+);
+
+const canonicalPath = `/${locale}/demo-search/`;
+const crumbs = [
+  { name: t.nav.home, url: getRoute('home', locale) },
+  { name: t.badges.demoShort, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.badges.demoShort} — ${t.search.heading} | Properties in Dehradun`}
+  description={t.search.demoSandboxBanner}
+  canonicalPath={canonicalPath}
+  robots="noindex, nofollow"
+>
+  <div class="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs items={crumbs} />
+    <ClientPropertySearch
+      locale={locale}
+      properties={demoListings}
+      localityNames={localityNames}
+      isDemoSandbox={true}
+    />
+  </div>
+</BaseLayout>

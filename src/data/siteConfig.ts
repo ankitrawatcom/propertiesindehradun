@@ -3,6 +3,7 @@ export type Locale = 'en' | 'hi' | 'hinglish';
 export interface LocaleConfig {
   code: Locale;
   bcp47: 'en-IN' | 'hi-IN' | 'hi-Latn-IN';
+  ogLocale: 'en_IN' | 'hi_IN' | 'hi_Latn_IN';
   htmlLang: 'en-IN' | 'hi-IN' | 'hi-Latn';
   prefix: `/${Locale}/`;
   label: string;
@@ -14,6 +15,7 @@ export const LOCALES: Record<Locale, LocaleConfig> = {
   en: {
     code: 'en',
     bcp47: 'en-IN',
+    ogLocale: 'en_IN',
     htmlLang: 'en-IN',
     prefix: '/en/',
     label: 'English',
@@ -23,6 +25,7 @@ export const LOCALES: Record<Locale, LocaleConfig> = {
   hi: {
     code: 'hi',
     bcp47: 'hi-IN',
+    ogLocale: 'hi_IN',
     htmlLang: 'hi-IN',
     prefix: '/hi/',
     label: 'Hindi',
@@ -32,6 +35,7 @@ export const LOCALES: Record<Locale, LocaleConfig> = {
   hinglish: {
     code: 'hinglish',
     bcp47: 'hi-Latn-IN',
+    ogLocale: 'hi_Latn_IN',
     htmlLang: 'hi-Latn',
     prefix: '/hinglish/',
     label: 'Hinglish',
@@ -51,6 +55,21 @@ export const siteConfig = {
   brandName: 'Properties in Dehradun',
   siteUrl: 'https://propertiesindehradun.in',
   region: 'Dehradun, Uttarakhand, India',
+  regionLabel: {
+    en: 'Dehradun, Uttarakhand, India',
+    hi: 'देहरादून, उत्तराखंड, भारत',
+    hinglish: 'Dehradun, Uttarakhand, India',
+  } as Record<Locale, string>,
+  cityLabel: {
+    en: 'Dehradun',
+    hi: 'देहरादून',
+    hinglish: 'Dehradun',
+  } as Record<Locale, string>,
+  stateLabel: {
+    en: 'Uttarakhand',
+    hi: 'उत्तराखंड',
+    hinglish: 'Uttarakhand',
+  } as Record<Locale, string>,
   contact: {
     whatsappNumber: null as string | null,
     phoneNumber: null as string | null,

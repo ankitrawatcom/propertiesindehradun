@@ -13,10 +13,10 @@
     "check:duplicates": "tsx scripts/check-duplicates.ts",
     "check:translations": "tsx scripts/check-translations.ts",
     "validate:seo": "tsx scripts/validate-seo.ts",
-    "validate": "npm run validate:content && npm run check:duplicates && npm run check:translations && npm run check && npm run build && npm run validate:seo"
+    "test:phase2": "tsx scripts/test-phase2.ts",
+    "validate": "npm run validate:content && npm run check:duplicates && npm run check:translations && npm run check && npm run build && npm run validate:seo && npm run test:phase2"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
     "@fontsource/noto-sans-devanagari": "^5.2.6",
     "@fontsource/plus-jakarta-sans": "^5.2.6",
     "@tailwindcss/vite": "^4.1.0",
@@ -27,6 +27,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
     "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.12",
     "js-yaml": "^4.1.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"

@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../data/siteConfig';
 import { UI } from '../i18n/ui';
+import { formatCategoryLabel } from '../utils/formatters';
 import PropertyCard from './PropertyCard.astro';
 import { getPrimaryPriceInr, type PropertyEntry } from '../utils/catalog';
 
@@ -8,27 +9,27 @@ export interface Props {
   locale: Locale;
   properties: PropertyEntry[];
   localityNames: Record<string, string>;
+  isDemoSandbox?: boolean;
 }
 
-const { locale, properties, localityNames } = Astro.props;
+const { locale, properties, localityNames, isDemoSandbox = false } = Astro.props;
 const t = UI[locale];
 
 const categoryOptions = [
   { value: '', label: t.search.allCategories },
-  { value: 'plot', label: locale === 'hi' ? 'प्लॉट' : 'Plot' },
-  { value: 'flat', label: locale === 'hi' ? 'फ्लैट' : 'Flat' },
-  { value: 'apartment', label: locale === 'hi' ? 'अपार्टमेंट' : 'Apartment' },
-  { value: 'independent-house', label: locale === 'hi' ? 'स्वतंत्र मकान' : 'Independent House' },
-  { value: 'villa', label: locale === 'hi' ? 'विला' : 'Villa' },
-  { value: 'vacation-home', label: locale === 'hi' ? 'वेकेशन होम' : 'Vacation Home' },
+  { value: 'plot', label: formatCategoryLabel('plot', locale) },
+  { value: 'flat', label: formatCategoryLabel('flat', locale) },
+  { value: 'apartment', label: formatCategoryLabel('apartment', locale) },
+  { value: 'independent-house', label: formatCategoryLabel('independent-house', locale) },
+  { value: 'villa', label: formatCategoryLabel('villa', locale) },
+  { value: 'vacation-home', label: formatCategoryLabel('vacation-home', locale) },
 ];
 
-const localitySlugs = Array.from(
-  new Set(properties.map((p) => p.data.location.locality_slug))
-);
+const localitySlugs = Object.keys(localityNames);
 
 const budgetOptions = [
   { value: '', label: t.search.anyBudget },
+  { value: '15000', label: locale === 'hi' ? '₹15,000 (किराया)' : '₹15,000 (Rent)' },
   { value: '25000', label: locale === 'hi' ? '₹25,000 (किराया)' : '₹25,000 (Rent)' },
   { value: '50000', label: locale === 'hi' ? '₹50,000 (किराया)' : '₹50,000 (Rent)' },
   { value: '5000000', label: locale === 'hi' ? '₹50 लाख' : '₹50 Lakhs' },
@@ -39,14 +40,22 @@ const budgetOptions = [
 ---
 
 <section aria-labelledby="search-heading">
+  {isDemoSandbox && (
+    <div class="mb-4 rounded-xl border border-terracotta bg-[#FFF7ED] px-4 py-3 text-sm font-bold text-[#9A3412]">
+      {t.search.demoSandboxBanner}
+    </div>
+  )}
+
   <div class="rounded-2xl border border-border bg-surface p-4 sm:p-6 shadow-xs">
     <h1 id="search-heading" class="text-2xl sm:text-3xl font-bold text-pine">
       {t.search.heading}
     </h1>
     <p class="mt-1 text-sm text-ink-secondary">{t.search.subheading}</p>
-    <p class="mt-2 rounded-lg bg-subtle px-3 py-2 text-xs font-medium text-ink-secondary">
-      {t.search.staticNote}
-    </p>
+    {!isDemoSandbox && (
+      <p class="mt-2 rounded-lg bg-subtle px-3 py-2 text-xs font-medium text-ink-secondary">
+        {t.search.staticNote}
+      </p>
+    )}
 
     <search class="mt-5">
       <form id="client-search-form" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
@@ -132,7 +141,7 @@ const budgetOptions = [
         <button
           id="reset-filters-btn"
           type="button"
-          class="min-h-[40px] rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-ink hover:border-pine hover:text-pine cursor-pointer"
+          class="min-h-[44px] rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-ink hover:border-pine hover:text-pine cursor-pointer"
         >
           {t.cta.resetFilters}
         </button>
@@ -151,6 +160,7 @@ const budgetOptions = [
           data-id={prop.data.id}
           data-tx={prop.data.transaction_type}
           data-cat={prop.data.category}
+          data-tags={prop.data.tags.join(',')}
           data-loc={prop.data.location.locality_slug}
           data-price={String(priceInr)}
           data-bhk={String(bhk)}
@@ -169,7 +179,7 @@ const budgetOptions = [
   <!-- Accessible Empty State -->
   <div
     id="search-empty-state"
-    hidden
+    hidden={properties.length > 0}
     class="mt-8 rounded-2xl border border-border bg-surface p-8 text-center"
   >
     <h2 class="text-lg font-bold text-ink">{t.search.emptyTitle}</h2>
@@ -197,6 +207,24 @@ const budgetOptions = [
   const emptyResetBtn = document.getElementById('empty-reset-btn');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.search-card-item'));
 
+  function matchesCategory(cardCat: string, cardTags: string[], selectedCat: string): boolean {
+    if (!selectedCat) return true;
+    if (cardCat === selectedCat) return true;
+    if (
+      selectedCat === 'vacation-home' &&
+      (cardCat === 'holiday-home' || cardTags.includes('vacation-home'))
+    ) {
+      return true;
+    }
+    if (
+      selectedCat === 'villa' &&
+      (cardCat === 'luxury-home' || cardTags.includes('luxury'))
+    ) {
+      return true;
+    }
+    return false;
+  }
+
   function applyFilters() {
     const tx = txEl?.value ?? '';
     const cat = catEl?.value ?? '';
@@ -209,13 +237,14 @@ const budgetOptions = [
     for (const card of cards) {
       const cTx = card.dataset.tx ?? '';
       const cCat = card.dataset.cat ?? '';
+      const cTags = (card.dataset.tags ?? '').split(',').filter(Boolean);
       const cLoc = card.dataset.loc ?? '';
       const cPrice = Number(card.dataset.price ?? '0');
       const cBhk = Number(card.dataset.bhk ?? '0');
 
       const match =
         (!tx || cTx === tx) &&
-        (!cat || cCat === cat) &&
+        matchesCategory(cCat, cTags, cat) &&
         (!loc || cLoc === loc) &&
         cPrice >= minVal &&
         cPrice <= maxVal &&

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'astro/zod';
+import { renderHtaccess, validateRedirectsManifest } from '../src/utils/htaccess';
 
 // Negative & positive schema invariants matching src/content/config.ts
 const areaSchema = z.object({
@@ -112,9 +113,79 @@ const demoPdpHtml = fs.readFileSync(
 );
 assert.ok(demoPdpHtml.includes('<meta name="robots" content="noindex, nofollow">'), 'Synthetic demo PDP must be noindex, nofollow');
 assert.ok(demoPdpHtml.includes('SYNTHETIC DEMONSTRATION RECORD'), 'Synthetic demo PDP must display demo banner');
+assert.ok(/<meta property="og:image" content="https:\/\/propertiesindehradun\.in\/_astro\/[^"]+\.jpe?g"/.test(demoPdpHtml), 'PDP must emit JPEG og:image');
 
 const hiPlotHtml = fs.readFileSync(path.join(distDir, 'hi/dehradun-mein-plot/index.html'), 'utf8');
 assert.ok(hiPlotHtml.includes('<html lang="hi-IN">'), 'Hindi page must declare hi-IN');
 assert.ok(hiPlotHtml.includes('hreflang="hi-Latn-IN"'), 'Hindi page must link Hinglish hreflang');
 
-console.log('All Phase 2 schema, noindex gating, and multilingual assertions PASSED.');
+const hiHomeHtml = fs.readFileSync(path.join(distDir, 'hi/index.html'), 'utf8');
+assert.ok(!hiHomeHtml.includes('Overview (noindex)'), 'Hindi hub links must not contain untranslated English "(noindex)"');
+assert.ok(!hiHomeHtml.toLowerCase().includes('pid-ddn-9000'), 'Public /hi/ homepage must exclude synthetic demo properties');
+
+const enHomeHtml = fs.readFileSync(path.join(distDir, 'en/index.html'), 'utf8');
+assert.ok(!enHomeHtml.toLowerCase().includes('pid-ddn-9000'), 'Public /en/ homepage must exclude synthetic demo properties');
+
+const enSearchHubHtml = fs.readFileSync(path.join(distDir, 'en/properties/index.html'), 'utf8');
+assert.ok(!enSearchHubHtml.toLowerCase().includes('pid-ddn-9000'), 'Public /en/properties/ hub must exclude synthetic demo properties');
+
+const demoSandboxHtml = fs.readFileSync(path.join(distDir, 'en/demo-search/index.html'), 'utf8');
+assert.ok(demoSandboxHtml.includes('<meta name="robots" content="noindex, nofollow">'), 'Demo search sandbox must be noindex, nofollow');
+assert.ok(demoSandboxHtml.includes('PID-DDN-900001') && demoSandboxHtml.includes('PID-DDN-900004'), 'Demo search sandbox must render all 4 synthetic demo properties');
+
+const hinglishHomeHtml = fs.readFileSync(path.join(distDir, 'hinglish/index.html'), 'utf8');
+assert.ok(hinglishHomeHtml.includes('<meta property="og:locale" content="hi_Latn_IN">'), 'Hinglish og:locale must use underscore formatting');
+
+// 6. Verify .htaccess generation & Sold/Rented/Withdrawn redirect guardrails
+const htaccessText = fs.readFileSync(path.join(distDir, '.htaccess'), 'utf8');
+assert.ok(htaccessText.includes('ErrorDocument 404 /404.html'), 'dist/.htaccess must include custom 404 handler');
+assert.ok(!htaccessText.includes('RewriteCond %{HTTP_HOST}'), 'Canonical www/apex host redirect must remain omitted pending OD-03');
+
+const sampleHtaccess = renderHtaccess({
+  redirects: [
+    {
+      source_path: '/en/property/old-withdrawn-listing/',
+      http_status: 410,
+      target_path: null,
+      reason: 'Withdrawn without equivalent replacement',
+    },
+    {
+      source_path: '/en/property/old-plot-v1/',
+      http_status: 301,
+      target_path: '/en/property/new-plot-v2-pid-ddn-000012/',
+      reason: 'Re-listed equivalent unit',
+      has_equivalent_replacement: true,
+    },
+  ],
+});
+assert.ok(sampleHtaccess.includes('RewriteRule ^en/property/old-withdrawn-listing/?$ - [G,L]'), 'Withdrawn listing without replacement must emit 410 Gone');
+assert.ok(sampleHtaccess.includes('RewriteRule ^en/property/old-plot-v1/?$ /en/property/new-plot-v2-pid-ddn-000012/ [R=301,L]'), 'Equivalent replacement must emit 301');
+
+assert.throws(() =>
+  validateRedirectsManifest({
+    redirects: [
+      {
+        source_path: '/en/property/withdrawn-item/',
+        http_status: 301,
+        target_path: '/en/',
+        reason: 'Bad homepage redirect',
+        has_equivalent_replacement: true,
+      },
+    ],
+  })
+);
+assert.throws(() =>
+  validateRedirectsManifest({
+    redirects: [
+      {
+        source_path: '/en/property/withdrawn-item/',
+        http_status: 301,
+        target_path: '/en/plots-for-sale-in-dehradun/',
+        reason: 'Bad category hub redirect',
+        has_equivalent_replacement: true,
+      },
+    ],
+  })
+);
+
+console.log('All Phase 2/2B schema, redirect guardrail, demo isolation, noindex gating, and multilingual assertions PASSED.');

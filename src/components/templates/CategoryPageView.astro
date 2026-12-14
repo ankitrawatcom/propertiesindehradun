@@ -25,7 +25,9 @@ const catMeta = getCategoryMeta(categoryKey);
 const copy = catMeta.labels[locale];
 
 const allProps = await getAllProperties();
-const localeActive = getActiveListingsForLocale(allProps, locale);
+const localeActive = getActiveListingsForLocale(allProps, locale).filter(
+  (p) => !p.data.is_synthetic_demo
+);
 const matching = filterListings(localeActive, {
   transaction: catMeta.filterTransaction,
   category: catMeta.filterCategory,
@@ -40,7 +42,7 @@ const localityNames: Record<string, string> = Object.fromEntries(
 const homeUrl = getRoute('home', locale);
 const canonicalPath = getRoute(categoryKey, locale);
 const crumbs = [
-  { name: locale === 'hi' ? 'होम' : 'Home', url: homeUrl },
+  { name: t.nav.home, url: homeUrl },
   { name: copy.name, url: canonicalPath },
 ];
 ---

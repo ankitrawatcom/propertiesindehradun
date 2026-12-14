@@ -20,7 +20,9 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const t = UI[locale];
 const allProps = await getAllProperties();
-const activeListings = getActiveListingsForLocale(allProps, locale);
+const activeListings = getActiveListingsForLocale(allProps, locale).filter(
+  (p) => !p.data.is_synthetic_demo
+);
 const localityNames: Record<string, string> = Object.fromEntries(
   (await getCollection('localities'))
     .filter((l) => l.data.locale === locale)
@@ -29,7 +31,7 @@ const localityNames: Record<string, string> = Object.fromEntries(
 
 const canonicalPath = getRoute('search', locale);
 const crumbs = [
-  { name: locale === 'hi' ? 'होम' : 'Home', url: getRoute('home', locale) },
+  { name: t.nav.home, url: getRoute('home', locale) },
   { name: t.nav.allProperties, url: canonicalPath },
 ];
 ---

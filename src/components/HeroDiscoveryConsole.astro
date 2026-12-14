@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../data/siteConfig';
 import { UI } from '../i18n/ui';
+import { formatCategoryLabel } from '../utils/formatters';
 import { getRoute } from '../utils/routes';
 
 export interface Props {
@@ -14,32 +15,46 @@ const searchPageUrl = getRoute('search', locale);
 
 const categories = [
   { value: '', label: t.search.allCategories },
-  { value: 'plot', label: locale === 'hi' ? 'आवासीय प्लॉट' : 'Residential Plot' },
-  { value: 'flat', label: locale === 'hi' ? 'फ्लैट / बिल्डर फ्लोर' : 'Flat / Builder Floor' },
-  { value: 'apartment', label: locale === 'hi' ? 'गेटेड अपार्टमेंट' : 'Gated Apartment' },
-  { value: 'independent-house', label: locale === 'hi' ? 'स्वतंत्र मकान' : 'Independent House' },
-  { value: 'villa', label: locale === 'hi' ? 'विला / लग्ज़री घर' : 'Villa / Luxury Home' },
-  { value: 'vacation-home', label: locale === 'hi' ? 'वेकेशन / सेकंड होम' : 'Vacation / Second Home' },
+  { value: 'plot', label: formatCategoryLabel('plot', locale) },
+  { value: 'flat', label: formatCategoryLabel('flat', locale) },
+  { value: 'apartment', label: formatCategoryLabel('apartment', locale) },
+  { value: 'independent-house', label: formatCategoryLabel('independent-house', locale) },
+  { value: 'villa', label: formatCategoryLabel('villa', locale) },
+  { value: 'vacation-home', label: formatCategoryLabel('vacation-home', locale) },
 ];
 
 const saleBudgets = [
   { value: '', label: t.search.anyBudget },
-  { value: '5000000', label: locale === 'hi' ? '₹50 लाख तक' : 'Up to ₹50 Lakhs' },
-  { value: '10000000', label: locale === 'hi' ? '₹1 करोड़ तक' : 'Up to ₹1 Cr' },
-  { value: '20000000', label: locale === 'hi' ? '₹2 करोड़ तक' : 'Up to ₹2 Cr' },
-  { value: '50000000', label: locale === 'hi' ? '₹5 करोड़ तक' : 'Up to ₹5 Cr' },
+  { value: '5000000', label: locale === 'hi' ? '₹50 लाख तक' : locale === 'hinglish' ? '₹50 Lakhs tak' : 'Up to ₹50 Lakhs' },
+  { value: '10000000', label: locale === 'hi' ? '₹1 करोड़ तक' : locale === 'hinglish' ? '₹1 Cr tak' : 'Up to ₹1 Cr' },
+  { value: '20000000', label: locale === 'hi' ? '₹2 करोड़ तक' : locale === 'hinglish' ? '₹2 Cr tak' : 'Up to ₹2 Cr' },
+  { value: '50000000', label: locale === 'hi' ? '₹5 करोड़ तक' : locale === 'hinglish' ? '₹5 Cr tak' : 'Up to ₹5 Cr' },
+];
+
+const rentBudgets = [
+  { value: '', label: t.search.anyBudget },
+  { value: '15000', label: locale === 'hi' ? '₹15,000 / माह तक' : locale === 'hinglish' ? '₹15,000 / month tak' : 'Up to ₹15,000 / month' },
+  { value: '25000', label: locale === 'hi' ? '₹25,000 / माह तक' : locale === 'hinglish' ? '₹25,000 / month tak' : 'Up to ₹25,000 / month' },
+  { value: '50000', label: locale === 'hi' ? '₹50,000 / माह तक' : locale === 'hinglish' ? '₹50,000 / month tak' : 'Up to ₹50,000 / month' },
+  { value: '75000', label: locale === 'hi' ? '₹75,000 / माह तक' : locale === 'hinglish' ? '₹75,000 / month tak' : 'Up to ₹75,000 / month' },
 ];
 ---
 
 <search class="mt-6 rounded-2xl border border-border bg-surface p-4 sm:p-6 shadow-sm">
-  <form id="hero-discovery-form" data-search-url={searchPageUrl} class="space-y-4">
+  <form
+    id="hero-discovery-form"
+    data-search-url={searchPageUrl}
+    data-sale-budgets={JSON.stringify(saleBudgets)}
+    data-rent-budgets={JSON.stringify(rentBudgets)}
+    class="space-y-4"
+  >
     <!-- Buy / Rent Segmented Control -->
     <div class="grid grid-cols-2 gap-2 rounded-xl bg-subtle p-1 max-w-xs" role="group" aria-label={t.search.transactionLabel}>
       <button
         type="button"
         data-tx-btn="sale"
         aria-pressed="true"
-        class="tx-toggle min-h-[44px] rounded-lg bg-pine px-4 text-sm font-semibold text-white transition-colors"
+        class="tx-toggle min-h-[44px] rounded-lg bg-pine px-4 text-sm font-semibold text-white cursor-pointer"
       >
         {t.transaction.buyLabel}
       </button>
@@ -47,7 +62,7 @@ const saleBudgets = [
         type="button"
         data-tx-btn="rent"
         aria-pressed="false"
-        class="tx-toggle min-h-[44px] rounded-lg px-4 text-sm font-semibold text-ink hover:text-pine transition-colors"
+        class="tx-toggle min-h-[44px] rounded-lg px-4 text-sm font-semibold text-ink hover:text-pine cursor-pointer"
       >
         {t.transaction.rentLabel}
       </button>
@@ -116,18 +131,35 @@ const saleBudgets = [
 <script>
   const form = document.getElementById('hero-discovery-form') as HTMLFormElement | null;
   const txInput = document.getElementById('hero-tx') as HTMLInputElement | null;
+  const budgetSelect = document.getElementById('hero-budget') as HTMLSelectElement | null;
   const txButtons = document.querySelectorAll<HTMLButtonElement>('.tx-toggle');
+
+  function updateBudgetOptions(tx: string) {
+    if (!form || !budgetSelect) return;
+    const raw = tx === 'rent' ? form.dataset.rentBudgets : form.dataset.saleBudgets;
+    if (!raw) return;
+    const items = JSON.parse(raw) as Array<{ value: string; label: string }>;
+    budgetSelect.innerHTML = '';
+    for (const item of items) {
+      const opt = document.createElement('option');
+      opt.value = item.value;
+      opt.textContent = item.label;
+      budgetSelect.appendChild(opt);
+    }
+  }
 
   txButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const val = btn.dataset.txBtn ?? 'sale';
       if (txInput) txInput.value = val;
+      updateBudgetOptions(val);
       txButtons.forEach((other) => {
         const active = other === btn;
         other.setAttribute('aria-pressed', active ? 'true' : 'false');
         other.classList.toggle('bg-pine', active);
         other.classList.toggle('text-white', active);
         other.classList.toggle('text-ink', !active);
+        other.classList.toggle('hover:text-pine', !active);
       });
     });
   });

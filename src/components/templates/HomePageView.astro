@@ -19,7 +19,9 @@ const { locale } = Astro.props;
 const t = UI[locale];
 
 const allProps = await getAllProperties();
-const activeListings = getActiveListingsForLocale(allProps, locale).slice(0, 6);
+const activeListings = getActiveListingsForLocale(allProps, locale)
+  .filter((p) => !p.data.is_synthetic_demo)
+  .slice(0, 6);
 const allLocalities = (await getCollection('localities')).filter(
   (l) => l.data.locale === locale
 );
@@ -39,9 +41,11 @@ const copy = {
     h1: 'Discover Properties in Dehradun with Local Clarity',
     subhead:
       'Explore residential plots, flats, independent houses, villas, vacation homes, and rentals across Dehradun — with honest listing attribution and Uttarakhand regulatory guidance.',
-    featuredTitle: 'Featured Sample Listings (Phase 2 Demo)',
+    featuredTitle: 'Featured Properties in Dehradun',
     featuredSub:
-      'These clearly labeled synthetic demonstration entries illustrate card layouts, unit formatting, and source badges prior to live inventory onboarding.',
+      'Active residential plots, flats, houses, and rentals with transparent listing attribution.',
+    featuredEmpty:
+      'Verified live Dehradun properties are currently being onboarded. Explore localities, MDDA/UKRERA buyer guides, or contact us directly.',
     categoriesTitle: 'Explore Properties by Category',
     localitiesTitle: 'Popular Dehradun Localities',
     localitiesSub:
@@ -107,9 +111,11 @@ const copy = {
     h1: 'देहरादून में स्पष्ट जानकारी के साथ प्रॉपर्टी खोजें',
     subhead:
       'देहरादून में आवासीय प्लॉट, फ्लैट, स्वतंत्र मकान, विला, वेकेशन होम और किराए के घर — स्पष्ट स्रोत पहचान और स्थानीय कानूनी मार्गदर्शन के साथ।',
-    featuredTitle: 'प्रमुख डेमो प्रॉपर्टी उदाहरण (Phase 2)',
+    featuredTitle: 'देहरादून की प्रमुख प्रॉपर्टी',
     featuredSub:
-      'लाइव प्रॉपर्टी जुड़ने से पहले ये स्पष्ट रूप से चिह्नित सिंथेटिक डेमो उदाहरण कार्ड लेआउट और माप प्रारूप दिखाते हैं।',
+      'स्पष्ट लिस्टिंग स्रोत और स्थानीय जानकारी के साथ आवासीय प्लॉट, फ्लैट, मकान और किराए के विकल्प।',
+    featuredEmpty:
+      'सत्यापित देहरादून प्रॉपर्टी अभी सूचीबद्ध की जा रही हैं। तब तक आप प्रमुख क्षेत्रों की जानकारी, MDDA/UKRERA गाइड्स पढ़ सकते हैं या संपर्क कर सकते हैं।',
     categoriesTitle: 'श्रेणी के अनुसार प्रॉपर्टी देखें',
     localitiesTitle: 'देहरादून के प्रमुख क्षेत्र',
     localitiesSub:
@@ -170,9 +176,11 @@ const copy = {
     h1: 'Dehradun Mein Property Sahi Jankari Ke Saath Khojein',
     subhead:
       'Residential plots, flats, independent houses, villas, vacation homes aur rentals — clear listing attribution aur MDDA/UKRERA guidance ke saath.',
-    featuredTitle: 'Featured Demo Listings (Phase 2 Sample)',
+    featuredTitle: 'Dehradun Ki Featured Properties',
     featuredSub:
-      'Live inventory onboard hone se pehle yeh clearly labeled synthetic demo records layout aur local units dikhate hain.',
+      'Clear listing attribution aur local guidance ke saath residential plots, flats, houses aur rentals.',
+    featuredEmpty:
+      'Verified real Dehradun listings abhi onboard ho rahi hain. Tab tak localities, MDDA/UKRERA guides dekhein ya contact karein.',
     categoriesTitle: 'Category Ke Hisab Se Properties Dekhein',
     localitiesTitle: 'Dehradun Ki Popular Localities',
     localitiesSub:
@@ -279,16 +287,22 @@ const faqSchema = buildFaqSchema(copy.faqs);
         </a>
       </div>
 
-      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {activeListings.map((prop, idx) => (
-          <PropertyCard
-            property={prop}
-            locale={locale}
-            localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
-            eagerImage={idx < 3}
-          />
-        ))}
-      </div>
+      {activeListings.length > 0 ? (
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {activeListings.map((prop, idx) => (
+            <PropertyCard
+              property={prop}
+              locale={locale}
+              localityName={localityNames[prop.data.location.locality_slug] ?? prop.data.location.locality_slug}
+              eagerImage={idx < 3}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="mt-6 rounded-xl border border-border bg-surface p-6 text-sm text-ink-secondary">
+          <p>{copy.featuredEmpty}</p>
+        </div>
+      )}
     </div>
   </section>
 

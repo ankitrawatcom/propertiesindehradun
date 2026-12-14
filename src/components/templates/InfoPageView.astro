@@ -167,7 +167,7 @@ const contentMap: Record<
 const copy = contentMap[pageType][locale];
 const canonicalPath = getRoute(pageType, locale);
 const crumbs = [
-  { name: locale === 'hi' ? 'होम' : 'Home', url: getRoute('home', locale) },
+  { name: t.nav.home, url: getRoute('home', locale) },
   { name: copy.title, url: canonicalPath },
 ];
 ---

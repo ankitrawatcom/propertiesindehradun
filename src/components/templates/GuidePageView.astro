@@ -1,5 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout, { type AlternateLink } from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import { LOCALES, type Locale } from '../../data/siteConfig';
 import { UI } from '../../i18n/ui';
@@ -18,8 +19,19 @@ const { Content } = await guide.render();
 const routeKey = guide.data.guide_key as PageKey;
 const canonicalPath = getRoute(routeKey, locale);
 
+const allGuides = await getCollection('guides');
+const alternates: AlternateLink[] = (['en', 'hi', 'hinglish'] as const)
+  .filter((loc) =>
+    allGuides.some((g) => g.data.guide_key === guide.data.guide_key && g.data.locale === loc)
+  )
+  .map((loc) => ({
+    locale: loc,
+    url: getRoute(routeKey, loc),
+  }));
+
+const xDefaultPath = alternates.find((a) => a.locale === 'en')?.url ?? canonicalPath;
 const crumbs = [
-  { name: locale === 'hi' ? 'होम' : 'Home', url: getRoute('home', locale) },
+  { name: t.nav.home, url: getRoute('home', locale) },
   { name: t.nav.guides, url: getRoute('guides', locale) },
   { name: guide.data.title, url: canonicalPath },
 ];
@@ -45,12 +57,8 @@ if (faqSchema) schemas.push(faqSchema);
   title={guide.data.seo_title}
   description={guide.data.seo_description}
   canonicalPath={canonicalPath}
-  alternates={[
-    { locale: 'en', url: getRoute(routeKey, 'en') },
-    { locale: 'hi', url: getRoute(routeKey, 'hi') },
-    { locale: 'hinglish', url: getRoute(routeKey, 'hinglish') },
-  ]}
-  xDefaultPath={getRoute(routeKey, 'en')}
+  alternates={alternates}
+  xDefaultPath={xDefaultPath}
   ogType="article"
   jsonLd={schemas}
 >
@@ -75,10 +83,10 @@ if (faqSchema) schemas.push(faqSchema);
 
     {guide.data.faqs.length > 0 && (
       <section class="mt-8 space-y-3" aria-labelledby="guide-faq">
-        <h2 id="guide-faq" class="text-xl font-bold text-pine">FAQs</h2>
+        <h2 id="guide-faq" class="text-xl font-bold text-pine">{t.pdp.faqHeading}</h2>
         {guide.data.faqs.map((faq) => (
           <details name="guide-faq" class="faq-item rounded-xl border border-border bg-surface p-4">
-            <summary class="flex items-center justify-between gap-3 text-base font-semibold text-ink">
+            <summary class="flex min-h-[44px] items-center justify-between gap-3 text-base font-semibold text-ink">
               <span>{faq.question}</span>
               <svg class="faq-chevron h-5 w-5 shrink-0 text-pine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />

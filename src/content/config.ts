@@ -75,6 +75,7 @@ const properties = defineCollection({
           )
           .default([]),
         status: propertyStatusEnum,
+        keep_indexed: z.boolean().default(true),
         source_type: sourceTypeEnum,
         attribution: z.object({
           entity_name: z.string().min(2).max(160),

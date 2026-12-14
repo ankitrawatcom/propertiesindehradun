@@ -91,6 +91,26 @@ for (const file of htmlFiles) {
     }
   }
 
+  const ogLocaleMatch = html.match(/<meta property="og:locale" content="([^"]+)"/);
+  if (!ogLocaleMatch || ogLocaleMatch[1]!.includes('-')) {
+    console.error(`[SEO ERROR] ${expectedPath}: invalid og:locale (${ogLocaleMatch?.[1]})`);
+    errors += 1;
+  }
+
+  if (expectedPath.includes('/property/')) {
+    const ogImgMatch = html.match(/<meta property="og:image" content="([^"]+)"/);
+    if (!ogImgMatch || !ogImgMatch[1]!.startsWith(siteUrl)) {
+      console.error(`[SEO ERROR] ${expectedPath}: missing or invalid PDP og:image (${ogImgMatch?.[1]})`);
+      errors += 1;
+    } else {
+      const imgPath = ogImgMatch[1]!.slice(siteUrl.length);
+      if (!urlToDistFile(imgPath)) {
+        console.error(`[SEO ERROR] ${expectedPath}: PDP og:image target missing in dist (${imgPath})`);
+        errors += 1;
+      }
+    }
+  }
+
   const jsonLdMatches = html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
   for (const m of jsonLdMatches) {
     try {
@@ -102,15 +122,48 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const reqFile of ['robots.txt', 'sitemap-index.xml', 'sitemap-en.xml', 'sitemap-hi.xml', 'sitemap-hinglish.xml']) {
+const publicHubFiles = [
+  'en/index.html',
+  'hi/index.html',
+  'hinglish/index.html',
+  'en/properties/index.html',
+  'hi/properties/index.html',
+  'hinglish/properties/index.html',
+  'en/plots-for-sale-in-dehradun/index.html',
+  'hi/dehradun-mein-property-sale/index.html',
+  'hinglish/dehradun-mein-property-sale/index.html',
+];
+for (const hubRel of publicHubFiles) {
+  const hubFull = path.join(distDir, hubRel);
+  if (!fs.existsSync(hubFull)) {
+    console.error(`[SEO ERROR] Missing public hub ${hubRel}`);
+    errors += 1;
+  } else {
+    const hubHtml = fs.readFileSync(hubFull, 'utf8').toLowerCase();
+    if (hubHtml.includes('pid-ddn-9000')) {
+      console.error(`[SEO ERROR] ${hubRel} leaked synthetic demo record!`);
+      errors += 1;
+    }
+  }
+}
+
+for (const demoSandboxRel of ['en/demo-search/index.html', 'hi/demo-search/index.html', 'hinglish/demo-search/index.html']) {
+  const full = path.join(distDir, demoSandboxRel);
+  if (!fs.existsSync(full) || !fs.readFileSync(full, 'utf8').includes('<meta name="robots" content="noindex, nofollow">')) {
+    console.error(`[SEO ERROR] ${demoSandboxRel} missing or not marked noindex, nofollow`);
+    errors += 1;
+  }
+}
+
+for (const reqFile of ['.htaccess', 'robots.txt', 'sitemap-index.xml', 'sitemap-en.xml', 'sitemap-hi.xml', 'sitemap-hinglish.xml']) {
   const full = path.join(distDir, reqFile);
   if (!fs.existsSync(full)) {
     console.error(`[SEO ERROR] Missing ${reqFile} in dist/`);
     errors += 1;
   } else if (reqFile.startsWith('sitemap-') && reqFile !== 'sitemap-index.xml') {
     const xml = fs.readFileSync(full, 'utf8');
-    if (xml.includes('pid-ddn-9000') || xml.includes('dalanwala')) {
-      console.error(`[SEO ERROR] ${reqFile} leaked demo or noindex locality URL!`);
+    if (xml.includes('pid-ddn-9000') || xml.includes('dalanwala') || xml.includes('demo-search')) {
+      console.error(`[SEO ERROR] ${reqFile} leaked demo, demo-search, or noindex locality URL!`);
       errors += 1;
     }
   }

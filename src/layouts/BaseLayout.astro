@@ -74,7 +74,12 @@ const allSchemas = [...buildOrganizationAndWebsiteSchema(), ...jsonLd];
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content={localeCfg.bcp47.replace('-', '_')} />
+    <meta property="og:locale" content={localeCfg.ogLocale} />
+    {alternates
+      .filter((alt) => alt.locale !== locale)
+      .map((alt) => (
+        <meta property="og:locale:alternate" content={LOCALES[alt.locale].ogLocale} />
+      ))}
     {ogImage && <meta property="og:image" content={`${siteConfig.siteUrl}${ogImage}`} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />

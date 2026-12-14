@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { loadRedirectsManifest } from '../src/utils/htaccess';
 
 interface PropertyYaml {
   id: string;
@@ -73,5 +74,14 @@ for (const file of files) {
   }
 }
 
-console.log(`Validated ${files.length} property YAML files. Errors: ${errors}`);
+let redirectCount = 0;
+try {
+  const manifest = loadRedirectsManifest();
+  redirectCount = manifest.redirects.length;
+} catch (err) {
+  console.error(`[ERROR] redirects.json: ${(err as Error).message}`);
+  errors += 1;
+}
+
+console.log(`Validated ${files.length} property YAML files and ${redirectCount} redirect rules. Errors: ${errors}`);
 if (errors > 0) process.exit(1);

@@ -29,6 +29,22 @@ export function formatArea(value: number, unit: string, locale: Locale): string 
   return `${formattedVal} ${label}`;
 }
 
+export function formatCategoryLabel(category: string, locale: Locale): string {
+  const map: Record<string, Record<Locale, string>> = {
+    plot: { en: 'Plot', hi: 'प्लॉट', hinglish: 'Plot' },
+    'residential-land': { en: 'Residential Land', hi: 'आवासीय भूमि', hinglish: 'Residential Land' },
+    flat: { en: 'Flat', hi: 'फ्लैट', hinglish: 'Flat' },
+    apartment: { en: 'Apartment', hi: 'अपार्टमेंट', hinglish: 'Apartment' },
+    'independent-house': { en: 'Independent House', hi: 'स्वतंत्र मकान', hinglish: 'Independent House' },
+    duplex: { en: 'Duplex', hi: 'डुप्लेक्स', hinglish: 'Duplex' },
+    villa: { en: 'Villa', hi: 'विला', hinglish: 'Villa' },
+    'luxury-home': { en: 'Luxury Home', hi: 'लग्ज़री घर', hinglish: 'Luxury Home' },
+    'vacation-home': { en: 'Vacation Home', hi: 'वेकेशन होम', hinglish: 'Vacation Home' },
+    'holiday-home': { en: 'Holiday Home', hi: 'हॉलिडे होम', hinglish: 'Holiday Home' },
+  };
+  return map[category]?.[locale] ?? category.replace(/-/g, ' ');
+}
+
 export function formatEnumLabel(value: string, locale: Locale): string {
   const table: Record<string, Record<Locale, string>> = {
     unfurnished: { en: 'Unfurnished', hi: 'अनफर्निश्ड', hinglish: 'Unfurnished' },
