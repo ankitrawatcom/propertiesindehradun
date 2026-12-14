@@ -1,49 +1,48 @@
 # Open Decisions & Owner Input Required — PropertiesInDehradun.in
 
-**Document Status:** Phase 0 Escalation Register  
-**Rule:** Unresolved business, legal, credential, or hosting account decisions are recorded here rather than invented.
+**Document Status:** Phase 0 Revised Escalation Register  
+**Rule:** Unresolved business, branding, legal, or static-hosting integration decisions are recorded here rather than invented.
 
 ---
 
-## 1. Hosting & Account Verification (Blocking Phase 1)
+## 1. Static Hosting & Deployment Decisions (Blocking Phase 1 / Phase 6)
 
 | ID | Decision / Verification Item | Why It Matters | Owner Action Needed |
 |---|---|---|---|
-| **OD-01** | **Hostinger Business Account Specs Verification** | Plan documentation cites 50 GB NVMe, 600k inodes, PHP 8.1–8.3+, 120 NPROC, but actual account quotas, PHP extensions (`imagick`/`gd`/`sodium`), `public_html` sibling path access, and SSH binaries must be confirmed. | Authorize a read-only SSH inspection in Phase 1 or share hPanel PHP Info / Resource Usage screenshot. |
-| **OD-02** | **Admin Subdomain vs Subdirectory (`/admin/` vs `admin.propertiesindehradun.in`)** | Isolating admin on a dedicated subdomain gives cleaner cookie isolation and easier future firewall/IP rules; `/admin/` requires zero extra DNS/SSL setup. | Confirm preference (`admin.` subdomain recommended vs `/admin/`). |
-| **OD-03** | **Automated Static Rebuild Trigger** | When new properties are published, PHP fallback serves them immediately, while Astro static HTML rebuilds periodically via GitHub Actions + SSH deploy (or webhook). | Confirm whether GitHub Actions SSH deploy key / Hostinger deploy workflow is approved for Phase 1+. |
-| **OD-04** | **Off-Host Encrypted Backup Destination** | Hostinger shared hosting cannot be the single copy for production MySQL dumps, public media, and private ownership documents. | Select off-host backup target (e.g., AWS S3 / Cloudflare R2 / Backblaze B2 / encrypted Google Drive). |
+| **OD-01** | **Hostinger Static `public_html/` & Inode Verification** | Confirm exact `public_html/` path, current inode usage, and active SSL configuration before deployment automation. | Verify in hPanel or authorize read-only SSH check when ready for deployment prep. |
+| **OD-02** | **Static Deployment Method (`dist/` to `public_html/`)** | Choose between: (A) GitHub Actions building `dist/` and deploying via SSH/rsync, (B) Hostinger hPanel Git Astro static build preset, or (C) Manual/local build upload of `dist/`. | Confirm preferred deployment workflow prior to Phase 6. |
+| **OD-03** | **Canonical Host (`propertiesindehradun.in` vs `www`)** | `.htaccess` must enforce one canonical hostname via `301` redirect to prevent duplicate indexing. | Confirm apex (`https://propertiesindehradun.in`) vs `www`. |
 
 ---
 
-## 2. Business, Branding & Legal Policy Decisions
+## 2. Business, Branding & Lead-Routing Decisions
 
 | ID | Decision Item | Options / Impact | Owner Action Needed |
 |---|---|---|---|
-| **OD-05** | **Visual Brand Identity & Color/Logo Direction** | Phase 0 specifies no invented company name and no generic theme. Before Phase 2 Design System, need logo assets (or authorization to design a minimal wordmark/monogram for "Properties in Dehradun") and preferred palette direction. | Provide brand assets or design preferences before Phase 2. |
-| **OD-06** | **Public Contact Channels & Lead Routing** | Needed for enquiry CTAs, WhatsApp links, and `Organization`/`RealEstateAgent` schema: official phone number, WhatsApp Business number, public support email, and physical office address (if publishing `RealEstateAgent` address). | Confirm official business contact details & whether an office address will be public. |
-| **OD-07** | **Public Attribution Policy for Third-Party Listings** | When an external `agent_listed` or `owner_listed` property is published, should the public PDP display the agent/owner's direct phone number OR route all enquiries through Properties in Dehradun's lead desk first? | Confirm lead-routing & contact-masking policy. |
-| **OD-08** | **Legal Disclaimers & Privacy / Terms Text** | Property pages (especially plots/agricultural-adjacent land under MDDA/UKRERA/Bhoo Kanoon) require legally reviewed disclaimers, plus Privacy Policy & Terms of Use for lead PII collection. | Approve legal disclaimer drafts or provide lawyer-reviewed copy prior to launch. |
-| **OD-09** | **Vacation / Holiday Rentals Scope** | Confirm whether rentals remain strictly enquiry-based residential/seasonal leases (current Phase 0 assumption) rather than nightly hospitality booking. | Confirm rental scope boundaries. |
+| **OD-04** | **Visual Brand Identity & Logo Direction** | Need logo assets (or authorization to craft a clean typographic wordmark/monogram for "Properties in Dehradun") and color palette direction before Phase 2. | Provide brand assets or design direction before Phase 2. |
+| **OD-05** | **Public Contact Channels (WhatsApp, Phone, Email, Address)** | Static CTAs (`wa.me`, `tel:`, `mailto:`) and `Organization`/`RealEstateAgent` schema require verified business contact channels. | Confirm official WhatsApp number, call number, support email, and whether a physical office address will be shown publicly. |
+| **OD-06** | **Third-Party Listing Contact Policy** | On `agent_listed` or `owner_listed` properties, confirm whether all WhatsApp/call CTAs route to Properties in Dehradun's business desk (recommended for PII protection & lead tracking) or display partner contacts directly. | Confirm contact-routing policy. |
+| **OD-07** | **Optional Static Contact Form vs Pure CTA Links** | Pure `wa.me` + `tel:` + `mailto:` requires zero external services. Alternatively, an HTML enquiry form could use a third-party static form service (e.g., Formspree/Web3Forms) without a custom backend. | Confirm whether CTA links alone are sufficient or if a third-party static form endpoint should be evaluated. |
+| **OD-08** | **Legal Disclaimers & Privacy / Terms Text** | Plot/land pages (MDDA/UKRERA/Bhoo Kanoon) and any analytics cookies require approved disclaimer, Privacy Policy, and Terms of Use pages. | Approve legal disclaimer drafts or supply lawyer-reviewed copy prior to launch. |
+| **OD-09** | **Vacation / Holiday Rentals Scope** | Confirm that vacation/holiday rentals remain enquiry-based residential/seasonal leases rather than nightly hospitality bookings. | Confirm rental scope boundary. |
 
 ---
 
-## 3. SEO, Multilingual & Content Decisions
+## 3. SEO, Multilingual & Discovery Decisions
 
 | ID | Decision Item | Options / Impact | Owner Action Needed |
 |---|---|---|---|
-| **OD-10** | **Hindi (`/hi/`) URL Slug Format** | Option 1: Clean ASCII-transliterated slugs (e.g., `/hi/dehradun-mein-plot/`) with Devanagari `<h1>`/titles/content. Option 2: Devanagari slugs (`/hi/देहरादून-में-प्लॉट/`). ASCII slugs avoid percent-encoded URLs when shared on WhatsApp. | Confirm preference (ASCII transliterated slugs recommended). |
-| **OD-11** | **`Flats` vs `Apartments` Hub Consolidation** | Keeping separate URLs risks cannibalization unless clearly differentiated (`Flats` = builder floors/general flats vs `Apartments` = gated high-rise societies). | Confirm differentiation vs merging into one canonical hub at launch. |
-| **OD-12** | **Hinglish `hreflang` Tag Verification (`hi-Latn-IN` vs `hi-Latn`)** | `hi-Latn-IN` is standard BCP 47 for Hindi in Latin script targeted at India; monitor in GSC post-launch. | Note for Phase 6 GSC validation. |
-| **OD-13** | **Initial Editorial Author / Reviewer Identity** | AI-search readiness & E-E-A-T benefit from real named authors/reviewers (e.g., Ankit Rawat or local editorial team) rather than anonymous "Admin". | Confirm author byline policy for guides. |
+| **OD-10** | **Hindi (`/hi/`) URL Slug Format** | Option 1: ASCII-transliterated slugs (e.g., `/hi/dehradun-mein-plot/`) with Devanagari headings/titles (cleaner when shared on WhatsApp). Option 2: Devanagari slugs. | Confirm preference (ASCII transliterated slugs recommended). |
+| **OD-11** | **`Flats` vs `Apartments` Hub Consolidation** | Decide whether to differentiate (`/flats-...` = builder floors/general flats vs `/apartments-...` = gated society complexes) or consolidate into one canonical hub at launch to avoid cannibalization. | Confirm hub split vs consolidation. |
+| **OD-12** | **Optional Client-Side Filtering UI** | Evaluate whether adding a progressive client-side JS filter (over static build-time JSON) on browse pages adds value beyond static category/locality links. | Confirm preference before Phase 3. |
+| **OD-13** | **Editorial Author / Reviewer Byline** | Named local authors/reviewers (e.g., Ankit Rawat) strengthen E-E-A-T and AI-search trust compared to generic brand-only bylines. | Confirm author attribution policy for guides. |
 
 ---
 
-## 4. Integrations, Security & Analytics Credentials (Future Phases)
+## 4. Analytics & Off-GitHub Backup Decisions
 
 | ID | Decision Item | Impact | Owner Action Needed |
 |---|---|---|---|
-| **OD-14** | **Google Search Console & GA4 Properties** | Required in Phase 6 to collect real Dehradun search volumes, impressions, and key conversion events. | Provide GA4 Measurement ID and GSC access when authorized. |
-| **OD-15** | **Anti-Spam Challenge Provider** | Choose between self-hosted PoW (Altcha — zero third-party dependency) vs Cloudflare Turnstile on public enquiry forms. | Confirm preference before Phase 3/4 form build. |
-| **OD-16** | **Transactional Email (SMTP) Provider** | Hostinger shared SMTP has strict hourly limits; dedicated SMTP (Resend / Amazon SES / Brevo) ensures reliable lead notifications and password resets. | Confirm preferred transactional email service. |
-| **OD-17** | **External Partner Self-Submission Portal Timing** | In Phase 4 MVP, internal staff enter/review all listings. Confirm which later phase should open direct login submission for verified agents/builders. | Confirm Phase 4B vs Phase 5+ timing. |
+| **OD-14** | **Google Search Console & GA4 Measurement ID** | Needed in Phase 5/6 to capture real Dehradun search volumes, impressions, and WhatsApp/call conversion events. | Provide GA4 Measurement ID (`G-XXXXXXXXXX`) and GSC access when ready. |
+| **OD-15** | **Analytics Consent Banner Preference** | Decide whether GA4 loads behind a minimal consent banner or standard privacy notice. | Confirm preference before Phase 5. |
+| **OD-16** | **Off-GitHub Storage for Private Verification Docs** | Since private ownership deeds and ID proofs must NEVER live in GitHub, owner should designate a private encrypted folder/drive outside the repo for verification records. | Confirm internal offline/cloud vault process. |

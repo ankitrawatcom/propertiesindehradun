@@ -1,7 +1,8 @@
 # Implementation Roadmap — PropertiesInDehradun.in
 
-**Document Status:** Phase 0 Master Delivery Plan  
-**Prerequisite Gate:** Owner approval of Phase 0 deliverables and resolution of blocking items in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
+**Document Status:** Phase 0 Revised Master Plan (Static-First, Prompt-Driven)  
+**Prerequisite Gate:** Owner sign-off on Phase 0 revised docs and blocking items in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).  
+**Excluded by Decision:** No PHP, Node API, MySQL, auth/RBAC, admin dashboard, or backend CRM milestones exist in this roadmap.
 
 ---
 
@@ -9,57 +10,49 @@
 
 | Phase | Name | Primary Deliverable | Depends On |
 |---|---|---|---|
-| **Phase 0** | Strategy, Hosting Audit & Blueprint *(Current)* | 15 Phase 0 docs + GitHub feature branch | — |
-| **Phase 1** | Technical Foundation & Local Stack | Repo scaffold, Hostinger SSH verification, DB schema migrations, CI pipeline | Phase 0 sign-off + Hosting SSH check |
-| **Phase 2** | Design System & Multilingual Core | Trilingual UI tokens, Devanagari typography, `/en/`, `/hi/`, `/hinglish/` shells, Homepage | Phase 1 + Brand visual direction |
-| **Phase 3** | Property Listing Engine & Search | Canonical property model, PDP templates, static + PHP fallback, live search API | Phase 1 & 2 |
-| **Phase 4** | Admin Dashboard, Verification & Leads | RBAC auth, 17 admin modules (phased MVP first), private docs, duplicate detector, enquiry pipeline | Phase 1 & 3 |
-| **Phase 5** | SEO Landing Pages & Editorial Hub | 10 commercial hubs, Wave 1–3 locality guides, buyer/RERA/Bhoo Kanoon guides, Schema.org, sitemaps | Phase 2 & 3 |
-| **Phase 6** | Security, Analytics, QA & Launch Readiness | Pentest/security checklist, GA4/GSC wiring, CWV audit, backup dry-run, staging sign-off | Phases 1–5 |
-| **Phase 7** | Authorized Production Deployment | DNS/SSL check, production DB migrate, deploy, GSC submit *(requires separate written authorization)* | Phase 6 + Explicit Owner Sign-Off |
+| **Phase 0** | Strategy, Static Content Architecture & SEO *(Current)* | 15 Phase 0 docs on `phase-0/foundation-architecture` | — |
+| **Phase 1** | Technical Foundation & Content Schemas | Astro + TS + Tailwind scaffold, Zod Content Collections, Antigravity prompt/validation scripts, CI checks | Phase 0 sign-off |
+| **Phase 2** | Design System & Multilingual Core | Trilingual UI tokens, Devanagari typography, `/`, `/en/`, `/hi/`, `/hinglish/` homepages & shared layouts | Phase 1 + Brand direction |
+| **Phase 3** | Static Property Engine & Discovery | Property Detail Pages, property cards, optimized image pipeline, WhatsApp/Call/Mailto CTAs, optional client-side filter | Phase 1 & 2 |
+| **Phase 4** | SEO Landing Pages & Content Hub | 10 commercial hubs, Wave 1–3 locality guides, MDDA/UKRERA/Bhoo Kanoon guides, Schema.org, sitemaps, `.htaccess` redirects | Phase 2 & 3 |
+| **Phase 5** | Prompt-Driven Operations, QA & Analytics | End-to-end Antigravity property-addition playbook, GA4/GSC prep, WCAG 2.1 AA, CWV ≥ 90, SEO/link/hreflang test suite | Phases 1–4 |
+| **Phase 6** | Authorized Production Deployment | Hostinger `public_html/` static verification, SSL/canonical check, deploy `dist/`, live GSC sitemap submission *(requires explicit written authorization)* | Phase 5 + Owner sign-off |
 
 ---
 
 ## Detailed Milestones & Acceptance Criteria
 
-### Phase 1: Technical Foundation
-- **Scope:** Account-specific Hostinger SSH/hPanel verification; initialize Astro + TypeScript + Tailwind + PHP 8.x Composer project; MySQL migrations (`database/migrations/`); `.env.example`; GitHub Actions lint/build workflow.
+### Phase 1: Technical Foundation & Structured Content Architecture
+- **Scope:** Initialize Astro (`output: 'static'`) + TypeScript (strict) + Tailwind CSS; define `src/content/config.ts` Zod schemas (`properties`, `localities`, `categories`, `guides`); build Node/TS CLI validators (`validate:content`, `check:duplicates`, `check:translations`); configure GitHub Actions CI (`astro check`, validation scripts, `astro build`).
 - **Acceptance Criteria:**
-  - All Hostinger checklist items verified (PHP extensions, DB connection, private storage path, inode baseline).
-  - Migrations apply cleanly on clean MySQL 8/MariaDB; PHPUnit/Pest & TypeScript strict checks pass.
+  - Sample valid/invalid property YAML tests verify Zod rejects missing units, invalid IDs, or `is_verified: true` without `last_verified_at`.
+  - Duplicate-check script flags matching locality/category/price/area candidates during local check.
+  - Zero backend servers, databases, or runtime APIs in dependencies.
 
 ### Phase 2: Design System & Multilingual Homepage
-- **Scope:** Custom visual design system (non-generic Dehradun editorial aesthetic); mobile-first navigation, property card, search bar, footer, forms; Devanagari + Latin font pairing; `/` language entry + localized `/en/`, `/hi/`, `/hinglish/` homepages.
+- **Scope:** Custom Dehradun real-estate design system (non-generic visual identity, mobile-first); `Noto Sans Devanagari` + Latin sans typography; localized navigation, property cards, trust badges, footer, and language switcher; `/` gateway + `/en/`, `/hi/`, `/hinglish/` homepages.
 - **Acceptance Criteria:**
-  - Zero horizontal overflow or Devanagari glyph clipping on 360px mobile through 1440px desktop.
-  - Reciprocal `hreflang` and self-canonicals pass automated HTML validator tests.
+  - Zero horizontal overflow or Devanagari glyph clipping across 360px–1440px viewports.
+  - Self-referencing canonicals and reciprocal `hreflang` pass automated HTML validation.
 
-### Phase 3: Property Listing Engine & Search
-- **Scope:** Property Detail Page (PDP) static generator + PHP instant fallback renderer; responsive WebP/JPEG image pipeline; `GET /api/v1/properties` indexed MySQL search; `/{locale}/search/` interactive filter UI (`noindex, follow`).
+### Phase 3: Static Property Listing Engine & Zero-Backend Enquiry Flow
+- **Scope:** Static Property Detail Pages (`/{locale}/property/{slug}/`) across EN/HI/Hinglish; `astro:assets` responsive WebP/JPEG image pipeline with EXIF stripping check; regulatory & unit disclosure blocks; pre-filled WhatsApp, Click-to-Call, and Mailto enquiry CTAs; optional progressive client-side filtering over build-time static JSON index (only if approved).
 - **Acceptance Criteria:**
-  - Newly published property resolves `200 OK` immediately via fallback and matches static build output.
-  - Search endpoint responds < 150ms on seeded 5,000-property benchmark dataset; non-silent unit display verified for `bigha`/`biswa`/`nali`.
+  - Canonical `PID-DDN-xxxxxx` generates accurate localized pages without duplicating underlying property data.
+  - `sold`/`rented` listings vanish from active grids and display clear availability notices (`SoldOut` schema); `withdrawn` listings map cleanly to `.htaccess` redirects.
+  - Non-silent display verified for `bigha`, `biswa`, and `nali`.
 
-### Phase 4: Admin Dashboard, Verification, Leads & Content Management
-- **Scope:**
-  - *4A (MVP Core):* RBAC login + TOTP 2FA, Property CRUD + multi-locale editor, Owner/Agent/Builder/Authorization entities, Verification Queue + private doc upload/streaming, Duplicate Candidate Detector, Enquiry & Lead Management, Audit Logs.
-  - *4B (Extended Modules):* Content/Editorial CMS, Multilingual completeness tracker, SEO Redirect manager, System Settings & Cron jobs (staleness alerts, session purge, encrypted DB backups).
+### Phase 4: SEO Landing Pages, Locality Hubs & Editorial Guides
+- **Scope:** All 10 commercial category pages across 3 languages; Wave 1 locality guides (Rajpur Road, Sahastradhara Road, Jakhan, Dalanwala, GMS Road, Vasant Vihar, Mussoorie Road) + Waves 2–3 gated by `min_listings_to_index`; MDDA/UKRERA/Bhoo Kanoon/Pricing guides; Schema.org JSON-LD; segmented XML sitemaps + `robots.txt` + `public/.htaccess`.
 - **Acceptance Criteria:**
-  - Unauthenticated requests to `/admin/*`, `/api/v1/admin/*`, and `private_storage/` return `401`/`403`.
-  - Cannot set `is_verified = 1` or `status = 'published'` without required authorization/verification workflow checks.
-  - Duplicate candidate triggers on matching `phone_hash`, geo ≤ 100m, or image pHash without auto-merging.
+  - Schema.org structured data passes validation with 100% parity against visible text and zero fabricated ratings/claims.
+  - Empty/under-threshold locality pages remain `noindex, follow` (no thin-page index bloat).
 
-### Phase 5: SEO Landing Pages & Content Hub
-- **Scope:** All 10 commercial category pages across 3 languages; Wave 1 locality guides (Rajpur Road, Sahastradhara Road, Jakhan, Dalanwala, GMS Road, Vasant Vihar, Mussoorie Road) + Waves 2–3 gated by inventory/editorial readiness; regulatory & pricing guides (MDDA, UKRERA, Bhoo Kanoon, local units); full Schema.org JSON-LD + segmented XML sitemaps.
+### Phase 5: Prompt-Driven Workflow Playbook, Analytics & QA Hardening
+- **Scope:** Document and test the Google Antigravity prompt-driven property add/update/translate workflow; integrate GA4 event hooks (pending owner Measurement ID); run Lighthouse mobile CWV audits, WCAG 2.1 AA accessibility checks, broken-link/hreflang crawls, and `npm audit`.
 - **Acceptance Criteria:**
-  - Rich Results / Schema validator passes with zero errors and 100% parity with visible page text.
-  - Zero thin/empty locality pages indexed (`noindex` enforced below threshold).
+  - Lighthouse mobile scores ≥ 90 Performance, ≥ 95 Accessibility, ≥ 95 SEO on Home, Category, Locality, and PDP templates.
+  - Zero broken internal links, zero missing `alt` attributes, zero PII or private documents in repository or `dist/`.
 
-### Phase 6: Security, Analytics & QA Hardening
-- **Scope:** GA4 event taxonomy + GSC prep (pending owner IDs); automated accessibility (WCAG 2.1 AA), broken-link, canonical/hreflang, and Lighthouse mobile CWV audits; OWASP Top 10 / upload / SQLi / CSRF security test suite; backup & restore drill on staging.
-- **Acceptance Criteria:**
-  - Lighthouse mobile scores ≥ 90 Performance, ≥ 95 Accessibility, ≥ 95 SEO on sample Home, Locality, and PDP pages.
-  - Backup restore test recovers full MySQL DB + private docs cleanly.
-
-### Phase 7: Production Deployment Readiness *(Blocked Until Explicit Authorization)*
-- **Scope:** Staging sign-off, owner authorization to touch DNS/SSL/Hostinger production, initial seed, live GSC sitemap submission, uptime monitoring.
+### Phase 6: Production Deployment Readiness *(Blocked Until Explicit Authorization)*
+- **Scope:** Verify Hostinger `public_html/` path, inode baseline, SSL, and canonical host; upload compiled `dist/` via owner-approved method; submit `/sitemap-index.xml` in Google Search Console.

@@ -1,93 +1,71 @@
-# Property Lifecycle, Verification & Duplicate Detection — PropertiesInDehradun.in
+# Property Lifecycle, Verification & Duplicate Guardrails — PropertiesInDehradun.in
 
-**Document Status:** Phase 0 Governance & Workflow Spec  
+**Document Status:** Phase 0 Revised Governance & Prompt-Driven Workflow  
 
 ---
 
 ## 1. Property Status State Machine
 
-Every property in `properties` moves through an explicit, audited lifecycle. **Only `published` properties appear as available inventory in public search and active category grids.**
+Every property file (`src/content/properties/pid-ddn-xxxxxx.yaml`) carries an explicit `status` field validated by Zod. **Only `published` (and optionally `under_offer` labeled clearly) appear in active inventory listings.**
 
 ```mermaid
 stateDiagram-v2
     [*] --> draft
-    draft --> pending_review: Submit for review
-    pending_review --> verification_pending: Initial check passed
-    pending_review --> rejected: Invalid / spam / incomplete
-    verification_pending --> approved: Verification & authority checks passed
+    draft --> pending_review: Owner submits details to Antigravity
+    pending_review --> verification_pending: Mandatory fields validated
+    pending_review --> rejected: Incomplete / invalid / duplicate
+    verification_pending --> approved: Offline verification completed by owner
     verification_pending --> rejected: Failed ownership / legal check
-    approved --> published: Static build / fallback live
-    published --> under_offer: Buyer/tenant offer active
+    approved --> published: Included in Astro static build & sitemaps
+    published --> under_offer: Active offer in progress
     under_offer --> published: Offer fell through
     published --> sold: Sale completed
     under_offer --> sold: Sale completed
-    published --> rented: Rental leased
-    under_offer --> rented: Rental leased
-    published --> suspended: Admin hold / stale / discrepancy
-    suspended --> verification_pending: Re-verification required
+    published --> rented: Property leased
+    under_offer --> rented: Property leased
+    published --> suspended: Owner hold / stale info
+    suspended --> verification_pending: Re-verified by owner
     published --> withdrawn: Owner/advertiser withdrew
-    sold --> archived: Retention window
-    rented --> archived: Retention window
-    withdrawn --> archived: Retention window
-    rejected --> archived: Retention window
+    sold --> archived: Sunset archive
+    rented --> archived: Sunset archive
+    withdrawn --> archived: Sunset archive
+    rejected --> archived: Record retained in Git history
 ```
 
-### Public Visibility & SEO Rules by Status
+### Static Build & SEO Rules by Status
 
-| Status | Appears in Search / Active Inventory? | Direct URL Behavior | SEO / Schema Handling |
+| Status | Rendered in Active Category/Locality Grids? | Static Page Generated? | SEO / Redirect Handling |
 |---|---|---|---|
-| `draft`, `pending_review`, `verification_pending`, `approved` | **No** | `404` publicly | Excluded from sitemaps |
-| `published` | **Yes** | `200 OK` | `index, follow`; `Offer.availability = InStock` |
-| `under_offer` | Configurable (marked "Under Offer" — excluded from default "Available Now" filter if desired) | `200 OK` | `Offer.availability = LimitedAvailability` + visible banner |
-| `sold` / `rented` | **No** (excluded from active inventory immediately!) | `200 OK` with clear "Sold / Rented" banner + similar active properties OR `301` after sunset | `Offer.availability = SoldOut`; removed from active-inventory feed; optional `noindex` after sunset window |
-| `withdrawn` | **No** | `301` to parent locality/category page (or `410 Gone` if sensitive) | Removed from sitemap; redirect preserved in `seo_redirects` |
-| `suspended` / `rejected` / `archived` | **No** | `404` / `410` (or `301` if former high-equity slug) | Excluded from sitemap |
+| `draft`, `pending_review`, `verification_pending`, `approved`, `rejected`, `suspended`, `archived` | **No** | **No** | Excluded from build output and sitemaps |
+| `published` | **Yes** | **Yes** (`200 OK`) | `index, follow`; `Offer.availability = InStock` |
+| `under_offer` | Configurable (labeled "Under Offer") | **Yes** (`200 OK`) | `Offer.availability = LimitedAvailability` + visible notice |
+| `sold` / `rented` | **No** (removed from available grids immediately on next build) | **Yes** (with "Sold / Rented" banner) OR `301` redirect via `redirects.json` | `Offer.availability = SoldOut`; prevents broken links while guiding users to active locality listings |
+| `withdrawn` | **No** | **No** | `301` redirect in `.htaccess` (`src/data/redirects.json`) to parent locality/category page (or `410`) |
 
 ---
 
-## 2. Verification & Regulatory Workflow (Uttarakhand / Dehradun)
+## 2. Prompt-Driven Property Addition & Update Workflow (Google Antigravity)
 
-**Zero-Assumption Rule:** Never display "Verified", "MDDA Approved", "RERA Registered", or "Residential / Buildable" unless the corresponding check in `verification_records` is `verified` with logged evidence.
+Because there is no backend admin UI, all inventory updates flow through a disciplined **Prompt → Validate → Build → Review → Commit** loop:
 
-### Verification Scopes
-1. **Identity & Listing Authorization (`listing_authorization`):**
-   - Confirm submitter (`owner`, `agent`, `builder`, or `business_rep`).
-   - Require signed mandate/consent or direct ownership match before publishing third-party properties.
-2. **Ownership Record (`ownership`):**
-   - Review *Khatauni* (`bhulekh.uk.gov.in`), registered Sale Deed / Conveyance Deed, or Builder Allotment/Possession documents stored in `property_documents` (private storage).
-3. **MDDA Layout / Building Plan (`mdda_approval`):**
-   - For properties inside MDDA planning areas, verify Khasra/village/permit number against official MDDA approved layout/plan lists (`mddaonline.in`).
-   - If outside MDDA limits, explicitly classify `not_applicable_outside_mdda`—never label as "MDDA Approved".
-4. **UKRERA Status (`ukrera_status`):**
-   - Projects/colonies > **500 sq. metres** or > **8 units/plots** require valid `ukrera_reg_no` checked against `ukrera.uk.gov.in`.
-   - Smaller standalone resales/single plots marked `exempt_under_threshold` or `not_applicable`.
-5. **Land-Use & Bhoo Kanoon Flag (`section_143_land_use`):**
-   - For plots/land, check whether revenue land has formal **Section 143** non-agricultural declaration, and flag agricultural/rural parcels with mandatory buyer-eligibility disclaimers (including Uttarakhand's non-domicile agricultural ban and 250 sq.m outer residential ceiling).
-6. **Physical / Media Check (`physical_inspection`):**
-   - Optional field visit or live video verification; records `last_verified_at`.
-
-### Unclear / Missing Information Rule
-- If any legal or regulatory document is missing or ambiguous, the reviewer marks that scope `flagged` or `pending` and routes it for human review—never guessing or publishing unverified approval claims.
+1. **Owner Prompt Input:** Owner provides property facts, listing source (`business_owned`, `directly_represented`, `owner_listed`, `builder_project`, `agent_listed`), photos, and any verified regulatory details.
+2. **Missing-Fact & Honesty Gate:** Antigravity checks all mandatory schema fields. **If price, area unit, approval status, or verification status is missing, Antigravity asks the owner or marks it `unverified`/`draft`—never guessing or inventing values.**
+3. **Duplicate Check:** Validation script scans existing `src/content/properties/*.yaml` for matching `(locality_slug + category + transaction_type + area ±5% + price ±10%)` or identical image perceptual hashes/filenames and flags potential duplicates for owner confirmation.
+4. **Canonical File & Media Preparation:**
+   - Assign next sequential permanent `PID-DDN-xxxxxx` ID.
+   - Strip EXIF metadata and optimize photos into `src/assets/properties/pid-ddn-xxxxxx/`.
+   - Author natural, non-machine-duplicated `en`, `hi` (Devanagari), and `hinglish` copy + localized `alt` text.
+5. **Pre-Commit Validation:** Run `npm run validate` (Zod schema + unique ID/slug + translation completeness + duplicate scan) and `npm run build` (`astro check` + `astro build` + canonical/hreflang/sitemap check).
+6. **Git Review & Publish:** Commit to feature branch → owner reviews diff & local preview → merge to `main` → deploy `dist/` when authorized.
 
 ---
 
-## 3. Duplicate Detection Mechanism (Human-in-the-Loop)
+## 3. Offline Verification & Regulatory Rules (Dehradun / Uttarakhand)
 
-When a listing is saved or submitted for review, an automated scoring check scans active/recent properties and inserts flagged pairs into `duplicate_candidates`:
+**Zero-Assumption Rule:** Never publish "Verified", "MDDA Approved", "UKRERA Registered", or "Residential / Buildable" unless the owner has verified the underlying evidence offline and explicitly authorized setting those fields.
 
-| Signal | Detection Method | Weight / Trigger |
-|---|---|---|
-| **Owner / Agent Contact** | Exact match on `owners.phone_hash` or `agents.phone_hash` | High signal when paired with same locality/category |
-| **Normalized Address** | Exact/fuzzy match on `address_normalized_hash` (normalized street/colony/khasra tokens) | High signal |
-| **Geo-Proximity** | Haversine distance ≤ 100 metres on `(approx_lat, approx_lng)` + same `category_id` | Medium-High signal |
-| **Photographic Similarity** | Hamming distance ≤ 6 on 64-bit `property_images.perceptual_hash` | Very High signal (catches re-uploaded broker photos!) |
-| **Attribute Signature** | Same `locality_id` + `category_id` + `transaction_type` + `bedrooms` + area within ±5% + price within ±10% | Supporting signal |
-
-**Mandatory Governance Rule:** Duplicate candidates are **never auto-merged**. A human `Operations Manager` or `Super Admin` inspects side-by-side records in the Verification Queue and marks them `confirmed_duplicate` (rejecting/linking the duplicate submission) or `dismissed_distinct` (e.g., two different flats in the same apartment tower).
-
----
-
-## 4. Staleness & Re-Verification Cadence
-
-- Published listings automatically trigger a **Re-Verification Reminder** in Admin after **60 days (Rent)** and **90 days (Sale)** via daily PHP Cron.
-- Unconfirmed listings past the grace period move to `suspended` or `verification_pending` so buyers never encounter stale "ghost inventory".
+- **Ownership & Authorization:** Owner retains *Khatauni*, sale deed, or signed mandate **offline** (never in GitHub). Only `attribution` and `verification.verified_scopes` metadata go into YAML.
+- **MDDA Check:** Inside MDDA planning limits, confirm permit/layout approval via `mddaonline.in` before marking `mdda_status: 'approved_verified'`. Outside MDDA limits, explicitly mark `'outside_mdda_limits'`.
+- **UKRERA Check:** Projects > **500 sq.m** or > **8 units/plots** must have a verified `ukrera_reg_no` (`ukrera.uk.gov.in`) before marking `'registered'`.
+- **Land-Use & Bhoo Kanoon Disclosure:** Flag rural/agricultural-adjacent plots with `land_use_status` and display non-legal-advice buyer guidance (Section 143 requirement and Uttarakhand's 250 sq.m outer non-domicile residential cap).
+- **Staleness Audits:** Include `last_verified_at` in every verified listing; a build-time warning script flags active listings older than 60 days (Rent) or 90 days (Sale) for owner re-confirmation.

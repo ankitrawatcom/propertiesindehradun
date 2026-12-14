@@ -45,8 +45,8 @@ Locality hubs (`/{locale}/localities/{locality-slug}/`) are **never mass-generat
 2. At least `min_listings_to_index` (default: 3 active verified/published listings, or strong editorial guide depth marked explicitly as an informational locality guide) is satisfied.
 3. Localities with 0 active listings and incomplete editorial guides remain `noindex, follow` (or unpublished) until ready.
 
-### 2.3 Long-Tail & Faceted Search Rules (Anti-Index-Bloat)
-- **Dynamic Filter URLs (`/{locale}/search/?...`):** Strictly `noindex, follow` (`<meta name="robots" content="noindex, follow">` + `Disallow` or crawl-budget discipline on combinatorial query strings).
+### 2.3 Long-Tail & Client-Side Filtering Rules (Anti-Index-Bloat)
+- **Parameter & Client-Side Filter States:** Because there is no server-side search API, all indexable discovery routes are clean static category/locality URLs. If optional progressive client-side filtering is added on browse pages, filter state uses client-side UI state or URL hashes/query parameters marked `noindex, follow` (never generating crawlable parameter traps).
 - **Curated Long-Tail Pages:** Budget-based (e.g., *Plots under 50 Lakhs in Dehradun*), BHK-based (*2 BHK Flats in Dehradun*, *3 BHK Flats in Dehradun*), and guide pages (*How to Verify MDDA Plot Approval in Dehradun*, *Uttarakhand Bhoo Kanoon Guide*) are created **only** as curated static pages when supported by real inventory or authoritative editorial demand.
 
 ---
@@ -56,7 +56,7 @@ Locality hubs (`/{locale}/localities/{locality-slug}/`) are **never mass-generat
 1. **Semantic HTML5:** Single `<h1>` matching primary intent, logical `<h2>`/`<h3>` hierarchy, `<main>`, `<article>`, `<nav>`, `<section>`, `<time datetime="...">`.
 2. **Canonical & Hreflang:** Self-referencing canonicals on every indexable page; complete reciprocal `hreflang` matrix (`en-IN`, `hi-IN`, `hi-Latn-IN`, `x-default`). See [MULTILINGUAL_ARCHITECTURE.md](MULTILINGUAL_ARCHITECTURE.md).
 3. **XML Sitemaps:** Segmented sitemaps per language and entity type (`/sitemap-index.xml` → `sitemap-en-pages.xml`, `sitemap-en-properties.xml`, `sitemap-hi-pages.xml`, `sitemap-hi-properties.xml`, `sitemap-hinglish-pages.xml`, `sitemap-hinglish-properties.xml`), including **only** `200 OK`, `indexable`, `published` canonical URLs with accurate `<lastmod>`.
-4. **`robots.txt`:** Allows public `/en/`, `/hi/`, `/hinglish/`, `/media/`; disallows `/admin/`, `/api/`, `/private_storage/`, and parameterized search/filter traps (`/*?*sort=`, `/*?*budget_min=`).
+4. **`robots.txt`:** Allows public `/en/`, `/hi/`, `/hinglish/`, `/_astro/`, `/media/`; blocks parameterized query traps (`/*?*`) and references `/sitemap-index.xml`.
 5. **Lifecycle SEO Preservation:**
    - **Sold / Rented:** Do not abruptly `404` high-performing property URLs. Keep the canonical page live temporarily (or permanently if historically valuable) with clear **"Sold / No Longer Available"** banner, `Offer` availability updated (`SoldOut`), enquiry CTA shifted to "Similar Properties in {Locality}", or `301` redirect to parent locality/category page if withdrawn without replacement.
    - **Rejected / Spam / Draft:** Never indexed (`404`/`410` or never generated).
@@ -70,7 +70,7 @@ Locality hubs (`/{locale}/localities/{locality-slug}/`) are **never mass-generat
 
 | Page Type | Schema Types | Key Grounded Properties |
 |---|---|---|
-| Global / Root | `Organization`, `WebSite` | Official brand name ("Properties in Dehradun"), canonical URL, logo `ImageObject`, `SearchAction` (pointing to search URL) |
+| Global / Root | `Organization`, `WebSite` | Official brand name ("Properties in Dehradun"), canonical URL, logo `ImageObject` |
 | Brand / Direct Representation Pages | `RealEstateAgent` *(only where factually applicable)* | Address/service area (`Dehradun, Uttarakhand`), verified contact channels, `sameAs` official profiles |
 | All Subpages | `BreadcrumbList` | Exact visible breadcrumb hierarchy |
 | Property Detail Page (Sale/Rent) | `RealEstateListing` + `SingleFamilyResidence` / `Apartment` / `House` / `Place` + `Offer` + `ImageObject` | `name`, `description`, `url`, `datePosted`, `offers.price`, `offers.priceCurrency="INR"`, `offers.availability` (`InStock` or `SoldOut`), `address` (locality/city/state/country—no leaked private house no. if hidden), `numberOfRooms`/`floorSize` |

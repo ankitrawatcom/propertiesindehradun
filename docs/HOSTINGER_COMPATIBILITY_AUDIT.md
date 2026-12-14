@@ -1,9 +1,9 @@
 # Hostinger Compatibility Audit — PropertiesInDehradun.in
 
-**Document Status:** Phase 0 Audit  
-**Target Hosting Plan:** Hostinger Business Shared Web Hosting (also marketed in newer checkouts as "Business / Unlimited Web Hosting")  
+**Document Status:** Phase 0 Revised Audit (Static-Only Deployment Scope)  
+**Target Hosting Plan:** Hostinger Business Shared Web Hosting  
 **Available Access:** Hostinger hPanel, SSH, File Manager  
-**Audit Method:** Official Hostinger documentation research + local environment verification. **No Hostinger account login, SSH probe, or production inspection was performed in Phase 0.**
+**Audit Method:** Official Hostinger documentation review + local workstation verification. **No Hostinger account login, SSH probe, or production inspection was performed in Phase 0.**
 
 ---
 
@@ -11,72 +11,49 @@
 
 Verified directly on the local workstation (`c:\Users\Ankit\Desktop\propertiesindehradun`):
 
-| Component | Observed Local Status | Notes |
+| Component | Observed Local Status | Role in Static-First Architecture |
 |---|---|---|
-| Git | `2.55.0.windows.3` | Configured locally (`Ankit Rawat`, `mail@ankitrawat.com`) |
-| Remote Repository | `https://github.com/ankitrawatcom/propertiesindehradun.git` | Verified via `git ls-remote`: reachable, currently empty (0 refs) |
-| Node.js | `v24.19.0` | Compatible with Astro and Hostinger Node 24.x runtime |
-| npm / npx / corepack | `npm 11.17.0`, `npx 11.17.0`, `corepack 0.35.0` | Ready for Astro + TypeScript + Tailwind toolchain |
-| pnpm / yarn / bun | Not installed | Use `npm` unless `corepack enable` / `pnpm` is explicitly adopted |
-| PHP | `8.5.9` (NTS x64 CLI, OPcache enabled) | Supports modern PHP backend development & testing locally |
-| Composer | `2.10.2` | Ready for PHP dependency management & PSR-4 autoloading |
-| OpenSSH | `OpenSSH_for_Windows_9.5p2` | Ready for future SSH/SFTP access when authorized |
-| Docker | `29.7.2` | Installed locally (useful for local MySQL parity; NOT available on Hostinger Shared Hosting) |
-| Local MySQL CLI | Not installed natively on PATH | Local DB can run via Docker MySQL/MariaDB container during Phase 1 |
+| Git | `2.55.0.windows.3` (`Ankit Rawat <mail@ankitrawat.com>`) | Version control & branch workflow |
+| Remote Repository | `https://github.com/ankitrawatcom/propertiesindehradun.git` | Verified reachable; `phase-0/foundation-architecture` active |
+| Node.js | `v24.19.0` | Runs Astro static build, TypeScript checks & validation scripts locally/CI |
+| npm / npx / corepack | `npm 11.17.0`, `npx 11.17.0`, `corepack 0.35.0` | Frontend package management |
+| OpenSSH | `OpenSSH_for_Windows_9.5p2` | Future authorized SSH/rsync static deploy |
+| PHP / Composer / Docker | PHP `8.5.9`, Composer `2.10.2`, Docker `29.7.2` | Installed on local machine, **not needed** for static Astro architecture |
 
 ---
 
-## 2. Hostinger Business Shared Web Hosting Capability Matrix
+## 2. Hostinger Static-Deployment Compatibility Matrix
 
-> **Important Epistemic Distinction:** Items marked **Documented Plan Capability** reflect Hostinger's published Business Web Hosting documentation. Items marked **Account-Specific Verification Required** MUST be checked by the owner (or via authorized read-only SSH inspection in Phase 1) before finalizing deployment automation.
+Because the revised architecture uses **pure Static Site Generation (Astro `output: 'static'`) with zero server-side backend**, runtime limits such as PHP workers, MySQL DB caps, Node.js NPROC/Entry Process limits, 120s SSR timeouts, and WebSocket restrictions **no longer impact production traffic**. Only static web-serving constraints apply:
 
-| Capability / Constraint | Status | Documented Details / Limits | Impact & Workaround |
+| Static Hosting Requirement | Status | Documented Details / Limits | Impact & Best Practice |
 |---|---|---|---|
-| **Web Server & `.htaccess`** | **Supported** (Documented) | LiteSpeed Web Server with Apache `.htaccess` compatibility & LiteSpeed Cache | Excellent for static HTML/CSS/JS + PHP routing + security headers |
-| **Static Website Hosting (`Astro SSG`)** | **Supported** (Documented) | Native static serving from `public_html/`; hPanel Astro preset (`dist/`) | Ideal primary serving model: zero process overhead, lowest TTFB |
-| **PHP Support** | **Supported** (Documented) | Selectable PHP 8.1, 8.2, 8.3+ via hPanel; up to ~60 PHP workers on Business | **Verify exact active PHP version & extensions (`pdo_mysql`, `gd`/`imagick`, `mbstring`, `intl`, `fileinfo`, `sodium`)** |
-| **MySQL / MariaDB** | **Supported** (Documented) | Managed MySQL/MariaDB via hPanel & phpMyAdmin (Business tier cites up to 150 DBs, ~3 GB/DB typical ceiling) | Sufficient for normalized real-estate schema; store media on filesystem, not BLOBs |
-| **Node.js Applications** | **Supported with Limits** (Documented) | Managed Node.js Web App runner (Node 18.x, 20.x, 22.x, 24.x) via hPanel Git deploy | **Verify in hPanel whether managed Node.js Web App feature is active on this specific Business account** |
-| **Node.js Request Timeout** | **Restricted** (Documented) | Hard **120-second** HTTP request timeout per Node.js request | Never run heavy image batches, bulk sitemaps, or DB exports inside web requests |
-| **Process Limit (`NPROC` & Entry Processes)** | **Restricted** (Documented) | Shared across entire account: **120 NPROC** (processes/threads), **60 Entry Processes** | Running full Astro SSR Node.js risks `503` under crawler/traffic bursts; static-first avoids this |
-| **RAM & CPU** | **Restricted** (Documented) | Shared tier boundaries (Business commonly cited ~3 GB RAM / 2 CPU cores; exact enforced cgroup varies) | **Verify actual LVE/CloudLinux or hPanel resource limits on the account** |
-| **Storage & Inode Limits** | **Restricted** (Documented) | Business plan cites **50 GB NVMe** and **600,000 inodes** (files + folders) | **Risk:** `node_modules` + thousands of property image variants can eat inodes. Use Git builds / clean image variants (max 3–4 sizes) |
-| **SSH Access** | **Supported** (Documented) | SSH & browser terminal included on Business plan | **Verify available CLI binaries (`node`, `npm`, `php`, `composer`, `git`, `mysqldump`, `rsync`, `webp`/`avif` libs)** |
-| **Cron Jobs** | **Supported** (Documented) | hPanel scheduled cron jobs (PHP CLI / shell commands) | Use cron for session cleanup, expired listing checks, DB backups, scheduled rebuilds |
-| **Environment Variables** | **Supported** (Documented) | hPanel Environment Variables UI for managed Web Apps; `.env` outside `public_html` for PHP | Never commit `.env` to Git; store PHP `.env` above `public_html/` |
-| **`.htaccess` Proxy to Node (`[P]` flag)** | **Account Verification Required** | Sharing static/PHP `public_html` with a subdirectory Node proxy via `mod_proxy` `[P]` is frequently disabled on shared hosts | Do NOT rely on `mod_proxy` `[P]` in shared `public_html`; prefer PHP API on same origin or subdomain separation |
-| **Inbound WebSockets** | **Unsupported** (Documented) | Blocked/unsupported on Hostinger Shared & Cloud Node Web App tiers | Do not design real-time chat or WebSocket push; use standard HTTP polling/webhooks if ever needed |
-| **Persistent Background Workers / Daemons** | **Unsupported** (Documented) | Always-running queues (BullMQ, Supervisor, PM2 custom daemons) not allowed | Replace background queues with database job table + hPanel Cron (every 1–5 min) |
-| **Docker / Root Access / Custom Ports** | **Unsupported** (Documented) | Shared Linux environment without `root`, Docker, or arbitrary port binding | Design purely for standard web root + hPanel-managed runtimes |
-| **Redis / Memcached Server** | **Unsupported / Unlikely** | Dedicated Redis server is not standard on shared Business hosting | Use file-based/APCu/MySQL query caching + LiteSpeed page cache for static HTML |
-| **Private Storage Outside `public_html`** | **Workaround Available** | Domain root is `/home/<user>/domains/propertiesindehradun.in/public_html/` | Store private KYC/ownership docs in sibling folder `../private_storage/` (`chmod 750`) — verify directory layout via SSH |
-| **HTTPS / SSL** | **Supported** (Documented) | Free SSL certificates via hPanel (Let's Encrypt) + forced HTTPS rewrite | Enable HSTS only after full HTTPS verification in deployment phase |
-| **Outbound SMTP / Email** | **Supported with Limits** | Hostinger email or authenticated SMTP (strict hourly send caps on shared plans) | Use dedicated transactional SMTP provider (e.g., Resend/SES/Brevo) or verified Hostinger SMTP for lead alerts |
+| **Static File Serving (`public_html/`)** | **Supported** (Documented) | LiteSpeed Web Server natively serves static HTML/CSS/JS/media from `public_html/` | Fastest possible TTFB; immune to backend/DB bottlenecks |
+| **Astro Static Deployment** | **Supported** (Documented) | Hostinger officially documents Astro static preset (`build` → `dist/`) or direct upload of `dist/` to `public_html/` | Build `dist/` locally or in GitHub Actions so `node_modules/` never touches `public_html/` |
+| **`.htaccess` Rules (Redirects, Caching, Headers)** | **Supported** (Documented) | LiteSpeed supports Apache `.htaccess` rewrite, redirect (`301`/`410`), cache-control, and security header directives | Enables clean canonical HTTPS enforcement, lifecycle redirects, and custom `404.html` |
+| **HTTPS / SSL Certificates** | **Supported** (Documented) | Free Let's Encrypt SSL via hPanel + `.htaccess` HTTPS redirect | Enable HSTS only after live HTTPS verification |
+| **Storage Quota** | **Sufficient** (Documented) | Business plan documents **50 GB NVMe** storage | Static HTML + compressed WebP/JPEG property galleries require very little disk (typically < 1–5 GB even at scale) |
+| **Inode Limit (File & Folder Count)** | **Monitor** (Documented) | Business plan documents **600,000 inodes** across the hosting account | **Crucial Rule:** Never deploy `node_modules/` into `public_html/`. Keep image variants lean (max 3 widths × 2 formats = 6 files per image) |
+| **SSH / SFTP / Git Deploy** | **Supported** (Documented) | SSH terminal and File Manager included on Business plan | Supports clean atomic `rsync` of `dist/` or Hostinger Git integration |
+| **PHP / MySQL / Node.js Runtime / Cron** | **Not Required** | Available on Business plan, **intentionally unused** by this static architecture | Zero runtime maintenance, zero database patching, zero NPROC/timeout risk |
 
 ---
 
-## 3. Critical Operational Risks on Shared Hosting & Mitigations
+## 3. Static-Only Operational Risks & Mitigations
 
-1. **Inode Exhaustion (`node_modules` + Image Variants):**
-   - *Risk:* Storing 5,000 properties × 12 photos × 6 sizes × 3 formats = 1,080,000 files → exceeds 600,000 inode cap and breaks the hosting account!
-   - *Mitigation:* Generate **2–3 responsive widths** (e.g., `480w`, `960w`, `1600w`) in `webp` + fallback `jpg` (or `avif` + `webp` selectively), prune orphaned files via cron, and **never** upload `node_modules` manually (build Astro assets in CI/GitHub Actions or ephemeral build step, deploying only static `dist/` + PHP `api/`).
-2. **`503 Service Unavailable` from Entry Process / NPROC Exhaustion:**
-   - *Risk:* Aggressive search engine bots (Googlebot, Bingbot, AI crawlers) hitting dynamic SSR pages simultaneously consume all 60 entry processes.
-   - *Mitigation:* Serve **all indexable pages (`/en/`, `/hi/`, `/hinglish/`, localities, guides, published PDPs) as static pre-rendered HTML** from LiteSpeed directly—bypassing PHP and Node completely for 95%+ of public traffic.
-3. **Hostinger `120s` Timeout During Static Rebuilds or Bulk Media Processing:**
-   - *Risk:* Triggering a full Astro rebuild of thousands of pages synchronously from an admin HTTP request will time out.
-   - *Mitigation:* Build Astro static bundles via **GitHub Actions CI** (or an asynchronous PHP-written queue flag picked up by CLI cron / webhook deployment), plus serve newly published listings via a fast **PHP dynamic fallback route** until the next scheduled static build completes.
+1. **Inode Creep from Large Image Libraries:**
+   - *Mitigation:* Generate only `480w`, `960w`, and `1600w` (`WebP` + `JPEG` fallback) via `astro:assets` during build; clean stale orphaned build files via `rsync --delete` during authorized deployments; never upload `node_modules/` to the server.
+2. **Large Media Bloat in Git Repository:**
+   - *Mitigation:* Compress raw camera/WhatsApp photos to clean high-res source JPEGs/WebPs (≤ 2000px wide, < 500 KB each) *before* committing to `src/assets/properties/` so repository clone size stays fast for years.
+3. **Stale `.htaccess` or Partial Upload During Deploys:**
+   - *Mitigation:* Deploy full compiled `dist/` atomically or via CI `rsync` rather than manual partial drag-and-drop uploads.
 
 ---
 
-## 4. Account-Specific Verification Checklist (Pre-Phase 1 Gate)
+## 4. Account-Specific Verification Checklist (Before Phase 1/Deployment)
 
-Before Phase 1 infrastructure setup begins, the owner (or an authorized read-only SSH check) must verify these exact values inside hPanel / SSH:
-- [ ] Exact disk quota & inode ceiling displayed in hPanel **Resource Usage**.
-- [ ] Active PHP version (confirm `8.2` or `8.3`) and enabled extensions (`pdo_mysql`, `mbstring`, `intl`, `gd`, `imagick`, `fileinfo`, `openssl`, `sodium`).
-- [ ] Exact MySQL/MariaDB server version and single-DB size cap.
-- [ ] Whether `public_html` sits inside `/home/<user>/domains/propertiesindehradun.in/public_html/` and allows sibling private directories outside web root.
-- [ ] Whether **Node.js Web App** deployment appears in hPanel on this specific Business plan and which Node versions are selectable.
-- [ ] Available SSH tools (`php -v`, `composer --version`, `git --version`, `node -v`, `mysqldump --version`, `cwebp`).
-- [ ] Minimum cron job interval permitted in hPanel (e.g., every 1 minute vs 5 minutes).
-- [ ] Whether Hostinger GitHub deployment / webhook or SFTP/SSH deploy key is preferred.
+Only static-hosting details need verification in hPanel/SSH before deployment automation:
+- [ ] Confirm exact storage & inode usage/quota in hPanel **Resource Usage**.
+- [ ] Confirm exact `public_html/` directory path for `propertiesindehradun.in` via SSH.
+- [ ] Confirm preferred static deployment path: GitHub Actions SSH `rsync` of `dist/` vs Hostinger hPanel Git integration (building Astro `dist/`).
+- [ ] Confirm canonical domain preference (`https://propertiesindehradun.in` apex vs `www`) and SSL active state when deployment is authorized.

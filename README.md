@@ -4,13 +4,13 @@
 **Domain:** https://propertiesindehradun.in  
 **Owner:** Ankit Rawat  
 **Repository:** https://github.com/ankitrawatcom/propertiesindehradun  
-**Current Phase:** Phase 0 — Strategy, Architecture, Hosting Feasibility, SEO & Foundation  
+**Current Phase:** Phase 0 — Strategy, Static Content Architecture, Hosting Feasibility & SEO Foundation  
 
 ---
 
 ## Overview
 
-**PropertiesInDehradun.in** is a multilingual (English, Hindi, Hinglish) hybrid real-estate marketplace and property discovery platform focused on **Dehradun, Uttarakhand** and surrounding growth corridors.
+**PropertiesInDehradun.in** is a prompt-driven, static-first, multilingual (English, Hindi, Hinglish) real-estate marketplace and property discovery website focused on **Dehradun, Uttarakhand** and surrounding growth corridors.
 
 The platform supports both **Sales** and **Rentals** across:
 - Residential plots and residential land
@@ -19,7 +19,7 @@ The platform supports both **Sales** and **Rentals** across:
 - Residential villas and luxury homes
 - Vacation homes, holiday homes, and second homes
 
-It operates on a **hybrid marketplace model** supporting:
+It operates on a **hybrid marketplace model** clearly distinguishing:
 1. Business-owned properties
 2. Directly represented properties
 3. Verified individual property owners
@@ -28,33 +28,38 @@ It operates on a **hybrid marketplace model** supporting:
 
 ---
 
-## Recommended Architecture (Phase 0 Decision)
+## Final Architecture Decision (Phase 0 Revision)
 
-Designed specifically for **Hostinger Business Shared Web Hosting** constraints (LiteSpeed Web Server, PHP 8.x, MySQL/MariaDB, no VPS root access, shared NPROC/inode ceilings, no Redis/Docker/persistent daemons):
+Per the owner's final architecture decision, **this project has NO custom backend, NO database, NO authentication/RBAC, and NO custom admin dashboard**. It is built as a pure static site maintained through **Google Antigravity** and Git:
 
-- **Public Frontend:** Astro (Static-First SSG) + TypeScript + Tailwind CSS (`/en/`, `/hi/`, `/hinglish/`)
-- **Dynamic Backend & Admin API:** PHP 8.2/8.3+ (strictly typed, Composer autoloading, PDO prepared statements) serving `/api/v1/*` and isolated admin routes
-- **Database:** MySQL 8.0+ / MariaDB (`utf8mb4_unicode_ci` for Devanagari + Roman script support)
-- **Private Document Storage:** Outside `public_html/` (`storage/private_docs/`) with RBAC-gated PHP streaming
+- **Framework:** Astro (`output: 'static'` — Static Site Generation)
+- **Language & Styling:** TypeScript (strict mode) + Tailwind CSS
+- **Data & Content Store:** Astro Content Collections (`src/content/` YAML/Markdown files validated via Zod schemas in Git)
+- **Maintenance Workflow:** Prompt-driven property, translation, and SEO management via Google Antigravity + Git pull requests/commits
+- **Hosting Target:** Hostinger Business Shared Web Hosting (`public_html/` static files served by LiteSpeed)
 
-See [TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) and [HOSTINGER_COMPATIBILITY_AUDIT.md](docs/HOSTINGER_COMPATIBILITY_AUDIT.md) for full justification and option comparisons.
+See [TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) and [CONTENT_ARCHITECTURE.md](docs/CONTENT_ARCHITECTURE.md) for complete specifications.
 
 ---
 
 ## Planned Repository Structure
 
-> Note: During Phase 0, only documentation and repository configuration exist. Application folders (`src/`, `api/`, `database/`, `tests/`, `scripts/`) will be created in Phase 1+.
+> Note: Phase 0 contains documentation and Git configuration only. Application folders (`src/`, `public/`, `scripts/`, `tests/`) will be created in Phase 1+.
 
 ```text
 propertiesindehradun/
-├── .github/                  # CI checks, lint/build workflows (Phase 1+)
-├── docs/                     # Phase 0 & living architecture, SEO, DB, security docs
-├── public/                   # Static assets, robots.txt, non-compiled media (Phase 1+)
-├── src/                      # Astro + TypeScript + Tailwind frontend (Phase 1+)
-├── api/                      # PHP 8.x JSON API, admin controllers, services (Phase 1+)
-├── database/                 # SQL migrations & seed scripts (Phase 1+)
-├── scripts/                  # Build, sitemap, media & verification scripts (Phase 1+)
-├── tests/                    # Unit, integration, schema & SEO tests (Phase 1+)
+├── .github/                  # CI lint, Zod validation, Astro build & SEO checks (Phase 1+)
+├── docs/                     # Phase 0 & living strategy, architecture, SEO & governance docs
+├── public/                   # Static assets, robots.txt, favicons (Phase 1+)
+├── src/
+│   ├── assets/               # Source property images optimized at build time (Phase 1+)
+│   ├── components/           # Astro UI components & localized layouts (Phase 1+)
+│   ├── content/              # Astro Content Collections (properties, localities, categories, guides)
+│   ├── data/                 # Static config, amenities dictionary, redirects map (Phase 1+)
+│   ├── i18n/                 # UI strings for en-IN, hi-IN, hi-Latn-IN (Phase 1+)
+│   └── pages/                # Static routes (/, /en/, /hi/, /hinglish/) (Phase 1+)
+├── scripts/                  # Duplicate-check, translation-completeness & SEO validators (Phase 1+)
+├── tests/                    # Schema, SEO, canonical/hreflang & build tests (Phase 1+)
 ├── .gitignore
 └── README.md
 ```
@@ -65,25 +70,25 @@ propertiesindehradun/
 
 | Document | Purpose |
 |---|---|
-| [Project Charter](docs/PROJECT_CHARTER.md) | Vision, scope, stakeholders, authority boundaries, governance |
-| [Business Requirements](docs/BUSINESS_REQUIREMENTS.md) | Hybrid marketplace rules, user personas, functional & non-functional PRD |
-| [Hostinger Compatibility Audit](docs/HOSTINGER_COMPATIBILITY_AUDIT.md) | Shared hosting audit matrix, limits, and account verification checklist |
-| [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) | Option A/B/C comparison, recommended stack, caching, deployment |
-| [Database Architecture](docs/DATABASE_ARCHITECTURE.md) | Normalized MySQL ERD, tables, localization, indexing, retention |
+| [Project Charter](docs/PROJECT_CHARTER.md) | Vision, scope, static-first mandate, governance |
+| [Business Requirements](docs/BUSINESS_REQUIREMENTS.md) | Hybrid marketplace rules, user personas, static PRD & prompt-driven workflow |
+| [Hostinger Compatibility Audit](docs/HOSTINGER_COMPATIBILITY_AUDIT.md) | Shared hosting audit scoped to static `public_html` deployment |
+| [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) | Astro + TypeScript + Tailwind + Content Collections SSG architecture & build pipeline |
+| [Content Architecture](docs/CONTENT_ARCHITECTURE.md) | Canonical property files, Zod schemas, local units, media & validation checks |
 | [SEO Strategy](docs/SEO_STRATEGY.md) | Technical SEO, schema.org, AI search readiness, indexation rules |
 | [Keyword Research](docs/KEYWORD_RESEARCH.md) | EN/HI/Hinglish keyword clusters, intent, locality & keyword-to-page map |
 | [Competitor Analysis](docs/COMPETITOR_ANALYSIS.md) | National portals, local developers, vacation home sites, differentiation |
 | [Multilingual Architecture](docs/MULTILINGUAL_ARCHITECTURE.md) | `/en/`, `/hi/`, `/hinglish/` routing, hreflang, canonicals, sitemaps |
-| [Property Lifecycle](docs/PROPERTY_LIFECYCLE.md) | Status workflow, verification, duplicate detection, UKRERA/MDDA rules |
-| [Security Requirements](docs/SECURITY_REQUIREMENTS.md) | Auth, RBAC, CSRF, uploads, private docs, PII protection, backups |
-| [Analytics Plan](docs/ANALYTICS_PLAN.md) | GSC, GA4 event taxonomy, lead attribution, privacy compliance |
-| [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md) | Phased delivery plan, dependencies, acceptance criteria |
-| [Open Decisions](docs/OPEN_DECISIONS.md) | Unresolved business, hosting, legal, and credential decisions |
+| [Property Lifecycle](docs/PROPERTY_LIFECYCLE.md) | Status transitions, verification rules, UKRERA/MDDA checks, duplicate guardrails |
+| [Security Requirements](docs/SECURITY_REQUIREMENTS.md) | Static surface hardening, Git/PII hygiene, headers, build & supply-chain safety |
+| [Analytics Plan](docs/ANALYTICS_PLAN.md) | GSC, GA4 event taxonomy, UTM/CTA tracking without a custom backend |
+| [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md) | Backend-free phased delivery plan, milestones & acceptance criteria |
+| [Open Decisions](docs/OPEN_DECISIONS.md) | Unresolved business, hosting, branding, and integration decisions |
 
 ---
 
 ## Strict Governance & Scope Notice
 
-- **Phase 0 Status:** Documentation and local repository initialization only.
-- **No Production Changes:** No files have been deployed to Hostinger, no DNS/SSL changes have been made, and no production databases exist or have been modified.
-- **Never Commit Secrets:** `.env` files, credentials, private ownership documents, and customer PII must never be committed to Git.
+- **Phase 0 Status:** Documentation and local repository setup only. No application code has been written yet.
+- **No Production Changes:** No files have been deployed to Hostinger, and no DNS/SSL or hosting configuration changes have been made.
+- **Never Commit Sensitive Data:** `.env` files, credentials, private ownership documents (title deeds, ID proofs), and private customer PII must never be committed to Git.
